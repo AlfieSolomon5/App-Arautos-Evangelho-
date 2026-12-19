@@ -1,101 +1,106 @@
 
 <!DOCTYPE html>
 <html lang="pt-PT">
-<link rel="stylesheet" href="style.css">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#263D73">
+  <meta name="description" content="Caminho de Maria — uma aplicação de oração e vida espiritual.">
   <title>Caminho de Maria</title>
-  <style>
-    :root {
-      --azul: #263D73;
-      --branco: #FFFFFF;
-      --dourado: #D5AD45;
-      --vermelho: #B51F32;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--branco);
-      color: var(--azul);
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      background: var(--azul);
-      color: var(--branco);
-      text-align: center;
-      padding: 45px 20px;
-    }
-
-    h1, h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-    }
-
-    h1 {
-      font-size: 42px;
-      margin-bottom: 8px;
-    }
-
-    .lema {
-      color: var(--dourado);
-      font-style: italic;
-    }
-
-    main {
-      max-width: 700px;
-      margin: auto;
-      padding: 28px 20px;
-    }
-
-    .secao {
-      border-bottom: 1px solid var(--dourado);
-      padding: 18px 0;
-    }
-
-    button {
-      background: var(--azul);
-      color: white;
-      border: 1px solid var(--dourado);
-      padding: 14px 22px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <header>
-    <p>CAMINHO DE MARIA</p>
-    <h1>Ad Iesum<br>per Mariam</h1>
-    <p class="lema">Um caminho de oração</p>
+    <p class="eyebrow">AD IESUM PER MARIAM</p>
+    <h1>Caminho de Maria</h1>
+    <p>Uma caminhada de oração e fé</p>
   </header>
 
   <main>
-    <section class="secao">
-      <h2>O Santo Terço</h2>
-      <p>Reza e medita os mistérios do Rosário.</p>
-      <button onclick="alert('Bem-vindo ao Santo Terço')">
-        Começar
+
+    <section class="welcome">
+      <p class="eyebrow">A vossa caminhada espiritual</p>
+      <h2>Com Maria, ao encontro de Jesus.</h2>
+      <p>
+        Reserva alguns momentos do teu dia para a oração,
+        a contemplação e o encontro com Deus.
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow">ORAÇÃO</p>
+      <h2>Santo Terço</h2>
+      <p>
+        Percorre os mistérios da vida de Jesus e Maria,
+        meditando cada passagem com serenidade.
+      </p>
+      <button onclick="mostrarMensagem('O Santo Terço estará disponível nesta secção.')">
+        Iniciar o Terço
       </button>
     </section>
 
-    <section class="secao">
-      <h2>Liturgia</h2>
-      <p>Acompanha o calendário litúrgico.</p>
+    <section>
+      <p class="eyebrow">VIDA DA IGREJA</p>
+      <h2>Calendário Litúrgico</h2>
+      <p>
+        Acompanha os tempos litúrgicos e as celebrações
+        da Igreja em Portugal.
+      </p>
+      <button onclick="mostrarMensagem('O calendário litúrgico será desenvolvido nesta secção.')">
+        Consultar calendário
+      </button>
     </section>
 
-    <section class="secao">
+    <section>
+      <p class="eyebrow">ESPIRITUALIDADE</p>
       <h2>Orações</h2>
-      <p>Encontra momentos de oração diária.</p>
+      <p>
+        Encontra orações tradicionais e momentos
+        de recolhimento espiritual.
+      </p>
+      <button onclick="mostrarMensagem('A biblioteca de orações será desenvolvida nesta secção.')">
+        Ver orações
+      </button>
     </section>
+
+    <section>
+      <p class="eyebrow">RECONCILIAÇÃO</p>
+      <h2>Preparação para a Confissão</h2>
+      <p>
+        Prepara o teu exame de consciência
+        num ambiente de silêncio e reflexão.
+      </p>
+      <button onclick="mostrarMensagem('A preparação para a Confissão será desenvolvida nesta secção.')">
+        Começar preparação
+      </button>
+    </section>
+
+    <section>
+      <p class="eyebrow">INTENÇÕES</p>
+      <h2>Caderno de Oração</h2>
+      <p>
+        Guarda as tuas intenções e recorda aqueles
+        por quem desejas rezar.
+      </p>
+      <button onclick="mostrarMensagem('O caderno de oração será desenvolvido nesta secção.')">
+        Abrir caderno
+      </button>
+    </section>
+
   </main>
+
+  <footer>
+    <p>CAMINHO DE MARIA</p>
+    <p>Ad Iesum per Mariam</p>
+  </footer>
+
+  <script>
+    function mostrarMensagem(mensagem) {
+      alert(mensagem);
+    }
+  </script>
 
 </body>
 </html>
