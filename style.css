@@ -160,3 +160,51 @@ footer p {
     padding: 25px 0;
   }
 }
+
+/* NAVEGAÇÃO INFERIOR */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 76px;
+  background: #FFFFFF;
+  border-top: 1px solid #D5AD45;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(23, 40, 77, 0.08);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  color: #263D73;
+  text-decoration: none;
+  font-size: 21px;
+  transition: color 0.2s ease;
+}
+
+.nav-item small {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+.nav-item.active {
+  color: #B51F32;
+}
+
+.nav-item.active span {
+  color: #D5AD45;
+}
+
+body {
+  padding-bottom: 95px;
+}
