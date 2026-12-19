@@ -4,89 +4,479 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#263D73">
-  <meta name="description" content="Caminho de Maria — uma aplicação de oração e vida espiritual.">
+  <meta name="theme-color" content="#101C38">
+  <meta name="description" content="Caminho de Maria — oração, contemplação e vida espiritual.">
   <title>Caminho de Maria</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --bordo: #6F1830;
+      --ouro: #D5AD45;
+      --noite: #101C38;
+    }
+
+    body {
+      background: #F5F3EE;
+      padding-bottom: 105px;
+    }
+
+    header {
+      min-height: 0;
+      padding: 27px 22px;
+      border: 0;
+      box-shadow: none;
+      background: var(--noite);
+    }
+
+    header::before,
+    header::after {
+      display: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .brand-symbol {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ouro);
+      border-radius: 50%;
+      color: var(--ouro);
+      font-family: Georgia, serif;
+      font-size: 23px;
+    }
+
+    .brand-name {
+      text-align: left;
+    }
+
+    .brand-name strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+
+    .brand-name small {
+      color: var(--ouro);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      width: min(100% - 32px, 900px);
+      margin: 22px auto 45px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 465px;
+      padding: 44px 27px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: white;
+      border-radius: 5px 5px 28px 5px;
+      background:
+        radial-gradient(ellipse at 70% 22%, rgba(213,173,69,.28), transparent 30%),
+        radial-gradient(ellipse at 50% 80%, rgba(64,93,153,.65), transparent 65%),
+        linear-gradient(150deg, #101C38, #263D73 65%, #17284D);
+      box-shadow: 0 24px 55px rgba(16,28,56,.2);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 240px;
+      height: 340px;
+      top: -65px;
+      right: -25px;
+      border: 1px solid rgba(240,216,141,.45);
+      border-radius: 50% 50% 0 0;
+      box-shadow:
+        0 0 0 17px rgba(240,216,141,.04),
+        0 0 0 36px rgba(240,216,141,.035),
+        inset 0 0 45px rgba(213,173,69,.09);
+    }
+
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      top: 65px;
+      right: 80px;
+      color: rgba(240,216,141,.8);
+      font-size: 30px;
+      text-shadow: 0 0 35px var(--ouro);
+    }
+
+    .hero .eyebrow {
+      color: var(--ouro);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      max-width: 550px;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(39px, 10vw, 64px);
+      line-height: 1.05;
+      font-weight: normal;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 em {
+      color: #EBD18B;
+      font-weight: normal;
+    }
+
+    .hero p {
+      max-width: 390px;
+      color: rgba(255,255,255,.78);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 19px 0 10px;
+    }
+
+    .hero .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      align-self: flex-start;
+      margin-top: 15px;
+      padding: 13px 20px;
+      color: var(--noite);
+      background: var(--ouro);
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      transition: .25s ease;
+    }
+
+    .hero .hero-link:hover {
+      background: #F0D88D;
+      transform: translateY(-2px);
+    }
+
+    .section-heading {
+      margin: 43px 3px 20px;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--bordo);
+    }
+
+    .section-heading h2 {
+      margin: 5px 0;
+      font-size: 31px;
+    }
+
+    .section-heading p {
+      margin: 5px 0;
+      font-size: 13px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      min-height: 190px;
+      position: relative;
+      overflow: hidden;
+      padding: 21px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: white;
+      border: 1px solid rgba(38,61,115,.1);
+      box-shadow: 0 10px 28px rgba(16,28,56,.055);
+      text-decoration: none;
+      color: var(--texto);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(16,28,56,.12);
+    }
+
+    .feature.primary {
+      background: linear-gradient(145deg, #263D73, #101C38);
+      color: white;
+      grid-column: span 2;
+      min-height: 205px;
+    }
+
+    .feature.burgundy {
+      background: linear-gradient(145deg, #6F1830, #3B1021);
+      color: white;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--bordo);
+      border: 1px solid rgba(111,24,48,.25);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 22px;
+    }
+
+    .feature.primary .feature-icon,
+    .feature.burgundy .feature-icon {
+      color: var(--ouro);
+      border-color: rgba(213,173,69,.5);
+    }
+
+    .feature h3 {
+      margin: 16px 0 3px;
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: normal;
+    }
+
+    .feature p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: inherit;
+      opacity: .72;
+    }
+
+    .feature-arrow {
+      position: absolute;
+      right: 17px;
+      bottom: 17px;
+      color: var(--ouro);
+      font-size: 19px;
+    }
+
+    .daily {
+      margin-top: 35px;
+      padding: 28px 24px;
+      background: #EEE8DC;
+      border-left: 3px solid var(--ouro);
+    }
+
+    .daily .eyebrow {
+      color: var(--bordo);
+    }
+
+    .daily blockquote {
+      margin: 12px 0;
+      color: var(--azul);
+      font-family: Georgia, serif;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .daily small {
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .confession {
+      margin-top: 30px;
+      padding: 30px 24px;
+      color: white;
+      background: linear-gradient(140deg, #6F1830, #3B1021);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .confession h2 {
+      color: white;
+      font-size: 30px;
+    }
+
+    .confession p {
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+    }
+
+    .confession button {
+      background: transparent;
+      color: var(--ouro);
+      border-color: var(--ouro);
+    }
+
+    .confession button:hover {
+      background: var(--ouro);
+      color: var(--noite);
+    }
+
+    main section {
+      border: 0;
+      padding: 0;
+    }
+
+    main section::after {
+      display: none;
+    }
+
+    footer {
+      margin-top: 30px;
+    }
+
+    @media (max-width: 380px) {
+      .hero {
+        min-height: 430px;
+        padding: 30px 21px;
+      }
+
+      .feature {
+        min-height: 180px;
+        padding: 16px 13px;
+      }
+
+      .feature h3 {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
   <header>
-    <p class="eyebrow">AD IESUM PER MARIAM</p>
-    <h1>Caminho de Maria</h1>
-    <p>Uma caminhada de oração e fé</p>
+    <div class="brand">
+      <div class="brand-symbol">M</div>
+      <div class="brand-name">
+        <strong>CAMINHO DE MARIA</strong>
+        <small>AD IESUM PER MARIAM</small>
+      </div>
+    </div>
   </header>
 
   <main>
 
-    <section class="welcome" id="inicio">
-      <p class="eyebrow">A vossa caminhada espiritual</p>
-      <h2>Com Maria, ao encontro de Jesus.</h2>
+    <section class="hero" id="inicio">
+      <p class="eyebrow">UMA CAMINHADA DE FÉ</p>
+      <h1>Com Maria,<br>ao encontro<br><em>de Jesus.</em></h1>
       <p>
-        Reserva alguns momentos do teu dia para a oração,
-        a contemplação e o encontro com Deus.
+        Um lugar de oração, contemplação e encontro com Deus.
+        Caminha diariamente na companhia de Nossa Senhora.
       </p>
+      <a class="hero-link" href="#terco">
+        COMEÇAR A ORAR <span>→</span>
+      </a>
     </section>
 
-    <section id="terco">
-      <p class="eyebrow">ORAÇÃO</p>
-      <h2>Santo Terço</h2>
-      <p>
-        Percorre os mistérios da vida de Jesus e Maria,
-        meditando cada passagem com serenidade.
-      </p>
-      <button onclick="mostrarMensagem('O Santo Terço estará disponível nesta secção.')">
-        Iniciar o Terço
-      </button>
+    <div class="section-heading">
+      <p class="eyebrow">A VIDA ESPIRITUAL</p>
+      <h2>O teu caminho de oração</h2>
+      <p>Encontra aqui cada momento da tua caminhada.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <a class="feature primary" href="#terco">
+        <div>
+          <div class="feature-icon">✝</div>
+          <h3>Santo Terço</h3>
+          <p>Contempla os mistérios da vida de Cristo com Maria.</p>
+        </div>
+        <span class="feature-arrow">↗</span>
+      </a>
+
+      <a class="feature" href="#liturgia">
+        <div>
+          <div class="feature-icon">◷</div>
+          <h3>Liturgia</h3>
+          <p>O calendário e as celebrações da Igreja.</p>
+        </div>
+        <span class="feature-arrow">↗</span>
+      </a>
+
+      <a class="feature burgundy" href="#oracoes">
+        <div>
+          <div class="feature-icon">✧</div>
+          <h3>Orações</h3>
+          <p>Palavras de fé para cada momento do dia.</p>
+        </div>
+        <span class="feature-arrow">↗</span>
+      </a>
+
+      <a class="feature" href="#caderno">
+        <div>
+          <div class="feature-icon">♡</div>
+          <h3>Intenções</h3>
+          <p>Guarda no coração aqueles por quem rezas.</p>
+        </div>
+        <span class="feature-arrow">↗</span>
+      </a>
+
+      <a class="feature" href="#confissao">
+        <div>
+          <div class="feature-icon">✦</div>
+          <h3>Confissão</h3>
+          <p>Prepara o teu exame de consciência.</p>
+        </div>
+        <span class="feature-arrow">↗</span>
+      </a>
+
+    </div>
+
+    <section class="daily">
+      <p class="eyebrow">MOMENTO DE CONTEMPLAÇÃO</p>
+      <blockquote>
+        «Fazei tudo o que Ele vos disser.»
+      </blockquote>
+      <small>JOÃO 2, 5</small>
     </section>
 
-    <section id="liturgia">
-      <p class="eyebrow">VIDA DA IGREJA</p>
-      <h2>Calendário Litúrgico</h2>
-      <p>
-        Acompanha os tempos litúrgicos e as celebrações
-        da Igreja em Portugal.
-      </p>
-      <button onclick="mostrarMensagem('O calendário litúrgico será desenvolvido nesta secção.')">
-        Consultar calendário
-      </button>
-    </section>
-
-    <section id="oracoes">
-      <p class="eyebrow">ESPIRITUALIDADE</p>
-      <h2>Orações</h2>
-      <p>
-        Encontra orações tradicionais e momentos
-        de recolhimento espiritual.
-      </p>
-      <button onclick="mostrarMensagem('A biblioteca de orações será desenvolvida nesta secção.')">
-        Ver orações
-      </button>
-    </section>
-
-    <section>
+    <section class="confession" id="confissao">
       <p class="eyebrow">RECONCILIAÇÃO</p>
-      <h2>Preparação para a Confissão</h2>
+      <h2>Um coração renovado.</h2>
       <p>
-        Prepara o teu exame de consciência
-        num ambiente de silêncio e reflexão.
+        Reserva um momento de silêncio para examinar a tua
+        consciência e preparar o encontro com a misericórdia de Deus.
       </p>
       <button onclick="mostrarMensagem('A preparação para a Confissão será desenvolvida nesta secção.')">
-        Começar preparação
+        Preparar a Confissão →
       </button>
     </section>
 
-    <section id="caderno">
-      <p class="eyebrow">INTENÇÕES</p>
+    <section id="terco" hidden>
+      <h2>Santo Terço</h2>
+      <p>Percorre os mistérios da vida de Jesus e Maria.</p>
+      <button onclick="mostrarMensagem('O Santo Terço será desenvolvido nesta secção.')">Iniciar o Terço</button>
+    </section>
+
+    <section id="liturgia" hidden>
+      <h2>Calendário Litúrgico</h2>
+      <p>Acompanha os tempos litúrgicos e as celebrações da Igreja em Portugal.</p>
+      <button onclick="mostrarMensagem('O calendário litúrgico será desenvolvido nesta secção.')">Consultar calendário</button>
+    </section>
+
+    <section id="oracoes" hidden>
+      <h2>Orações</h2>
+      <p>Encontra orações tradicionais e momentos de recolhimento espiritual.</p>
+      <button onclick="mostrarMensagem('A biblioteca de orações será desenvolvida nesta secção.')">Ver orações</button>
+    </section>
+
+    <section id="caderno" hidden>
       <h2>Caderno de Oração</h2>
-      <p>
-        Guarda as tuas intenções e recorda aqueles
-        por quem desejas rezar.
-      </p>
-      <button onclick="mostrarMensagem('O caderno de oração será desenvolvido nesta secção.')">
-        Abrir caderno
-      </button>
+      <p>Guarda as tuas intenções e recorda aqueles por quem desejas rezar.</p>
+      <button onclick="mostrarMensagem('O caderno de oração será desenvolvido nesta secção.')">Abrir caderno</button>
     </section>
 
   </main>
@@ -96,24 +486,20 @@
       <span>⌂</span>
       <small>Início</small>
     </a>
-
     <a href="#terco" class="nav-item">
       <span>✝</span>
       <small>Terço</small>
     </a>
-
     <a href="#liturgia" class="nav-item">
       <span>◷</span>
       <small>Liturgia</small>
     </a>
-
     <a href="#oracoes" class="nav-item">
-      <span>♡</span>
+      <span>✧</span>
       <small>Orações</small>
     </a>
-
     <a href="#caderno" class="nav-item">
-      <span>✎</span>
+      <span>♡</span>
       <small>Caderno</small>
     </a>
   </nav>
