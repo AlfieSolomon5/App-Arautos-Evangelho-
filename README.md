@@ -1,1 +1,1 @@
-# App-Arautos-Evangelho-
+Pasta destinada às imagens e recursos visuais da aplicação Caminho de Maria.
