@@ -11,10 +11,9 @@
   <style>
     :root {
       --navy: #10172D;
+      --navy-deep: #080F20;
       --blue: #263D73;
-      --blue-light: #526C9F;
       --burgundy: #6F1830;
-      --burgundy-light: #922B46;
       --gold: #D5AD45;
       --gold-light: #F0D88D;
       --ivory: #F7F4EC;
@@ -34,10 +33,10 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding-bottom: 105px;
+      padding-bottom: 100px;
       color: var(--ivory);
       background:
-        radial-gradient(ellipse at 50% -10%, rgba(64,91,145,.35), transparent 48%),
+        radial-gradient(ellipse at 50% -10%, rgba(64,91,145,.25), transparent 48%),
         var(--navy);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -55,15 +54,41 @@
       cursor: pointer;
     }
 
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* CABEÇALHO */
+
     .app-header {
-      min-height: 74px;
-      padding: 16px 22px;
+      min-height: 68px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--line);
-      background: rgba(16,23,45,.76);
+      background: rgba(16,23,45,.88);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -72,12 +97,12 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .brand-mark {
-      width: 39px;
-      height: 39px;
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
       border: 1px solid var(--gold);
@@ -89,8 +114,8 @@
 
     .brand-title {
       font-family: Georgia, serif;
-      font-size: 16px;
-      letter-spacing: 1.5px;
+      font-size: 15px;
+      letter-spacing: 1.3px;
     }
 
     .brand-subtitle {
@@ -98,23 +123,23 @@
       margin-top: 3px;
       color: var(--gold);
       font-size: 8px;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.4px;
     }
 
     .header-symbol {
       color: var(--gold);
-      font-size: 20px;
+      font-size: 21px;
     }
 
     main {
-      width: min(100% - 34px, 760px);
+      width: min(100% - 28px, 760px);
       margin: 0 auto;
     }
 
     .screen {
       display: none;
-      padding: 28px 0 42px;
-      animation: reveal .45s ease both;
+      padding: 16px 0 38px;
+      animation: reveal .4s ease both;
     }
 
     .screen.active {
@@ -124,7 +149,7 @@
     @keyframes reveal {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(9px);
       }
       to {
         opacity: 1;
@@ -132,107 +157,62 @@
       }
     }
 
-    .eyebrow {
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    /* CAPA IMERSIVA */
+
+    .home-hero {
+      min-height: min(780px, 86svh);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 35px 22px 38px;
+      border: 1px solid rgba(213,173,69,.38);
+      border-radius: 5px 5px 30px 5px;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(8,17,39,.02) 28%,
+          rgba(8,17,39,.04) 48%,
+          rgba(8,17,39,.42) 69%,
+          rgba(8,17,39,.94) 100%
+        ),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtAy_mFpobZYj6fIgx_PQlYwxGz_0O8DoAP9_D1dK-FF1tLvgiF684Lv4&s=10")
+        center 25% / cover no-repeat;
+      box-shadow: 0 22px 60px rgba(0,0,0,.28);
     }
-
-    .serif {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: normal;
-    }
-
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
-
-    h1 {
-      font-size: clamp(42px, 11vw, 66px);
-      line-height: 1.03;
-      letter-spacing: -1.5px;
-    }
-
-    h2 {
-      font-family: Georgia, serif;
-      font-size: clamp(30px, 7vw, 42px);
-      font-weight: normal;
-      line-height: 1.15;
-    }
-
-    h3 {
-      font-family: Georgia, serif;
-      font-size: 23px;
-      font-weight: normal;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    
-.home-hero {
-  min-height: 560px;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 42px 25px 38px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  
-background:
-  linear-gradient(
-    to top,
-    rgba(8, 17, 39, .96) 0%,
-    rgba(8, 17, 39, .25) 55%,
-    rgba(8, 17, 39, .10) 100%
-  ),
-  url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtAy_mFpobZYj6fIgx_PQlYwxGz_0O8DoAP9_D1dK-FF1tLvgiF684Lv4&s=10")
-  center 25% / cover no-repeat;
-
-}
-
 
     .home-hero::before {
       content: "";
       position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(240,216,141,.22);
+      pointer-events: none;
       z-index: -1;
-      width: 255px;
-      height: 360px;
-      top: -70px;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 1px solid rgba(240,216,141,.45);
-      border-radius: 50% 50% 0 0;
-      box-shadow:
-        0 0 0 15px rgba(240,216,141,.045),
-        0 0 0 34px rgba(240,216,141,.035),
-        inset 0 0 60px rgba(213,173,69,.10);
-    }
-
-    .home-hero::after {
-      content: "✧";
-      position: absolute;
-      top: 65px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--gold-light);
-      font-size: 46px;
-      text-shadow: 0 0 35px var(--gold);
     }
 
     .hero-caption {
-      margin-bottom: 13px;
+      margin-bottom: 15px;
+      color: var(--gold-light);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 12px rgba(0,0,0,.8);
     }
 
     .home-hero h1 {
       max-width: 550px;
-      margin-bottom: 16px;
+      margin: 0 0 15px;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 9vw, 58px);
+      font-weight: normal;
+      line-height: 1.05;
+      letter-spacing: -.8px;
+      text-shadow: 0 3px 22px rgba(0,0,0,.7);
     }
 
     .home-hero h1 span {
@@ -240,27 +220,39 @@ background:
       font-style: italic;
     }
 
-    .home-hero .muted {
-      max-width: 400px;
-      margin-bottom: 22px;
-      color: rgba(255,255,255,.77);
+    .home-hero .hero-description {
+      max-width: 360px;
+      margin: 0 auto 22px;
+      color: rgba(255,255,255,.91);
+      font-size: 13px;
+      line-height: 1.75;
+      text-shadow: 0 2px 12px rgba(0,0,0,.8);
+    }
+
+    .hero-motto {
+      margin: 0 0 21px;
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 11px;
+      font-style: italic;
+      letter-spacing: 2px;
     }
 
     .primary-action {
-      min-height: 50px;
-      padding: 0 22px;
+      min-height: 49px;
+      padding: 0 23px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
-      align-self: flex-start;
+      gap: 14px;
+      align-self: center;
       color: var(--navy);
       background: linear-gradient(110deg, var(--gold-light), var(--gold));
       border: 0;
       border-radius: 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       transition: transform .2s ease;
     }
 
@@ -268,13 +260,17 @@ background:
       transform: scale(.97);
     }
 
+    /* CONTEÚDOS DA PÁGINA INICIAL */
+
     .section-intro {
-      margin: 39px 2px 19px;
+      margin: 35px 3px 19px;
     }
 
     .section-intro h2 {
       margin: 8px 0;
-      font-size: 31px;
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: normal;
     }
 
     .section-intro p {
@@ -284,12 +280,12 @@ background:
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 12px;
+      gap: 11px;
     }
 
     .feature {
-      min-height: 180px;
-      padding: 18px;
+      min-height: 175px;
+      padding: 17px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -299,8 +295,8 @@ background:
       color: var(--ivory);
       background: linear-gradient(145deg, #202F52, #17223D);
       border: 1px solid var(--line);
-      border-radius: 3px 3px 25px 3px;
-      transition: transform .25s ease, border-color .25s ease;
+      border-radius: 3px 3px 23px 3px;
+      transition: transform .2s ease;
     }
 
     .feature:active {
@@ -309,7 +305,7 @@ background:
 
     .feature.wide {
       grid-column: span 2;
-      min-height: 165px;
+      min-height: 150px;
       background: linear-gradient(120deg, #263D73, #14203D);
     }
 
@@ -318,8 +314,8 @@ background:
     }
 
     .feature-icon {
-      width: 39px;
-      height: 39px;
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
       border: 1px solid rgba(213,173,69,.55);
@@ -330,28 +326,30 @@ background:
     }
 
     .feature h3 {
-      margin: 15px 0 4px;
-      font-size: 22px;
+      margin: 13px 0 4px;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: normal;
     }
 
     .feature p {
       margin: 0;
-      color: rgba(255,255,255,.68);
+      color: rgba(255,255,255,.72);
       font-size: 12px;
       line-height: 1.6;
     }
 
     .feature-arrow {
       position: absolute;
-      right: 17px;
-      bottom: 17px;
+      right: 16px;
+      bottom: 16px;
       color: var(--gold);
-      font-size: 19px;
+      font-size: 18px;
     }
 
     .verse {
-      margin-top: 27px;
-      padding: 27px 23px;
+      margin-top: 26px;
+      padding: 25px 22px;
       background: rgba(255,255,255,.045);
       border-left: 2px solid var(--gold);
     }
@@ -360,7 +358,7 @@ background:
       margin: 12px 0;
       color: var(--gold-light);
       font-family: Georgia, serif;
-      font-size: 23px;
+      font-size: 22px;
       line-height: 1.5;
     }
 
@@ -373,23 +371,34 @@ background:
     /* ECRÃS INTERIORES */
 
     .screen-heading {
-      margin-bottom: 27px;
+      margin: 12px 2px 25px;
     }
 
     .screen-heading .eyebrow {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .screen-heading h2 {
       margin-bottom: 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 7vw, 42px);
+      font-weight: normal;
+      line-height: 1.15;
     }
 
     .panel {
-      margin: 18px 0;
-      padding: 23px;
+      margin: 17px 0;
+      padding: 22px;
       background: rgba(255,255,255,.045);
       border: 1px solid var(--line);
-      border-radius: 3px 3px 25px 3px;
+      border-radius: 3px 3px 23px 3px;
+    }
+
+    .panel h3 {
+      margin-bottom: 9px;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: normal;
     }
 
     .panel.burgundy {
@@ -397,14 +406,12 @@ background:
       border-color: rgba(213,173,69,.25);
     }
 
-    .panel h3 {
-      margin-bottom: 9px;
-    }
+    /* TERÇO */
 
     .mystery-list {
       display: grid;
       gap: 10px;
-      margin: 22px 0;
+      margin: 20px 0;
     }
 
     .mystery-choice {
@@ -453,7 +460,7 @@ background:
 
     .prayer-stage {
       text-align: center;
-      padding: 28px 18px;
+      padding: 28px 15px;
       background: radial-gradient(ellipse at center, rgba(64,93,153,.35), transparent 70%);
     }
 
@@ -472,6 +479,7 @@ background:
 
     .prayer-stage h3 {
       color: var(--gold-light);
+      font-family: Georgia, serif;
     }
 
     .prayer-stage p {
@@ -496,12 +504,13 @@ background:
       border: 1px solid rgba(213,173,69,.5);
       border-radius: 2px;
       font-size: 12px;
-      letter-spacing: .5px;
     }
 
     .secondary-action:active {
       background: rgba(213,173,69,.12);
     }
+
+    /* LITURGIA */
 
     .liturgical-note {
       padding: 22px;
@@ -511,7 +520,11 @@ background:
 
     .liturgical-note h3 {
       color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-weight: normal;
     }
+
+    /* ORAÇÕES */
 
     .prayer-list {
       display: grid;
@@ -538,6 +551,8 @@ background:
       color: var(--muted);
       font-size: 11px;
     }
+
+    /* FORMULÁRIOS E INTENÇÕES */
 
     .form-field {
       width: 100%;
@@ -570,7 +585,7 @@ background:
       justify-content: space-between;
       gap: 15px;
       background: rgba(255,255,255,.045);
-      border-left: 2px solid var(--burgundy-light);
+      border-left: 2px solid var(--burgundy);
       color: var(--ivory);
       font-size: 14px;
     }
@@ -581,8 +596,10 @@ background:
       border: 0;
     }
 
+    /* RODAPÉ */
+
     .app-footer {
-      padding: 30px 15px;
+      padding: 28px 15px;
       text-align: center;
       color: var(--muted);
       border-top: 1px solid var(--line);
@@ -593,7 +610,7 @@ background:
       margin-bottom: 5px;
       color: var(--gold-light);
       font-family: Georgia, serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: normal;
       letter-spacing: 2px;
     }
@@ -603,7 +620,7 @@ background:
       letter-spacing: 2px;
     }
 
-    /* NAVEGAÇÃO */
+    /* NAVEGAÇÃO INFERIOR */
 
     .bottom-nav {
       position: fixed;
@@ -616,7 +633,7 @@ background:
       display: flex;
       justify-content: space-around;
       align-items: center;
-      background: rgba(13,20,39,.94);
+      background: rgba(13,20,39,.96);
       border-top: 1px solid rgba(213,173,69,.4);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
@@ -655,13 +672,49 @@ background:
       display: none !important;
     }
 
-    @media (min-width: 700px) {
+    /* ADAPTAÇÃO A ECRÃS */
+
+    @media (max-width: 480px) {
       main {
-        padding-top: 18px;
+        width: calc(100% - 22px);
+      }
+
+      .screen {
+        padding-top: 11px;
       }
 
       .home-hero {
-        min-height: 550px;
+        min-height: 84svh;
+        padding: 28px 18px 32px;
+        background-position: center 25%;
+      }
+
+      .home-hero h1 {
+        font-size: clamp(35px, 9vw, 46px);
+      }
+
+      .hero-caption {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .home-hero .hero-description {
+        font-size: 12px;
+      }
+
+      .feature {
+        min-height: 165px;
+        padding: 14px;
+      }
+    }
+
+    @media (min-width: 700px) {
+      main {
+        padding-top: 14px;
+      }
+
+      .home-hero {
+        min-height: 740px;
         padding: 55px;
       }
 
@@ -680,46 +733,6 @@ background:
         transition-duration: .01ms !important;
       }
     }
-    
-/* CAMINHO DE MARIA — LUZ E ARQUITETURA */
-
-.home-hero::before {
-  content: "";
-  position: absolute;
-  width: 290px;
-  height: 390px;
-  left: 50%;
-  top: 35px;
-  transform: translateX(-50%);
-  border: 1px solid rgba(226,190,105,.65);
-  border-radius: 150px 150px 12px 12px;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(255,230,170,.30), transparent 58%);
-  box-shadow:
-    0 0 45px rgba(220,180,90,.16),
-    inset 0 0 45px rgba(220,180,90,.10);
-  z-index: -1;
-}
-
-.home-hero::after {
-  content: "✧";
-  position: absolute;
-  top: 95px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #f0d99c;
-  font-size: 58px;
-  text-shadow: 0 0 35px rgba(255,220,150,.75);
-  z-index: -1;
-}
-
-@media (max-width: 480px) {
-  .home-hero::before {
-    width: 250px;
-    height: 340px;
-  }
-}
-
   </style>
 </head>
 
@@ -740,13 +753,23 @@ background:
 
     <!-- INÍCIO -->
     <section class="screen active" id="inicio">
+
       <div class="home-hero">
         <p class="eyebrow hero-caption">UM CAMINHO DE FÉ E CONTEMPLAÇÃO</p>
-        <h1 class="serif">Com Maria,<br>ao encontro<br><span>de Jesus.</span></h1>
-        <p class="muted">
+
+        <h1>
+          Com Maria,<br>
+          ao encontro<br>
+          <span>de Jesus.</span>
+        </h1>
+
+        <p class="hero-description">
           Entra no silêncio, encontra a oração e caminha
           na companhia de Nossa Senhora.
         </p>
+
+        <p class="hero-motto">Ad Iesum per Mariam</p>
+
         <button class="primary-action" onclick="showScreen('terco')">
           INICIAR CAMINHADA <span>→</span>
         </button>
@@ -759,6 +782,7 @@ background:
       </div>
 
       <div class="feature-grid">
+
         <button class="feature wide" onclick="showScreen('terco')">
           <div class="feature-icon">✝</div>
           <div>
@@ -803,6 +827,7 @@ background:
           </div>
           <span class="feature-arrow">↗</span>
         </button>
+
       </div>
 
       <div class="verse">
@@ -810,10 +835,12 @@ background:
         <blockquote>«Fazei tudo o que Ele vos disser.»</blockquote>
         <small>JOÃO 2, 5</small>
       </div>
+
     </section>
 
     <!-- TERÇO -->
     <section class="screen" id="terco">
+
       <div class="screen-heading">
         <p class="eyebrow">ORAÇÃO MARIANA</p>
         <h2>Santo Terço</h2>
@@ -821,55 +848,70 @@ background:
       </div>
 
       <div class="mystery-list" id="mysteryList">
+
         <button class="mystery-choice selected" data-mystery="gozosos" onclick="selectMystery('gozosos',this)">
           <span><strong>Mistérios Gozosos</strong><small>Segundas-feiras e sábados</small></span><span>✧</span>
         </button>
+
         <button class="mystery-choice" data-mystery="luminosos" onclick="selectMystery('luminosos',this)">
           <span><strong>Mistérios Luminosos</strong><small>Quintas-feiras</small></span><span>✧</span>
         </button>
+
         <button class="mystery-choice" data-mystery="dolorosos" onclick="selectMystery('dolorosos',this)">
           <span><strong>Mistérios Dolorosos</strong><small>Terças e sextas-feiras</small></span><span>✧</span>
         </button>
+
         <button class="mystery-choice" data-mystery="gloriosos" onclick="selectMystery('gloriosos',this)">
           <span><strong>Mistérios Gloriosos</strong><small>Quartas-feiras e domingos</small></span><span>✧</span>
         </button>
+
       </div>
 
       <div class="panel" id="prayerPanel">
         <p class="eyebrow">PREPARAÇÃO</p>
         <h3 id="mysteryTitle">Mistérios Gozosos</h3>
         <p class="muted">Faz o sinal da cruz e prepara o teu coração para a oração.</p>
-        <button class="primary-action" onclick="startRosary()">COMEÇAR A ORAR →</button>
+        <button class="primary-action" onclick="startRosary()">COMEÇAR A ORAR</button>
       </div>
 
       <div class="panel" id="guidedPrayer" hidden>
-        <div class="prayer-progress"><span id="progressBar"></span></div>
+
+        <div class="prayer-progress">
+          <span id="progressBar"></span>
+        </div>
+
         <div class="prayer-stage">
           <div class="bead" id="prayerBead">✧</div>
           <p class="eyebrow" id="prayerCounter">PREPARAÇÃO</p>
           <h3 id="prayerName">Sinal da Cruz</h3>
           <p id="prayerText">Em nome do Pai, e do Filho e do Espírito Santo. Ámen.</p>
         </div>
+
         <div class="action-row">
           <button class="secondary-action" onclick="previousPrayer()">← Anterior</button>
-          <button class="primary-action" onclick="nextPrayer()">PRÓXIMA ORAÇÃO →</button>
+          <button class="primary-action" id="nextPrayerButton" onclick="nextPrayer()">PRÓXIMA ORAÇÃO →</button>
         </div>
+
         <p class="muted" id="prayerMeditation" style="margin-top:22px;text-align:center"></p>
       </div>
+
     </section>
 
     <!-- LITURGIA -->
     <section class="screen" id="liturgia">
+
       <div class="screen-heading">
         <p class="eyebrow">VIDA DA IGREJA</p>
         <h2>Calendário litúrgico</h2>
         <p class="muted">Acompanha o calendário da Igreja em Portugal.</p>
       </div>
+
       <div class="liturgical-note">
         <p class="eyebrow">DIOCESE SELECIONADA</p>
         <h3>Setúbal</h3>
         <p class="muted">Diocese predefinida do Caminho de Maria.</p>
       </div>
+
       <div class="panel">
         <p class="eyebrow">CALENDÁRIO</p>
         <h3>Uma caminhada com a Igreja</h3>
@@ -878,82 +920,102 @@ background:
           de outras dioceses serão integradas numa fase seguinte.
         </p>
       </div>
+
     </section>
 
     <!-- ORAÇÕES -->
     <section class="screen" id="oracoes">
+
       <div class="screen-heading">
         <p class="eyebrow">ESPIRITUALIDADE</p>
         <h2>Biblioteca de orações</h2>
         <p class="muted">Orações tradicionais para acompanhar a vida espiritual.</p>
       </div>
+
       <div class="prayer-list">
+
         <button class="prayer-item" onclick="showPrayer('Ave Maria','Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Ámen.')">
           <strong>Ave Maria</strong><small>Oração mariana</small>
         </button>
+
         <button class="prayer-item" onclick="showPrayer('Pai-Nosso','Pai nosso, que estais nos Céus, santificado seja o vosso nome, venha a nós o vosso reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do mal. Ámen.')">
           <strong>Pai-Nosso</strong><small>Oração do Senhor</small>
         </button>
+
         <button class="prayer-item" onclick="showPrayer('Glória','Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Ámen.')">
           <strong>Glória</strong><small>Doxologia</small>
         </button>
+
         <button class="prayer-item" onclick="showPrayer('Salve-Rainha','Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, nos mostrai Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Ámen.')">
           <strong>Salve-Rainha</strong><small>Oração a Nossa Senhora</small>
         </button>
+
       </div>
+
       <div class="panel" id="selectedPrayer" hidden>
         <p class="eyebrow">MOMENTO DE ORAÇÃO</p>
         <h3 id="selectedPrayerTitle"></h3>
         <p id="selectedPrayerText" class="muted"></p>
       </div>
+
     </section>
 
     <!-- CONFISSÃO -->
     <section class="screen" id="confissao">
+
       <div class="screen-heading">
         <p class="eyebrow">RECONCILIAÇÃO</p>
         <h2>Preparar a Confissão</h2>
         <p class="muted">Um momento de silêncio, verdade e confiança na misericórdia de Deus.</p>
       </div>
+
       <div class="panel burgundy">
         <p class="eyebrow">ANTES DE COMEÇAR</p>
         <h3>Exame de consciência</h3>
         <p class="muted">Pede a Deus luz para reconhecer com sinceridade aquilo que precisa de conversão.</p>
       </div>
+
       <div class="panel">
         <h3>Uma oração de preparação</h3>
         <p class="muted">Senhor, iluminai a minha consciência e ajudai-me a reconhecer as minhas faltas. Dai-me arrependimento sincero e confiança na vossa misericórdia. Ámen.</p>
       </div>
+
       <div class="panel">
         <h3>Para refletir</h3>
         <p class="muted">Tenho reservado tempo para Deus? Tenho tratado o próximo com caridade? Tenho procurado viver na verdade, na justiça e no perdão?</p>
         <p class="muted">Este é um início de reflexão, não um exame de consciência completo. A preparação será aprofundada com referências à doutrina da Igreja.</p>
       </div>
+
     </section>
 
     <!-- CADERNO -->
     <section class="screen" id="caderno">
+
       <div class="screen-heading">
         <p class="eyebrow">INTENÇÕES DE ORAÇÃO</p>
         <h2>Caderno espiritual</h2>
         <p class="muted">Confia a Deus as pessoas e intenções que trazes no coração.</p>
       </div>
+
       <div class="panel">
         <label for="intentionInput" class="eyebrow">NOVA INTENÇÃO</label>
         <textarea id="intentionInput" class="form-field" placeholder="Escreve aqui a tua intenção de oração..."></textarea>
         <button class="primary-action" onclick="addIntention()">GUARDAR INTENÇÃO +</button>
       </div>
+
       <div class="panel">
         <p class="eyebrow">O TEU CADERNO</p>
         <div id="intentionsList">
           <p class="muted">Ainda não guardaste intenções.</p>
         </div>
       </div>
+
       <p class="muted" style="font-size:11px">
         As intenções ficam guardadas neste dispositivo. Não são enviadas
         para um servidor. Esta versão ainda não inclui cópia de segurança
         nem proteção por palavra-passe.
       </p>
+
     </section>
 
   </main>
@@ -964,42 +1026,62 @@ background:
   </footer>
 
   <nav class="bottom-nav" aria-label="Navegação principal">
+
     <button class="nav-item active" data-screen="inicio" onclick="showScreen('inicio')">
       <span>⌂</span><small>Início</small>
     </button>
+
     <button class="nav-item" data-screen="terco" onclick="showScreen('terco')">
       <span>✝</span><small>Terço</small>
     </button>
+
     <button class="nav-item" data-screen="liturgia" onclick="showScreen('liturgia')">
       <span>◷</span><small>Liturgia</small>
     </button>
+
     <button class="nav-item" data-screen="oracoes" onclick="showScreen('oracoes')">
       <span>✧</span><small>Orações</small>
     </button>
+
     <button class="nav-item" data-screen="caderno" onclick="showScreen('caderno')">
       <span>♡</span><small>Caderno</small>
     </button>
+
   </nav>
 
   <script>
-    const screens = ["inicio", "terco", "liturgia", "oracoes", "confissao", "caderno"];
+    const screens = [
+      "inicio",
+      "terco",
+      "liturgia",
+      "oracoes",
+      "confissao",
+      "caderno"
+    ];
 
     function showScreen(id) {
       screens.forEach(screen => {
-        document.getElementById(screen).classList.toggle("active", screen === id);
+        document.getElementById(screen).classList.toggle(
+          "active",
+          screen === id
+        );
       });
 
       document.querySelectorAll(".nav-item").forEach(item => {
-        item.classList.toggle("active", item.dataset.screen === id);
+        item.classList.toggle(
+          "active",
+          item.dataset.screen === id
+        );
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    /* MISTÉRIOS DO TERÇO */
+
     const mysteries = {
       gozosos: {
         title: "Mistérios Gozosos",
-        days: "Segundas-feiras e sábados",
         items: [
           "A Anunciação do Anjo a Nossa Senhora",
           "A Visitação de Nossa Senhora a Santa Isabel",
@@ -1010,7 +1092,6 @@ background:
       },
       luminosos: {
         title: "Mistérios Luminosos",
-        days: "Quintas-feiras",
         items: [
           "O Baptismo de Jesus no Jordão",
           "A Revelação de Jesus nas Bodas de Caná",
@@ -1021,7 +1102,6 @@ background:
       },
       dolorosos: {
         title: "Mistérios Dolorosos",
-        days: "Terças e sextas-feiras",
         items: [
           "A Agonia de Jesus no Horto",
           "A Flagelação de Jesus",
@@ -1032,7 +1112,6 @@ background:
       },
       gloriosos: {
         title: "Mistérios Gloriosos",
-        days: "Quartas-feiras e domingos",
         items: [
           "A Ressurreição de Jesus",
           "A Ascensão de Jesus ao Céu",
@@ -1076,31 +1155,45 @@ background:
 
     function selectMystery(key, button) {
       selectedMystery = key;
+
       document.querySelectorAll(".mystery-choice").forEach(item => {
         item.classList.remove("selected");
       });
+
       button.classList.add("selected");
-      document.getElementById("mysteryTitle").textContent = mysteries[key].title;
+
+      document.getElementById("mysteryTitle").textContent =
+        mysteries[key].title;
     }
 
     function startRosary() {
       prayerIndex = 0;
+
       document.getElementById("mysteryList").hidden = true;
       document.getElementById("prayerPanel").hidden = true;
       document.getElementById("guidedPrayer").hidden = false;
+
       renderPrayer();
     }
 
     function renderPrayer() {
       const step = prayerSteps[prayerIndex];
+
       document.getElementById("prayerName").textContent = step.name;
       document.getElementById("prayerText").textContent = step.text;
-      document.getElementById("prayerMeditation").textContent = step.meditation;
+      document.getElementById("prayerMeditation").textContent =
+        step.meditation;
+
       document.getElementById("prayerCounter").textContent =
         "ORAÇÃO " + (prayerIndex + 1) + " DE " + prayerSteps.length;
-      document.getElementById("prayerBead").textContent = "✧";
+
       document.getElementById("progressBar").style.width =
         ((prayerIndex + 1) / prayerSteps.length * 100) + "%";
+
+      document.getElementById("nextPrayerButton").textContent =
+        prayerIndex === prayerSteps.length - 1
+          ? "CONCLUIR PREPARAÇÃO"
+          : "PRÓXIMA ORAÇÃO →";
     }
 
     function nextPrayer() {
@@ -1108,15 +1201,25 @@ background:
         prayerIndex++;
         renderPrayer();
       } else {
-        document.getElementById("prayerName").textContent = "Preparação concluída";
+        document.getElementById("prayerName").textContent =
+          "Preparação concluída";
+
         document.getElementById("prayerText").textContent =
           "Agora podes continuar a meditar os cinco mistérios, rezando um Pai-Nosso, dez Ave-Marias e um Glória por cada mistério.";
+
         document.getElementById("prayerMeditation").textContent =
-          "Esta versão apresenta uma introdução guiada. A sequência completa do Terço será desenvolvida na próxima etapa.";
-        document.getElementById("prayerCounter").textContent = "CONTINUA A TUA ORAÇÃO";
+          "Esta versão apresenta uma introdução guiada. A sequência completa do Terço será desenvolvida numa próxima etapa.";
+
+        document.getElementById("prayerCounter").textContent =
+          "CONTINUA A TUA ORAÇÃO";
+
         document.getElementById("progressBar").style.width = "100%";
-        document.querySelector("#guidedPrayer .primary-action").textContent = "RECOMEÇAR";
-        document.querySelector("#guidedPrayer .primary-action").onclick = resetRosary;
+
+        document.getElementById("nextPrayerButton").textContent =
+          "VOLTAR AO INÍCIO";
+
+        document.getElementById("nextPrayerButton").onclick =
+          resetRosary;
       }
     }
 
@@ -1133,33 +1236,56 @@ background:
       document.getElementById("mysteryList").hidden = false;
       document.getElementById("prayerPanel").hidden = false;
       document.getElementById("guidedPrayer").hidden = true;
-      const next = document.querySelector("#guidedPrayer .primary-action");
-      next.textContent = "PRÓXIMA ORAÇÃO →";
-      next.onclick = nextPrayer;
+
+      prayerIndex = 0;
+
+      document.getElementById("nextPrayerButton").onclick =
+        nextPrayer;
+
+      document.getElementById("nextPrayerButton").textContent =
+        "PRÓXIMA ORAÇÃO →";
     }
+
+    /* BIBLIOTECA DE ORAÇÕES */
 
     function showPrayer(title, text) {
       document.getElementById("selectedPrayer").hidden = false;
-      document.getElementById("selectedPrayerTitle").textContent = title;
-      document.getElementById("selectedPrayerText").textContent = text;
-      document.getElementById("selectedPrayer").scrollIntoView({ behavior: "smooth" });
+
+      document.getElementById("selectedPrayerTitle").textContent =
+        title;
+
+      document.getElementById("selectedPrayerText").textContent =
+        text;
+
+      document.getElementById("selectedPrayer").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
     }
+
+    /* CADERNO DE INTENÇÕES */
 
     function loadIntentions() {
       try {
-        return JSON.parse(localStorage.getItem("caminhoMariaIntentions") || "[]");
+        return JSON.parse(
+          localStorage.getItem("caminhoMariaIntentions") || "[]"
+        );
       } catch {
         return [];
       }
     }
 
     function saveIntentions(items) {
-      localStorage.setItem("caminhoMariaIntentions", JSON.stringify(items));
+      localStorage.setItem(
+        "caminhoMariaIntentions",
+        JSON.stringify(items)
+      );
     }
 
     function renderIntentions() {
       const list = document.getElementById("intentionsList");
       const items = loadIntentions();
+
       list.replaceChildren();
 
       if (!items.length) {
@@ -1181,6 +1307,7 @@ background:
         remove.type = "button";
         remove.textContent = "Apagar";
         remove.setAttribute("aria-label", "Apagar intenção");
+
         remove.addEventListener("click", () => {
           const updated = loadIntentions();
           updated.splice(index, 1);
@@ -1204,7 +1331,9 @@ background:
 
       const items = loadIntentions();
       items.unshift(value);
+
       saveIntentions(items);
+
       input.value = "";
       renderIntentions();
     }
