@@ -676,6 +676,46 @@
         transition-duration: .01ms !important;
       }
     }
+    
+/* CAMINHO DE MARIA — LUZ E ARQUITETURA */
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  width: 290px;
+  height: 390px;
+  left: 50%;
+  top: 35px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(226,190,105,.65);
+  border-radius: 150px 150px 12px 12px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255,230,170,.30), transparent 58%);
+  box-shadow:
+    0 0 45px rgba(220,180,90,.16),
+    inset 0 0 45px rgba(220,180,90,.10);
+  z-index: -1;
+}
+
+.home-hero::after {
+  content: "✧";
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f0d99c;
+  font-size: 58px;
+  text-shadow: 0 0 35px rgba(255,220,150,.75);
+  z-index: -1;
+}
+
+@media (max-width: 480px) {
+  .home-hero::before {
+    width: 250px;
+    height: 340px;
+  }
+}
+
   </style>
 </head>
 
