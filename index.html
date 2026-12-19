@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263D73">
+  <title>Caminho de Maria</title>
+  <style>
+    :root {
+      --azul: #263D73;
+      --branco: #FFFFFF;
+      --dourado: #D5AD45;
+      --vermelho: #B51F32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--branco);
+      color: var(--azul);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: var(--azul);
+      color: var(--branco);
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
+    .lema {
+      color: var(--dourado);
+      font-style: italic;
+    }
+
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 28px 20px;
+    }
+
+    .secao {
+      border-bottom: 1px solid var(--dourado);
+      padding: 18px 0;
+    }
+
+    button {
+      background: var(--azul);
+      color: white;
+      border: 1px solid var(--dourado);
+      padding: 14px 22px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>CAMINHO DE MARIA</p>
+    <h1>Ad Iesum<br>per Mariam</h1>
+    <p class="lema">Um caminho de oração</p>
+  </header>
+
+  <main>
+    <section class="secao">
+      <h2>O Santo Terço</h2>
+      <p>Reza e medita os mistérios do Rosário.</p>
+      <button onclick="alert('Bem-vindo ao Santo Terço')">
+        Começar
+      </button>
+    </section>
+
+    <section class="secao">
+      <h2>Liturgia</h2>
+      <p>Acompanha o calendário litúrgico.</p>
+    </section>
+
+    <section class="secao">
+      <h2>Orações</h2>
+      <p>Encontra momentos de oração diária.</p>
+    </section>
+  </main>
+
+</body>
+</html>
