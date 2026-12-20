@@ -2493,7 +2493,7 @@ async function loadChurchSchedules(churches){
       const churchName=normalizeChurchName(church.name);
       church.scheduleRecord=records.find(record=>{
         const candidates=[record.church_name,...(Array.isArray(record.aliases)?record.aliases:[])].map(normalizeChurchName);
-        return candidates.some(candidate=>candidate===churchName||candidate.includes(churchName)||churchName.includes(candidate));
+        return candidates.includes(churchName);
       })||null;
     });
   }catch(_error){}
