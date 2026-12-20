@@ -907,6 +907,77 @@
 .mary-path-purpose strong{display:block;margin-bottom:8px;color:var(--gold-light);font-size:11px;letter-spacing:1.4px}
 .mary-path-purpose p{margin:0;font-size:15px}
 
+/* SANTO DO DIA — CALENDÁRIO OFICIAL DE PORTUGAL */
+const DAILY_SAINT_URL = "https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/daily-saint-calendar";
+let saintLoadedDate = "";
+let saintLoadInProgress = false;
+
+function portugalTodayISO() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = (type) => parts.find((item) => item.type === type)?.value || "";
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+
+function formatPortugalDate(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day, 12)).toLocaleDateString("pt-PT", {
+    timeZone: "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+}
+
+async function loadDailySaint(force = false) {
+  const today = portugalTodayISO();
+  if (saintLoadInProgress || (!force && saintLoadedDate === today)) return;
+  saintLoadInProgress = true;
+
+  const dateLabel = document.getElementById("saintTodayDate");
+  const title = document.getElementById("saintTodayTitle");
+  const description = document.getElementById("saintTodayDescription");
+  const reflectionTitle = document.getElementById("saintReflectionTitle");
+  const reflectionText = document.getElementById("saintReflectionText");
+  const notice = document.getElementById("saintCalendarNotice");
+
+  dateLabel.textContent = "CALENDÁRIO LITÚRGICO · " + formatPortugalDate(today).toLocaleUpperCase("pt-PT");
+  title.textContent = "A consultar o calendário oficial…";
+  description.textContent = "Estamos a confirmar a celebração e o santo indicado para esta data.";
+
+  try {
+    const response = await fetch(DAILY_SAINT_URL + "?date=" + encodeURIComponent(today), {
+      method: "GET", headers: { "Accept": "application/json" }, cache: "no-store"
+    });
+    const data = await response.json();
+    if (!response.ok || !data || data.date !== today) {
+      throw new Error(data && data.error ? data.error : "Não foi possível confirmar a data.");
+    }
+
+    title.textContent = data.saint_name || data.celebration || "Celebração litúrgica do dia";
+    if (data.saint_name) {
+      description.textContent = data.agenda || "Santo indicado na Liturgia Diária do Secretariado Nacional de Liturgia.";
+      reflectionTitle.textContent = "Um testemunho a conhecer";
+      reflectionText.textContent = "A Igreja apresenta hoje " + data.saint_name + ". A sua memória deve ser entendida segundo as normas litúrgicas próprias desta data. Procuremos acolher o seu exemplo e crescer na fidelidade a Cristo.";
+    } else {
+      description.textContent = data.agenda || "Hoje não foi identificada uma entrada própria na secção Santo. A celebração litúrgica do dia mantém o lugar central.";
+      reflectionTitle.textContent = "Caminhar com a Igreja";
+      reflectionText.textContent = "Mesmo nos dias sem memória própria de um santo, somos chamados à santidade. Acolhamos a Palavra de Deus e vivamos este dia com fé, esperança e caridade.";
+    }
+    notice.textContent = data.note + " Fonte: Secretariado Nacional de Liturgia — Portugal.";
+    saintLoadedDate = today;
+  } catch (error) {
+    title.textContent = "Calendário temporariamente indisponível";
+    description.textContent = error.message || "Não foi possível consultar a fonte oficial. Tenta novamente.";
+    reflectionTitle.textContent = "Permanece em oração";
+    reflectionText.textContent = "Enquanto aguardamos a confirmação do calendário, conserva o coração unido a Cristo e à oração da Igreja.";
+    notice.textContent = "A consulta será tentada novamente quando voltares a abrir esta secção.";
+  } finally {
+    saintLoadInProgress = false;
+  }
+}
+
+/* A data é recalculada sempre que a secção é aberta. */
+loadDailySaint();
+
 /* SANTUÁRIO DE ORAÇÃO */
 .sanctuary-hero{margin:18px 0 24px;padding:34px 22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(213,173,69,.16),transparent 68%),linear-gradient(160deg,rgba(38,61,115,.45),rgba(8,15,32,.8));border:1px solid rgba(213,173,69,.38);border-radius:4px 4px 28px 4px}
 .sanctuary-symbol{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);font-family:Georgia,serif;font-size:34px;box-shadow:0 0 38px rgba(213,173,69,.12)}
@@ -1522,19 +1593,19 @@
       <div class="screen-heading">
         <p class="eyebrow">SANTORAL DA IGREJA</p>
         <h2>Santo do Dia</h2>
-        <p class="muted">Conhece os santos e aprende com o seu testemunho de fé.</p>
+        <p class="muted">Uma proposta diária de conhecimento, meditação e oração, em comunhão com a Igreja em Portugal.</p>
       </div>
 
       <div class="panel burgundy" id="saintTodayCurrent">
-        <p class="eyebrow">CALENDÁRIO LITÚRGICO · 20 DE DEZEMBRO DE 2026</p>
-        <h3>Domingo IV do Advento</h3>
-        <p class="muted">Neste domingo, a celebração do Advento tem precedência sobre as memórias dos santos. A liturgia convida-nos a contemplar a disponibilidade de Maria e o seu acolhimento da vontade de Deus.</p>
+        <p class="eyebrow" id="saintTodayDate">CALENDÁRIO LITÚRGICO · A CONSULTAR</p>
+        <h3 id="saintTodayTitle">A consultar o calendário oficial…</h3>
+        <p class="muted" id="saintTodayDescription">Aguarda um momento enquanto confirmamos a celebração do dia.</p>
       </div>
 
       <div class="panel" id="saintTodayReflection">
-        <p class="eyebrow">UMA MENSAGEM PARA HOJE</p>
-        <h3>«Faça-se em mim segundo a vossa palavra.»</h3>
-        <p class="muted">Como Maria, somos chamados a acolher Deus com confiança e a transformar a fé em disponibilidade, serviço e amor concreto.</p>
+        <p class="eyebrow" id="saintReflectionEyebrow">UMA MENSAGEM PARA HOJE</p>
+        <h3 id="saintReflectionTitle">Caminhar com a Igreja</h3>
+        <p class="muted" id="saintReflectionText">A santidade cresce na fidelidade quotidiana, na escuta da Palavra e no amor colocado em gestos concretos.</p>
       </div>
 
       <div class="panel">
@@ -1543,7 +1614,8 @@
         <p class="muted">Senhor, dá-me um coração disponível como o de Maria. Ensina-me a escutar a tua Palavra, a confiar na tua presença e a responder com generosidade ao teu chamamento. Ámen.</p>
       </div>
 
-      <p class="muted" id="saintCalendarNotice">As próximas entradas do santoral serão apresentadas após confirmação no calendário litúrgico de Portugal.</p>
+      <p class="muted" id="saintCalendarNotice">A informação é consultada diariamente no Secretariado Nacional de Liturgia. A possibilidade de celebrar uma memória depende das normas litúrgicas do dia.</p>
+      <button class="secondary-action" type="button" onclick="loadDailySaint(true)">↻ Atualizar</button>
       <button class="secondary-action" type="button" onclick="showScreen('inicio')">← Voltar ao início</button>
     </section>
 
@@ -1821,6 +1893,7 @@
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (id === "santo-dia") loadDailySaint();
     }
 /* LITURGIA DO DIA — CAMINHO DE MARIA */
 
