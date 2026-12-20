@@ -907,86 +907,6 @@
 .mary-path-purpose strong{display:block;margin-bottom:8px;color:var(--gold-light);font-size:11px;letter-spacing:1.4px}
 .mary-path-purpose p{margin:0;font-size:15px}
 
-/* SANTO DO DIA — CALENDÁRIO OFICIAL DE PORTUGAL */
-const DAILY_SAINT_URL = "https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/daily-saint-calendar";
-let saintLoadedDate = "";
-let saintLoadInProgress = false;
-
-function portugalTodayISO() {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit"
-  }).formatToParts(new Date());
-  const part = (type) => parts.find((item) => item.type === type)?.value || "";
-  return part("year") + "-" + part("month") + "-" + part("day");
-}
-
-function formatPortugalDate(isoDate) {
-  const [year, month, day] = isoDate.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, day, 12)).toLocaleDateString("pt-PT", {
-    timeZone: "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", year: "numeric"
-  });
-}
-
-async function loadDailySaint(force = false) {
-  const today = portugalTodayISO();
-  if (saintLoadInProgress || (!force && saintLoadedDate === today)) return;
-  saintLoadInProgress = true;
-
-  const dateLabel = document.getElementById("saintTodayDate");
-  const title = document.getElementById("saintTodayTitle");
-  const description = document.getElementById("saintTodayDescription");
-  const reflectionTitle = document.getElementById("saintReflectionTitle");
-  const reflectionText = document.getElementById("saintReflectionText");
-  const notice = document.getElementById("saintCalendarNotice");
-
-  dateLabel.textContent = "CALENDÁRIO LITÚRGICO · " + formatPortugalDate(today).toLocaleUpperCase("pt-PT");
-  title.textContent = "A consultar o calendário oficial…";
-  description.textContent = "Estamos a confirmar a celebração e o santo indicado para esta data.";
-
-  try {
-    const response = await fetch(DAILY_SAINT_URL + "?date=" + encodeURIComponent(today), {
-      method: "GET", headers: { "Accept": "application/json" }, cache: "no-store"
-    });
-    const data = await response.json();
-    if (!response.ok || !data || data.date !== today) {
-      throw new Error(data && data.error ? data.error : "Não foi possível confirmar a data.");
-    }
-
-    // A celebração do calendário tem sempre prioridade sobre o nome do santo.
-    title.textContent = data.celebration || "Celebração litúrgica do dia";
-    if (data.saint_name && data.saint_status === "optional_memorial") {
-      description.textContent = (data.agenda || "Celebração ferial") + " · Memória facultativa: " + data.saint_name + ".";
-      reflectionTitle.textContent = "Um testemunho a conhecer";
-      reflectionText.textContent = data.saint_name + " é indicado pela fonte oficial como memória facultativa. A celebração principal permanece a do dia litúrgico. Podemos, ainda assim, conhecer o seu testemunho e acolher o seu exemplo de fidelidade a Cristo.";
-    } else if (data.saint_name && data.saint_status === "obligatory_memorial") {
-      description.textContent = (data.agenda || "Celebração litúrgica") + " · Memória obrigatória: " + data.saint_name + ".";
-      reflectionTitle.textContent = "Um testemunho a conhecer";
-      reflectionText.textContent = "A fonte oficial indica hoje a memória de " + data.saint_name + ". Procuremos acolher o seu exemplo e crescer na fidelidade a Cristo.";
-    } else if (data.saint_name) {
-      description.textContent = (data.agenda || "Celebração litúrgica") + " · Santo indicado: " + data.saint_name + ".";
-      reflectionTitle.textContent = "Um testemunho a conhecer";
-      reflectionText.textContent = data.saint_name + " aparece na secção Santo da fonte oficial. Esta indicação não altera, por si só, a celebração litúrgica principal do dia.";
-    } else {
-      description.textContent = data.agenda || "A celebração litúrgica do dia mantém o lugar central.";
-      reflectionTitle.textContent = "Caminhar com a Igreja";
-      reflectionText.textContent = "Mesmo nos dias sem memória própria de um santo, somos chamados à santidade. Acolhamos a Palavra de Deus e vivamos este dia com fé, esperança e caridade.";
-    }
-    notice.textContent = (data.note || "Informação consultada no calendário litúrgico oficial.") + " Fonte: Secretariado Nacional de Liturgia — Portugal.";
-    saintLoadedDate = today;
-  } catch (error) {
-    title.textContent = "Calendário temporariamente indisponível";
-    description.textContent = error.message || "Não foi possível consultar a fonte oficial. Tenta novamente.";
-    reflectionTitle.textContent = "Permanece em oração";
-    reflectionText.textContent = "Enquanto aguardamos a confirmação do calendário, conserva o coração unido a Cristo e à oração da Igreja.";
-    notice.textContent = "A consulta será tentada novamente quando voltares a abrir esta secção.";
-  } finally {
-    saintLoadInProgress = false;
-  }
-}
-
-/* A data é recalculada sempre que a secção é aberta. */
-loadDailySaint();
-
 /* SANTUÁRIO DE ORAÇÃO */
 .sanctuary-hero{margin:18px 0 24px;padding:34px 22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(213,173,69,.16),transparent 68%),linear-gradient(160deg,rgba(38,61,115,.45),rgba(8,15,32,.8));border:1px solid rgba(213,173,69,.38);border-radius:4px 4px 28px 4px}
 .sanctuary-symbol{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);font-family:Georgia,serif;font-size:34px;box-shadow:0 0 38px rgba(213,173,69,.12)}
@@ -2181,6 +2101,86 @@ select:focus-visible {
   </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+/* SANTO DO DIA — CALENDÁRIO OFICIAL DE PORTUGAL */
+const DAILY_SAINT_URL = "https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/daily-saint-calendar";
+let saintLoadedDate = "";
+let saintLoadInProgress = false;
+
+function portugalTodayISO() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = (type) => parts.find((item) => item.type === type)?.value || "";
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+
+function formatPortugalDate(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day, 12)).toLocaleDateString("pt-PT", {
+    timeZone: "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+}
+
+async function loadDailySaint(force = false) {
+  const today = portugalTodayISO();
+  if (saintLoadInProgress || (!force && saintLoadedDate === today)) return;
+  saintLoadInProgress = true;
+
+  const dateLabel = document.getElementById("saintTodayDate");
+  const title = document.getElementById("saintTodayTitle");
+  const description = document.getElementById("saintTodayDescription");
+  const reflectionTitle = document.getElementById("saintReflectionTitle");
+  const reflectionText = document.getElementById("saintReflectionText");
+  const notice = document.getElementById("saintCalendarNotice");
+
+  dateLabel.textContent = "CALENDÁRIO LITÚRGICO · " + formatPortugalDate(today).toLocaleUpperCase("pt-PT");
+  title.textContent = "A consultar o calendário oficial…";
+  description.textContent = "Estamos a confirmar a celebração e o santo indicado para esta data.";
+
+  try {
+    const response = await fetch(DAILY_SAINT_URL + "?date=" + encodeURIComponent(today), {
+      method: "GET", headers: { "Accept": "application/json" }, cache: "no-store"
+    });
+    const data = await response.json();
+    if (!response.ok || !data || data.date !== today) {
+      throw new Error(data && data.error ? data.error : "Não foi possível confirmar a data.");
+    }
+
+    // A celebração do calendário tem sempre prioridade sobre o nome do santo.
+    title.textContent = data.celebration || "Celebração litúrgica do dia";
+    if (data.saint_name && data.saint_status === "optional_memorial") {
+      description.textContent = (data.agenda || "Celebração ferial") + " · Memória facultativa: " + data.saint_name + ".";
+      reflectionTitle.textContent = "Um testemunho a conhecer";
+      reflectionText.textContent = data.saint_name + " é indicado pela fonte oficial como memória facultativa. A celebração principal permanece a do dia litúrgico. Podemos, ainda assim, conhecer o seu testemunho e acolher o seu exemplo de fidelidade a Cristo.";
+    } else if (data.saint_name && data.saint_status === "obligatory_memorial") {
+      description.textContent = (data.agenda || "Celebração litúrgica") + " · Memória obrigatória: " + data.saint_name + ".";
+      reflectionTitle.textContent = "Um testemunho a conhecer";
+      reflectionText.textContent = "A fonte oficial indica hoje a memória de " + data.saint_name + ". Procuremos acolher o seu exemplo e crescer na fidelidade a Cristo.";
+    } else if (data.saint_name) {
+      description.textContent = (data.agenda || "Celebração litúrgica") + " · Santo indicado: " + data.saint_name + ".";
+      reflectionTitle.textContent = "Um testemunho a conhecer";
+      reflectionText.textContent = data.saint_name + " aparece na secção Santo da fonte oficial. Esta indicação não altera, por si só, a celebração litúrgica principal do dia.";
+    } else {
+      description.textContent = data.agenda || "A celebração litúrgica do dia mantém o lugar central.";
+      reflectionTitle.textContent = "Caminhar com a Igreja";
+      reflectionText.textContent = "Mesmo nos dias sem memória própria de um santo, somos chamados à santidade. Acolhamos a Palavra de Deus e vivamos este dia com fé, esperança e caridade.";
+    }
+    notice.textContent = (data.note || "Informação consultada no calendário litúrgico oficial.") + " Fonte: Secretariado Nacional de Liturgia — Portugal.";
+    saintLoadedDate = today;
+  } catch (error) {
+    title.textContent = "Calendário temporariamente indisponível";
+    description.textContent = error.message || "Não foi possível consultar a fonte oficial. Tenta novamente.";
+    reflectionTitle.textContent = "Permanece em oração";
+    reflectionText.textContent = "Enquanto aguardamos a confirmação do calendário, conserva o coração unido a Cristo e à oração da Igreja.";
+    notice.textContent = "A consulta será tentada novamente quando voltares a abrir esta secção.";
+  } finally {
+    saintLoadInProgress = false;
+  }
+}
+
+/* A data é recalculada sempre que a secção é aberta. */
+loadDailySaint();
+
     const screens = [
   "inicio",
   "caminho-maria",
