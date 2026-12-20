@@ -1963,9 +1963,9 @@ img, video, iframe, canvas, svg {
       </div>
       <div class="locator-results-head">
         <h2>Igrejas católicas</h2>
-        <span id="churchResultCount" class="muted">0 resultados</span>
+        <span id="churchResultCount" class="muted" role="status" aria-live="polite" aria-atomic="true">0 resultados</span>
       </div>
-      <div id="churchResults" class="church-results">
+      <div id="churchResults" class="church-results" role="region" aria-label="Resultados de igrejas católicas" aria-live="polite" aria-relevant="additions text">
         <p class="muted">Os resultados aparecerão aqui.</p>
       </div>
       <p class="locator-disclaimer">Os locais são identificados através de dados cartográficos colaborativos do OpenStreetMap. Os horários de Missas, Confissões e Adoração não são fornecidos de forma fiável por esta fonte; serão apresentados apenas quando forem confirmados por uma fonte paroquial ou diocesana.</p>
@@ -2730,7 +2730,7 @@ function renderChurchResults(churches,lat,lon){
     card.appendChild(heading);
     const distance=document.createElement("p");distance.className="church-distance";distance.textContent=distanceKm(lat,lon,church.lat,church.lon).toFixed(1)+" km de distância";card.appendChild(distance);
     if(church.address){const address=document.createElement("p");address.className="church-address";address.textContent=church.address;card.appendChild(address);}
-    const details=document.createElement("details");details.className="church-details";
+    const details=document.createElement("details");details.className="church-details";details.setAttribute("aria-label","Horários e detalhes de "+church.name);
     const summary=document.createElement("summary");summary.textContent="Ver horários e detalhes";details.appendChild(summary);
     const schedule=document.createElement("div");schedule.className="church-schedule";
     const record=church.scheduleRecord;
@@ -2756,7 +2756,7 @@ function renderChurchResults(churches,lat,lon){
     }
     schedule.appendChild(source);
     details.appendChild(schedule);card.appendChild(details);
-    const link=document.createElement("a");link.className="church-directions";link.href="https://www.openstreetmap.org/directions?from="+lat+","+lon+"&to="+church.lat+","+church.lon;link.target="_blank";link.rel="noopener";link.textContent="Ver indicações";card.appendChild(link);
+    const link=document.createElement("a");link.className="church-directions";link.href="https://www.openstreetmap.org/directions?from="+lat+","+lon+"&to="+church.lat+","+church.lon;link.target="_blank";link.rel="noopener";link.textContent="Ver indicações";link.setAttribute("aria-label","Ver indicações para "+church.name);card.appendChild(link);
     list.appendChild(card);
   });
 }
