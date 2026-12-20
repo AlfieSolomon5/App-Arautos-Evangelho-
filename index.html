@@ -2093,11 +2093,11 @@ a:focus-visible {
 
       <div class="panel" id="guidedPrayer" hidden>
 
-        <div class="prayer-progress">
+        <div class="prayer-progress" id="rosaryProgress" role="progressbar" aria-label="Progresso do Santo Terço" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <span id="progressBar"></span>
         </div>
 
-        <div class="prayer-stage">
+        <div class="prayer-stage" aria-live="polite" aria-atomic="true">
           <div class="bead" id="prayerBead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></div>
           <p class="eyebrow" id="prayerCounter">PREPARAÇÃO</p>
           <h3 id="prayerName">Sinal da Cruz</h3>
@@ -3499,8 +3499,9 @@ loadDailyLiturgy();
       document.getElementById("prayerMeditation").textContent = step.meditation;
       document.getElementById("prayerCounter").textContent =
         "PASSO " + (prayerIndex + 1) + " DE " + activeRosarySteps.length;
-      document.getElementById("progressBar").style.width =
-        ((prayerIndex + 1) / activeRosarySteps.length * 100) + "%";
+      const progress = Math.round((prayerIndex + 1) / activeRosarySteps.length * 100);
+      document.getElementById("progressBar").style.width = progress + "%";
+      document.getElementById("rosaryProgress").setAttribute("aria-valuenow", String(progress));
       const mysteryProgress = document.getElementById("rosaryMysteryProgress");
       if(step.decade) mysteryProgress.textContent = " " + mysteries[selectedMystery].title + " · Dezena " + step.decade + " de 5";
       else mysteryProgress.textContent = step.kind === "preparation" ? "Preparação inicial" : "Conclusão do Terço";
@@ -3520,6 +3521,7 @@ loadDailyLiturgy();
         document.getElementById("prayerCounter").textContent = "ORAÇÃO CONCLUÍDA";
         document.getElementById("rosaryMysteryProgress").textContent = "As cinco dezenas foram percorridas.";
         document.getElementById("progressBar").style.width = "100%";
+        document.getElementById("rosaryProgress").setAttribute("aria-valuenow", "100");
         document.getElementById("prayerBead").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg>';
         document.getElementById("nextPrayerButton").textContent = "VOLTAR AOS MISTÉRIOS";
         document.getElementById("nextPrayerButton").onclick = resetRosary;
