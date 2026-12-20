@@ -1356,7 +1356,32 @@
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+/* EVANGELHO DO DIA */
 
+function initializeDailyGospel() {
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  const dateString = `${year}-${month}-${day}`;
+
+  const formattedDate = today.toLocaleDateString("pt-PT", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  document.getElementById("gospelDate").textContent =
+    formattedDate;
+
+  document.getElementById("gospelLink").href =
+    `https://liturgia.pt/liturgiadiaria/dia.php?data=${dateString}`;
+}
+
+initializeDailyGospel();
     /* MISTÉRIOS DO TERÇO */
 
     const mysteries = {
