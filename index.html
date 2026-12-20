@@ -1736,7 +1736,7 @@ button, a, input, textarea, select {
       <div class="section-intro">
         <p class="eyebrow">PRESENÇA E COMUNHÃO</p>
         <h1>Encontrar uma Igreja</h1>
-        <p class="muted">Descobre igrejas e paróquias perto de ti, onde quer que estejas.</p>
+        <p class="muted">Descobre igrejas, paróquias, capelas e santuários católicos perto de ti, onde quer que estejas.</p>
       </div>
       <div class="locator-panel">
         <label for="churchSearch">Localidade ou código postal</label>
@@ -1747,11 +1747,11 @@ button, a, input, textarea, select {
         <button type="button" class="secondary-action" onclick="locateNearbyChurches()">◎ Usar a minha localização</button>
         <p class="locator-status" id="churchLocatorStatus" role="status" aria-live="polite">Pesquisa uma localidade ou permite o acesso à localização do teu dispositivo.</p>
       </div>
-      <div id="churchMap" class="church-map" role="application" aria-label="Mapa de igrejas próximas">
+      <div id="churchMap" class="church-map" role="application" aria-label="Mapa de igrejas católicas próximas">
         <p class="map-placeholder">O mapa será apresentado depois de escolheres uma localização.</p>
       </div>
       <div class="locator-results-head">
-        <h2>Igrejas e locais de culto</h2>
+        <h2>Igrejas católicas</h2>
         <span id="churchResultCount" class="muted">0 resultados</span>
       </div>
       <div id="churchResults" class="church-results">
@@ -2431,9 +2431,12 @@ async function findChurchesNear(lat,lon,placeLabel){
     }
     if(!data) throw new Error("A localidade foi encontrada, mas os servidores cartográficos não responderam. O mapa pode estar temporariamente limitado; tenta novamente mais tarde.");
     const churches=(data.elements||[]).map(item=>{
-      const tags=item.tags||{};const point=item.type==="node"?{lat:item.lat,lon:item.lon}:item.center;
-      if(!point||(tags.religion&&tags.religion!=="christian"))return null;
-      return {id:item.type+"/"+item.id,name:tags.name||tags["name:pt"]||"Igreja ou local de culto",lat:point.lat,lon:point.lon,address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:postcode"],tags["addr:city"]].filter(Boolean).join(", "),denomination:tags.denomination||"",opening:tags.opening_hours||""};
+      const tags=item.tags||{};
+      const point=item.type==="node"?{lat:item.lat,lon:item.lon}:item.center;
+      const denomination=String(tags.denomination||"").toLowerCase().replace(/[-_]/g," ").trim();
+      const isCatholic=denomination==="catholic"||denomination==="roman catholic"||denomination.includes("catholic church");
+      if(!point||tags.religion!=="christian"||!isCatholic)return null;
+      return {id:item.type+"/"+item.id,name:tags.name||tags["name:pt"]||"Igreja Católica",lat:point.lat,lon:point.lon,address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:postcode"],tags["addr:city"]].filter(Boolean).join(", "),denomination:"Católica",opening:tags.opening_hours||""};
     }).filter(Boolean);
     const unique=[...new Map(churches.map(item=>[item.id,item])).values()];
     unique.sort((a,b)=>distanceKm(lat,lon,a.lat,a.lon)-distanceKm(lat,lon,b.lat,b.lon));
@@ -2445,7 +2448,7 @@ async function findChurchesNear(lat,lon,placeLabel){
       churchMapMarkers.push(marker);
     });
     renderChurchResults(nearby,lat,lon);
-    setChurchLocatorStatus(nearby.length?nearby.length+" locais encontrados num raio de 5 km de "+placeLabel+".":"Não foram encontrados locais cartografados num raio de 5 km. Podes tentar outra localidade.");
+    setChurchLocatorStatus(nearby.length?nearby.length+" igrejas católicas encontradas num raio de 5 km de "+placeLabel+".":"Não foram encontradas igrejas católicas identificadas nos dados cartográficos num raio de 5 km. Podes tentar outra localidade.");
   }catch(error){setChurchLocatorStatus(error.message||"Ocorreu um erro na pesquisa.",true);}
 }
 function distanceKm(lat1,lon1,lat2,lon2){
