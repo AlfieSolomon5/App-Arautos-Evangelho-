@@ -1802,6 +1802,25 @@ a:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 4px;
 }
+#intentionInput {
+  min-height: 130px;
+  line-height: 1.75;
+  resize: vertical;
+}
+#intentionsList .intention {
+  align-items: flex-start;
+}
+#intentionsList .intention span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+#intentionsList .intention button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 10px;
+}
 </style>
 </head>
 
@@ -2543,13 +2562,14 @@ a:focus-visible {
 
       <div class="panel">
         <label for="intentionInput" class="eyebrow">NOVA INTENÇÃO</label>
-        <textarea id="intentionInput" class="form-field" placeholder="Escreve aqui a tua intenção de oração..."></textarea>
+        <textarea id="intentionInput" class="form-field" maxlength="2000" rows="4" aria-describedby="intentionInputHelp" placeholder="Escreve aqui a tua intenção de oração..."></textarea>
+        <p class="muted" id="intentionInputHelp" style="font-size:12px;line-height:1.6">Até 2000 caracteres. As tuas intenções são pessoais e só ficam visíveis na tua conta ou neste dispositivo.</p>
         <button type="button" class="primary-action" onclick="addIntention()">GUARDAR INTENÇÃO +</button>
       </div>
 
       <div class="panel">
         <p class="eyebrow">O TEU CADERNO</p>
-        <div id="intentionsList">
+        <div id="intentionsList" role="region" aria-label="Intenções guardadas" aria-live="polite" aria-relevant="additions removals text" aria-atomic="false">
           <p class="muted">Ainda não guardaste intenções.</p>
         </div>
       </div>
@@ -3871,6 +3891,8 @@ function renderIntentions() {
 
     remove.type = "button";
     remove.textContent = "Apagar";
+    const intentionLabel = (currentUser ? item.content : item).replace(/\s+/g, " ").trim();
+    remove.setAttribute("aria-label", "Apagar intenção: " + intentionLabel.slice(0, 100));
 
     remove.addEventListener("click", async () => {
       if (currentUser) {
