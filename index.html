@@ -3511,7 +3511,7 @@ async function submitAuth() {
 
   const button = document.getElementById("authSubmitButton");
 
-  if (authMode !== "password" && authMode !== "reset" && !email) {
+  if (authMode !== "password" && !email) {
     showAuthMessage("Introduz o teu endereço de email.", true);
     return;
   }
