@@ -1047,6 +1047,12 @@
     font-size: 9px;
   }
 }
+  
+    .feature-icon svg,.sanctuary-symbol svg,.sanctuary-choice svg,.gospel-ornament svg,.mystery-mark svg,.bead svg,.account-emblem svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;display:block}
+    .sanctuary-choice svg{margin:0 auto 5px}
+    .mystery-mark{display:inline-flex;align-items:center;color:var(--gold)}
+    .mystery-mark svg{width:17px;height:17px}
+
   </style>
 </head>
 
@@ -1095,7 +1101,7 @@
 
 <section class="daily-gospel">
 
-  <div class="gospel-ornament">✧</div>
+  <div class="gospel-ornament"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></div>
 
   <p class="eyebrow">A PALAVRA E A VIDA DA IGREJA</p>
 
@@ -1138,7 +1144,7 @@
       <div class="feature-grid">
 
         <button class="feature wide" onclick="showScreen('terco')">
-          <div class="feature-icon">✝</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="4.1" r="1"/><circle cx="18.2" cy="8" r="1"/><circle cx="18.2" cy="16" r="1"/><circle cx="12" cy="19.9" r="1"/><circle cx="5.8" cy="16" r="1"/><circle cx="5.8" cy="8" r="1"/></svg></div>
           <div>
             <h3>Santo Terço</h3>
             <p>Contempla os mistérios de Cristo com Maria.</p>
@@ -1147,19 +1153,19 @@
         </button>
 
         <button class="feature" onclick="showScreen('caminho-maria')">
-          <div class="feature-icon">✿</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4.5C10 4 5 8.5 5 14a5 5 0 0 0 5 5c5.5 0 10-5 9.5-14.5Z"/><path d="M4 20 15.5 8.5"/></svg></div>
           <div><h3>Caminho com Maria</h3><p>Uma reflexão e um propósito para cada dia.</p></div>
           <span class="feature-arrow">↗</span>
         </button>
 
         <button class="feature" onclick="showScreen('santuario')">
-          <div class="feature-icon">☼</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="8.2"/></svg></div>
           <div><h3>Santuário de Oração</h3><p>Encontra um instante de silêncio na presença de Deus.</p></div>
           <span class="feature-arrow">↗</span>
         </button>
 
         <button class="feature" onclick="showScreen('liturgia')">
-          <div class="feature-icon">◷</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="1.8"/><path d="M8 3.8v3.5M16 3.8v3.5M4 9.5h16M8 13h2M14 13h2M8 16.5h2"/></svg></div>
           <div>
             <h3>Liturgia</h3>
             <p>O ritmo espiritual da Igreja.</p>
@@ -1168,7 +1174,7 @@
         </button>
 
         <button class="feature burgundy" onclick="showScreen('oracoes')">
-          <div class="feature-icon">✧</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3.2-.9 5.8-.3 8 1.7v12c-2.2-2-4.8-2.6-8-1.7z"/><path d="M20 5.5c-3.2-.9-5.8-.3-8 1.7v12c2.2-2 4.8-2.6 8-1.7z"/></svg></div>
           <div>
             <h3>Orações</h3>
             <p>Orações para cada momento.</p>
@@ -1177,7 +1183,7 @@
         </button>
 
         <button class="feature" onclick="showScreen('confissao')">
-          <div class="feature-icon">✦</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5l1.5 1.5"/><path d="M19 4.5v4h-4M19.5 12a7.5 7.5 0 0 1-13 5L5 15.5"/><path d="M5 19.5v-4h4"/></svg></div>
           <div>
             <h3>Confissão</h3>
             <p>Prepara o coração para a reconciliação.</p>
@@ -1186,7 +1192,7 @@
         </button>
 
         <button class="feature" onclick="showScreen('caderno')">
-          <div class="feature-icon">♡</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.8c0 5-8 10-8 10s-8-5-8-10a4.2 4.2 0 0 1 8-1.7 4.2 4.2 0 0 1 8 1.7Z"/></svg></div>
           <div>
             <h3>Intenções</h3>
             <p>Recorda aqueles por quem rezas.</p>
@@ -1212,16 +1218,16 @@
         <p class="muted">Deixa por momentos as preocupações do dia. Respira com serenidade e coloca-te na presença de Deus.</p>
       </div>
       <div class="sanctuary-hero">
-        <div class="sanctuary-symbol">✧</div>
+        <div class="sanctuary-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></div>
         <p class="eyebrow">NA PRESENÇA DO SENHOR</p>
         <h3>«Permanecei em Mim»</h3>
         <p>Senhor Jesus, aqui estou. Acalma o meu coração, ilumina os meus pensamentos e ensina-me a escutar a Tua voz.</p>
       </div>
       <p class="eyebrow">ESCOLHE O TEU MOMENTO</p>
       <div class="sanctuary-choices" role="group" aria-label="Momentos de oração">
-        <button class="sanctuary-choice active" type="button" onclick="setSanctuaryMoment('silencio',this)">☼<br>Silêncio</button>
-        <button class="sanctuary-choice" type="button" onclick="setSanctuaryMoment('entrega',this)">♡<br>Entrega</button>
-        <button class="sanctuary-choice" type="button" onclick="setSanctuaryMoment('gratidao',this)">✧<br>Gratidão</button>
+        <button class="sanctuary-choice active" type="button" onclick="setSanctuaryMoment('silencio',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg><br>Silêncio</button>
+        <button class="sanctuary-choice" type="button" onclick="setSanctuaryMoment('entrega',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.8c0 5-8 10-8 10s-8-5-8-10a4.2 4.2 0 0 1 8-1.7 4.2 4.2 0 0 1 8 1.7Z"/></svg><br>Entrega</button>
+        <button class="sanctuary-choice" type="button" onclick="setSanctuaryMoment('gratidao',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M5 7l14 10M19 7 5 17"/><circle cx="12" cy="12" r="8.2"/></svg><br>Gratidão</button>
       </div>
       <article class="sanctuary-prayer" aria-live="polite">
         <p class="eyebrow" id="sanctuaryMomentLabel">MOMENTO DE SILÊNCIO</p>
@@ -1275,19 +1281,19 @@
       <div class="mystery-list" id="mysteryList">
 
         <button class="mystery-choice selected" data-mystery="gozosos" onclick="selectMystery('gozosos',this)">
-          <span><strong>Mistérios Gozosos</strong><small>Segundas-feiras e sábados</small></span><span>✧</span>
+          <span><strong>Mistérios Gozosos</strong><small>Segundas-feiras e sábados</small></span><span class="mystery-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></span>
         </button>
 
         <button class="mystery-choice" data-mystery="luminosos" onclick="selectMystery('luminosos',this)">
-          <span><strong>Mistérios Luminosos</strong><small>Quintas-feiras</small></span><span>✧</span>
+          <span><strong>Mistérios Luminosos</strong><small>Quintas-feiras</small></span><span class="mystery-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></span>
         </button>
 
         <button class="mystery-choice" data-mystery="dolorosos" onclick="selectMystery('dolorosos',this)">
-          <span><strong>Mistérios Dolorosos</strong><small>Terças e sextas-feiras</small></span><span>✧</span>
+          <span><strong>Mistérios Dolorosos</strong><small>Terças e sextas-feiras</small></span><span class="mystery-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></span>
         </button>
 
         <button class="mystery-choice" data-mystery="gloriosos" onclick="selectMystery('gloriosos',this)">
-          <span><strong>Mistérios Gloriosos</strong><small>Quartas-feiras e domingos</small></span><span>✧</span>
+          <span><strong>Mistérios Gloriosos</strong><small>Quartas-feiras e domingos</small></span><span class="mystery-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></span>
         </button>
 
       </div>
@@ -1306,7 +1312,7 @@
         </div>
 
         <div class="prayer-stage">
-          <div class="bead" id="prayerBead">✧</div>
+          <div class="bead" id="prayerBead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></div>
           <p class="eyebrow" id="prayerCounter">PREPARAÇÃO</p>
           <h3 id="prayerName">Sinal da Cruz</h3>
           <p id="prayerText">Em nome do Pai, e do Filho e do Espírito Santo. Ámen.</p>
@@ -1569,7 +1575,7 @@
 
   <div class="panel account-profile" id="loggedInPanel" hidden>
 
-  <div class="account-emblem">✧</div>
+  <div class="account-emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></div>
 
   <p class="eyebrow">A TUA CAMINHADA ESPIRITUAL</p>
 
@@ -2080,7 +2086,7 @@ loadDailyLiturgy();
       const mysteryProgress = document.getElementById("rosaryMysteryProgress");
       if(step.decade) mysteryProgress.textContent = " " + mysteries[selectedMystery].title + " · Dezena " + step.decade + " de 5";
       else mysteryProgress.textContent = step.kind === "preparation" ? "Preparação inicial" : "Conclusão do Terço";
-      document.getElementById("prayerBead").textContent = step.decade ? String(step.decade) : "✧";
+      document.getElementById("prayerBead").innerHTML = step.decade ? String(step.decade) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg>';
       document.getElementById("nextPrayerButton").textContent =
         prayerIndex === activeRosarySteps.length - 1 ? "CONCLUIR TERÇO" : "PRÓXIMO PASSO →";
     }
@@ -2096,7 +2102,7 @@ loadDailyLiturgy();
         document.getElementById("prayerCounter").textContent = "ORAÇÃO CONCLUÍDA";
         document.getElementById("rosaryMysteryProgress").textContent = "As cinco dezenas foram percorridas.";
         document.getElementById("progressBar").style.width = "100%";
-        document.getElementById("prayerBead").textContent = "✧";
+        document.getElementById("prayerBead").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg>';
         document.getElementById("nextPrayerButton").textContent = "VOLTAR AOS MISTÉRIOS";
         document.getElementById("nextPrayerButton").onclick = resetRosary;
       }
