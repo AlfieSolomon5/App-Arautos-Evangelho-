@@ -1714,6 +1714,59 @@ img, video, iframe, canvas, svg {
     width: calc(100% - 24px);
   }
 }
+
+/* Leitura confortável — orações e liturgia */
+#selectedPrayerText {
+  color: var(--ivory);
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 4.4vw, 19px);
+  line-height: 1.95;
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+.prayer-stage #prayerText {
+  color: var(--ivory);
+  font-size: clamp(18px, 4.5vw, 20px);
+  line-height: 2;
+  max-width: 34em;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.liturgy-reading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.liturgy-reading + .liturgy-reading {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.liturgy-reading .liturgy-text {
+  color: var(--ivory);
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 4.2vw, 18px);
+  line-height: 1.95;
+  letter-spacing: .005em;
+  margin-top: 12px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.liturgy-reading .liturgy-reference {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 6px;
+}
+.liturgy-reading h3,
+.liturgy-reading h4 {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.liturgy-intro p {
+  font-size: 14px;
+  line-height: 1.9;
+}
 </style>
 </head>
 
