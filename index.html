@@ -1770,52 +1770,6 @@ function renderDailyLiturgy(data) {
   switchLiturgyTab("celebracao", firstTab);
 }
 
-
-  const prayers = data.oracoes || {};
-
-  const prayerNames = {
-    coleta: "Oração coleta",
-    oferendas: "Oração sobre as oferendas",
-    comunhao: "Oração depois da comunhão"
-  };
-
-  Object.entries(prayerNames).forEach(([key, title]) => {
-    if (prayers[key]) {
-      container.appendChild(
-        createLiturgySection(title, "", prayers[key])
-      );
-    }
-  });
-
-  const antiphons = data.antifonas || {};
-
-  if (antiphons.entrada) {
-    container.appendChild(
-      createLiturgySection(
-        "Antífona de entrada",
-        "",
-        antiphons.entrada
-      )
-    );
-  }
-
-  if (antiphons.comunhao) {
-    container.appendChild(
-      createLiturgySection(
-        "Antífona da comunhão",
-        "",
-        antiphons.comunhao
-      )
-    );
-  }
-
-  document.getElementById("liturgiaLoading").hidden = true;
-  document.getElementById("liturgiaError").hidden = true;
-  document.getElementById("liturgiaContent").hidden = false;
-}
-
-
-async function loadDailyLiturgy() {
   const loading = document.getElementById("liturgiaLoading");
   const errorPanel = document.getElementById("liturgiaError");
   const content = document.getElementById("liturgiaContent");
