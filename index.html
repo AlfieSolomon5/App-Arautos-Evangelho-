@@ -1792,6 +1792,16 @@ a:focus-visible {
     min-height: 48px;
   }
 }
+#selectedPrayerText {
+  white-space: pre-line;
+}
+#selectedPrayerTitle:focus {
+  outline: none;
+}
+#selectedPrayerTitle:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
 </style>
 </head>
 
@@ -2289,9 +2299,9 @@ a:focus-visible {
 
       </div>
 
-      <div class="panel" id="selectedPrayer" hidden>
+      <div class="panel" id="selectedPrayer" role="region" aria-labelledby="selectedPrayerTitle" hidden>
         <p class="eyebrow">MOMENTO DE ORAÇÃO</p>
-        <h3 id="selectedPrayerTitle"></h3>
+        <h3 id="selectedPrayerTitle" tabindex="-1"></h3>
         <p id="selectedPrayerText" class="muted"></p>
       </div>
 
@@ -3562,6 +3572,7 @@ loadDailyLiturgy();
         behavior: "smooth",
         block: "center"
       });
+      document.getElementById("selectedPrayerTitle").focus({ preventScroll: true });
     }
 
     /* SUPABASE — CAMINHO DE MARIA */
