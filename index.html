@@ -1294,6 +1294,7 @@
           <p class="eyebrow" id="prayerCounter">PREPARAÇÃO</p>
           <h3 id="prayerName">Sinal da Cruz</h3>
           <p id="prayerText">Em nome do Pai, e do Filho e do Espírito Santo. Ámen.</p>
+          <p class="muted" id="rosaryMysteryProgress" style="margin-top:12px"></p>
         </div>
 
         <div class="action-row">
@@ -1972,105 +1973,121 @@ loadDailyLiturgy();
     let prayerIndex = 0;
 
     const prayerSteps = [
-      {
-        name: "Sinal da Cruz",
-        text: "Em nome do Pai, e do Filho e do Espírito Santo. Ámen.",
-        meditation: "Coloca-te na presença de Deus."
-      },
-      {
-        name: "Credo",
-        text: "Creio em Deus Pai todo-poderoso, Criador do Céu e da Terra; e em Jesus Cristo, seu único Filho, Nosso Senhor...",
-        meditation: "Professa a tua fé com confiança."
-      },
-      {
-        name: "Pai-Nosso",
-        text: "Pai nosso, que estais nos Céus, santificado seja o vosso nome...",
-        meditation: "Confia a tua vida ao Pai."
-      },
-      {
-        name: "Três Ave-Marias",
-        text: "Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Ámen.",
-        meditation: "Pede a Maria fé, esperança e caridade."
-      },
-      {
-        name: "Glória",
-        text: "Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Ámen.",
-        meditation: "Dá glória à Santíssima Trindade."
-      }
+      {name:"Sinal da Cruz",text:"Em nome do Pai, e do Filho e do Espírito Santo. Ámen.",meditation:"Coloca-te na presença de Deus."},
+      {name:"Credo",text:"Creio em Deus Pai todo-poderoso, Criador do Céu e da Terra; e em Jesus Cristo, seu único Filho, Nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos Céus; está sentado à direita de Deus Pai todo-poderoso, de onde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos Santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Ámen.",meditation:"Professa a tua fé com confiança."},
+      {name:"Pai-Nosso",text:"Pai nosso, que estais nos Céus, santificado seja o vosso nome, venha a nós o vosso reino, seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje, perdoai-nos as nossas ofensas assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do mal. Ámen.",meditation:"Confia a tua vida ao Pai."},
+      {name:"Três Ave-Marias",text:"Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Ámen.",meditation:"Pede a Maria fé, esperança e caridade. Reza esta oração três vezes."},
+      {name:"Glória",text:"Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Ámen.",meditation:"Dá glória à Santíssima Trindade."}
     ];
+
+    const rosaryMeditations = {
+      gozosos:[
+        "O Anjo anuncia a Maria que será a Mãe do Salvador. Contempla a humildade e a disponibilidade de Maria diante de Deus.",
+        "Maria visita Isabel e leva-lhe a alegria de Jesus. Pede um coração atento às necessidades dos outros.",
+        "Jesus nasce em Belém, na pobreza e simplicidade. Acolhe Cristo no teu coração e leva a sua paz à tua casa.",
+        "Maria e José apresentam Jesus no Templo. Oferece a Deus a tua vida, os teus trabalhos e aqueles que amas.",
+        "Maria e José encontram Jesus no Templo. Procura Jesus com perseverança e coloca-O no centro da tua vida."
+      ],
+      luminosos:[
+        "Jesus é baptizado no Jordão e o Pai manifesta o seu amor. Recorda a graça do teu Baptismo e a tua vocação cristã.",
+        "Nas bodas de Caná, Maria diz: «Fazei tudo o que Ele vos disser». Escuta Jesus e transforma a tua fé em gestos concretos.",
+        "Jesus anuncia o Reino e chama à conversão. Abre o coração ao Evangelho e torna-te sinal de misericórdia.",
+        "Jesus manifesta a sua glória no Tabor. Pede a graça de reconhecer a presença de Deus também nos dias difíceis.",
+        "Jesus oferece-Se na Eucaristia. Agradece o dom da presença de Cristo e cresce na comunhão com Ele."
+      ],
+      dolorosos:[
+        "Jesus reza no Horto e aceita a vontade do Pai. Entrega a Deus as tuas preocupações e aprende a confiar.",
+        "Jesus é flagelado por amor à humanidade. Reza por todos os que sofrem no corpo e na alma.",
+        "Jesus é coroado de espinhos. Pede humildade e respeito pela dignidade de cada pessoa.",
+        "Jesus leva a cruz até ao Calvário. Apresenta a Cristo as tuas cruzes e ajuda quem caminha com dificuldade.",
+        "Jesus morre na cruz pela nossa salvação. Contempla o seu amor e pede a graça de perdoar."
+      ],
+      gloriosos:[
+        "Jesus ressuscita e vence a morte. Renova a tua esperança e vive como testemunha da vida nova.",
+        "Jesus sobe ao Céu e abre-nos o caminho para o Pai. Eleva o coração a Deus sem deixar de servir na terra.",
+        "O Espírito Santo desce sobre os Apóstolos reunidos com Maria. Invoca o Espírito Santo para te guiar e fortalecer.",
+        "Maria é elevada ao Céu em corpo e alma. Confia à Mãe de Deus a tua caminhada e a esperança da vida eterna.",
+        "Maria é coroada Rainha do Céu e da Terra. Pede-lhe que te conduza sempre a Jesus."
+      ]
+    };
+
+    let selectedMystery = "gozosos";
+    let prayerIndex = 0;
+    let activeRosarySteps = [];
 
     function selectMystery(key, button) {
       selectedMystery = key;
-
-      document.querySelectorAll(".mystery-choice").forEach(item => {
-        item.classList.remove("selected");
-      });
-
+      document.querySelectorAll(".mystery-choice").forEach(item => item.classList.remove("selected"));
       button.classList.add("selected");
+      document.getElementById("mysteryTitle").textContent = mysteries[key].title;
+    }
 
-      document.getElementById("mysteryTitle").textContent =
-        mysteries[key].title;
+    function buildRosarySteps() {
+      const steps = prayerSteps.map(step => ({...step, kind:"preparation"}));
+      const ourFather = prayerSteps[2].text;
+      const hailMary = prayerSteps[3].text;
+      const glory = prayerSteps[4].text;
+      const decadePrayer = "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o Céu, principalmente as que mais precisarem.";
+      const names = mysteries[selectedMystery].items;
+      names.forEach((name,index) => {
+        steps.push({name:"Mistério "+(index+1)+" — "+name,text:rosaryMeditations[selectedMystery][index],meditation:"Anuncia o mistério e contempla-o em silêncio.",kind:"mystery",decade:index+1});
+        steps.push({name:"Pai-Nosso",text:ourFather,meditation:"Reza o Pai-Nosso no início desta dezena.",kind:"decade",decade:index+1});
+        for(let bead=1;bead<=10;bead++){
+          steps.push({name:"Ave-Maria · "+bead+" de 10",text:hailMary,meditation:"Contempla o mistério com Maria. Avança uma Ave-Maria de cada vez.",kind:"decade",decade:index+1});
+        }
+        steps.push({name:"Glória",text:glory,meditation:"Termina a dezena dando glória à Santíssima Trindade.",kind:"decade",decade:index+1});
+        steps.push({name:"Oração de Fátima",text:decadePrayer,meditation:"Reza esta jaculatória, tradicionalmente associada ao Terço.",kind:"decade",decade:index+1});
+      });
+      steps.push({name:"Salve-Rainha",text:"Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A Vós bradamos, os degredados filhos de Eva. A Vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro nos mostrai Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Ámen.",meditation:"Confia a Nossa Senhora as tuas intenções.",kind:"closing"});
+      steps.push({name:"Sinal da Cruz",text:"Em nome do Pai, e do Filho e do Espírito Santo. Ámen.",meditation:"Agradece este tempo de oração.",kind:"closing"});
+      return steps;
     }
 
     function startRosary() {
       prayerIndex = 0;
-
+      activeRosarySteps = buildRosarySteps();
       document.getElementById("mysteryList").hidden = true;
       document.getElementById("prayerPanel").hidden = true;
       document.getElementById("guidedPrayer").hidden = false;
-
       renderPrayer();
     }
 
     function renderPrayer() {
-      const step = prayerSteps[prayerIndex];
-
+      const step = activeRosarySteps[prayerIndex];
       document.getElementById("prayerName").textContent = step.name;
       document.getElementById("prayerText").textContent = step.text;
-      document.getElementById("prayerMeditation").textContent =
-        step.meditation;
-
+      document.getElementById("prayerMeditation").textContent = step.meditation;
       document.getElementById("prayerCounter").textContent =
-        "ORAÇÃO " + (prayerIndex + 1) + " DE " + prayerSteps.length;
-
+        "PASSO " + (prayerIndex + 1) + " DE " + activeRosarySteps.length;
       document.getElementById("progressBar").style.width =
-        ((prayerIndex + 1) / prayerSteps.length * 100) + "%";
-
+        ((prayerIndex + 1) / activeRosarySteps.length * 100) + "%";
+      const mysteryProgress = document.getElementById("rosaryMysteryProgress");
+      if(step.decade) mysteryProgress.textContent = " " + mysteries[selectedMystery].title + " · Dezena " + step.decade + " de 5";
+      else mysteryProgress.textContent = step.kind === "preparation" ? "Preparação inicial" : "Conclusão do Terço";
+      document.getElementById("prayerBead").textContent = step.decade ? String(step.decade) : "✧";
       document.getElementById("nextPrayerButton").textContent =
-        prayerIndex === prayerSteps.length - 1
-          ? "CONCLUIR PREPARAÇÃO"
-          : "PRÓXIMA ORAÇÃO →";
+        prayerIndex === activeRosarySteps.length - 1 ? "CONCLUIR TERÇO" : "PRÓXIMO PASSO →";
     }
 
     function nextPrayer() {
-      if (prayerIndex < prayerSteps.length - 1) {
+      if(prayerIndex < activeRosarySteps.length - 1) {
         prayerIndex++;
         renderPrayer();
       } else {
-        document.getElementById("prayerName").textContent =
-          "Preparação concluída";
-
-        document.getElementById("prayerText").textContent =
-          "Agora podes continuar a meditar os cinco mistérios, rezando um Pai-Nosso, dez Ave-Marias e um Glória por cada mistério.";
-
-        document.getElementById("prayerMeditation").textContent =
-          "Esta versão apresenta uma introdução guiada. A sequência completa do Terço será desenvolvida numa próxima etapa.";
-
-        document.getElementById("prayerCounter").textContent =
-          "CONTINUA A TUA ORAÇÃO";
-
+        document.getElementById("prayerName").textContent = "Terço concluído";
+        document.getElementById("prayerText").textContent = "Terminaste a oração do Santo Terço. Que Nossa Senhora te acompanhe e te conduza sempre a Jesus. Ámen.";
+        document.getElementById("prayerMeditation").textContent = "Leva para o teu dia a paz e a esperança que recebeste neste momento de oração.";
+        document.getElementById("prayerCounter").textContent = "ORAÇÃO CONCLUÍDA";
+        document.getElementById("rosaryMysteryProgress").textContent = "As cinco dezenas foram percorridas.";
         document.getElementById("progressBar").style.width = "100%";
-
-        document.getElementById("nextPrayerButton").textContent =
-          "VOLTAR AO INÍCIO";
-
-        document.getElementById("nextPrayerButton").onclick =
-          resetRosary;
+        document.getElementById("prayerBead").textContent = "✧";
+        document.getElementById("nextPrayerButton").textContent = "VOLTAR AOS MISTÉRIOS";
+        document.getElementById("nextPrayerButton").onclick = resetRosary;
       }
     }
 
     function previousPrayer() {
-      if (prayerIndex > 0) {
+      if(prayerIndex > 0) {
         prayerIndex--;
         renderPrayer();
       } else {
@@ -2082,14 +2099,10 @@ loadDailyLiturgy();
       document.getElementById("mysteryList").hidden = false;
       document.getElementById("prayerPanel").hidden = false;
       document.getElementById("guidedPrayer").hidden = true;
-
       prayerIndex = 0;
-
-      document.getElementById("nextPrayerButton").onclick =
-        nextPrayer;
-
-      document.getElementById("nextPrayerButton").textContent =
-        "PRÓXIMA ORAÇÃO →";
+      activeRosarySteps = [];
+      document.getElementById("nextPrayerButton").onclick = nextPrayer;
+      document.getElementById("nextPrayerButton").textContent = "PRÓXIMO PASSO →";
     }
 
     /* BIBLIOTECA DE ORAÇÕES */
