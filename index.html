@@ -1214,21 +1214,13 @@
     <!-- LITURGIA -->
     <!-- LITURGIA DO DIA -->
 
+
 <section class="screen" id="liturgia">
 
   <div class="screen-heading">
     <p class="eyebrow">A VIDA DA IGREJA</p>
     <h2>Liturgia do Dia</h2>
-    <p class="muted">
-      Acompanha a celebração e medita a Palavra de Deus.
-    </p>
-  </div>
-
-  <div class="liturgical-note">
-    <p class="eyebrow">CELEBRAÇÃO</p>
-    <h3 id="liturgiaCelebration">A carregar...</h3>
-    <p class="muted" id="liturgiaDate"></p>
-    <p class="muted" id="liturgiaColor"></p>
+    <p class="muted">Acompanha a celebração e medita a Palavra de Deus.</p>
   </div>
 
   <div class="panel" id="liturgiaLoading">
@@ -1238,37 +1230,113 @@
   <div class="panel" id="liturgiaError" hidden>
     <h3>Não foi possível carregar a liturgia</h3>
     <p class="muted" id="liturgiaErrorMessage"></p>
-    <button class="secondary-action" onclick="loadDailyLiturgy()">
-      TENTAR NOVAMENTE
-    </button>
+    <button class="secondary-action" onclick="loadDailyLiturgy()">TENTAR NOVAMENTE</button>
   </div>
 
   <div id="liturgiaContent" hidden>
 
-    <div id="liturgiaReadings"></div>
+    <div class="liturgy-tabs" role="tablist" aria-label="Secções da liturgia">
 
-    <div class="panel burgundy">
-      <p class="eyebrow">MOMENTO DE CONTEMPLAÇÃO</p>
-      <h3>Meditação</h3>
-      <p class="muted">
-        Lê a Palavra de Deus sem pressa. Procura permanecer
-        em silêncio e pergunta ao Senhor o que deseja transformar
-        no teu coração através da Sua Palavra.
-      </p>
-      <p class="muted">
-        Maria ensina-nos a acolher a vontade de Deus com fé,
-        humildade e confiança.
-      </p>
+      <button type="button" class="liturgy-tab active"
+        role="tab" aria-selected="true"
+        onclick="switchLiturgyTab('celebracao',this)">
+        Celebração
+      </button>
+
+      <button type="button" class="liturgy-tab"
+        role="tab" aria-selected="false"
+        onclick="switchLiturgyTab('leituras',this)">
+        Leituras
+      </button>
+
+      <button type="button" class="liturgy-tab"
+        role="tab" aria-selected="false"
+        onclick="switchLiturgyTab('evangelho',this)">
+        Evangelho
+      </button>
+
+      <button type="button" class="liturgy-tab"
+        role="tab" aria-selected="false"
+        onclick="switchLiturgyTab('oracoes',this)">
+        Orações
+      </button>
+
     </div>
 
-    <p class="gospel-source" id="liturgiaPreviewNotice">
-      Pré-visualização técnica. Conteúdos sujeitos a confirmação
-      dos direitos de reprodução.
-    </p>
+    <!-- CELEBRAÇÃO -->
+
+    <div class="liturgy-tab-panel" id="liturgyPanelCelebracao">
+
+      <div class="liturgy-intro">
+        <p class="eyebrow">CELEBRAÇÃO EUCARÍSTICA</p>
+        <h3 id="liturgiaCelebration">A carregar...</h3>
+        <p id="liturgiaDate"></p>
+        <p id="liturgiaColor"></p>
+        <p>Unamo-nos à oração da Igreja e preparemos o coração para acolher a Palavra de Deus.</p>
+      </div>
+
+    </div>
+
+    <!-- LEITURAS -->
+
+    <div class="liturgy-tab-panel" id="liturgyPanelLeituras" hidden>
+
+      <div class="panel">
+        <p class="eyebrow">PRIMEIRA LEITURA</p>
+        <div id="liturgiaFirstReading"></div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">SALMO RESPONSORIAL</p>
+        <div id="liturgiaPsalm"></div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">SEGUNDA LEITURA</p>
+        <div id="liturgiaSecondReading"></div>
+      </div>
+
+    </div>
+
+    <!-- EVANGELHO -->
+
+    <div class="liturgy-tab-panel" id="liturgyPanelEvangelho" hidden>
+
+      <div class="panel burgundy">
+        <p class="eyebrow">EVANGELHO</p>
+        <div id="liturgiaGospel"></div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">MOMENTO DE CONTEMPLAÇÃO</p>
+        <h3>Meditação</h3>
+        <p class="muted">
+          Lê a Palavra de Deus sem pressa. Deixa que cada palavra ilumine
+          o teu coração e a tua vida.
+        </p>
+        <p class="muted">
+          Maria ensina-nos a acolher a vontade de Deus com fé,
+          humildade e confiança.
+        </p>
+      </div>
+
+      <p class="gospel-source" id="liturgiaPreviewNotice">
+        Pré-visualização técnica. Conteúdos sujeitos a confirmação dos direitos de reprodução.
+      </p>
+
+    </div>
+
+    <!-- ORAÇÕES -->
+
+    <div class="liturgy-tab-panel" id="liturgyPanelOracoes" hidden>
+
+      <div id="liturgiaPrayers"></div>
+
+    </div>
 
   </div>
-
 </section>
+
 
 <!-- FIM DA LITURGIA DO DIA -->
 
