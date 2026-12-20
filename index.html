@@ -990,7 +990,72 @@
       </div>
 
     </section>
+<!-- CONTA -->
+<section class="screen" id="conta">
 
+  <div class="screen-heading">
+    <p class="eyebrow">COMUNIDADE</p>
+    <h2>A tua conta</h2>
+    <p class="muted">Guarda as tuas intenções e acompanha a tua caminhada espiritual.</p>
+  </div>
+
+  <div class="panel" id="authPanel">
+
+    <p class="eyebrow">ÁREA PESSOAL</p>
+    <h3 id="authTitle">Entrar na tua conta</h3>
+
+    <p class="muted" id="authDescription">
+      Inicia sessão ou cria gratuitamente uma conta no Caminho de Maria.
+    </p>
+
+    <label class="muted" for="authEmail">Email</label>
+    <input class="form-field" id="authEmail" type="email"
+      autocomplete="email" placeholder="O teu endereço de email">
+
+    <label class="muted" for="authPassword">Palavra-passe</label>
+    <input class="form-field" id="authPassword" type="password"
+      autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+
+    <div id="confirmPasswordField" hidden>
+      <label class="muted" for="authPasswordConfirm">Confirmar palavra-passe</label>
+      <input class="form-field" id="authPasswordConfirm" type="password"
+        autocomplete="new-password" placeholder="Repete a palavra-passe">
+    </div>
+
+    <button class="primary-action" id="authSubmitButton"
+      onclick="submitAuth()">ENTRAR</button>
+
+    <div class="action-row" id="authSecondaryActions">
+      <button class="secondary-action" onclick="setAuthMode('signup')">
+        Criar conta gratuita
+      </button>
+      <button class="secondary-action" onclick="setAuthMode('login')">
+        Já tenho conta
+      </button>
+      <button class="secondary-action" onclick="setAuthMode('reset')">
+        Esqueci-me da palavra-passe
+      </button>
+    </div>
+
+    <p class="muted" id="authMessage" role="status" aria-live="polite"
+      style="margin-top:18px"></p>
+  </div>
+
+  <div class="panel" id="loggedInPanel" hidden>
+    <p class="eyebrow">SESSÃO INICIADA</p>
+    <h3>Bem-vindo ao Caminho de Maria</h3>
+    <p class="muted" id="loggedInEmail"></p>
+
+    <button class="secondary-action" onclick="migrateLocalIntentions()">
+      Transferir intenções deste dispositivo
+    </button>
+
+    <button class="secondary-action" onclick="signOutUser()">
+      Terminar sessão
+    </button>
+  </div>
+
+</section>
     <!-- CADERNO -->
     <section class="screen" id="caderno">
 
