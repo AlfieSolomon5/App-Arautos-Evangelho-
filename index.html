@@ -924,47 +924,44 @@
           INICIAR CAMINHADA <span>→</span>
         </button>
       </div>
-<!-- EVANGELHO DO DIA -->
+<!-- LITURGIA DO DIA -->
 
 <section class="daily-gospel">
 
   <div class="gospel-ornament">✧</div>
 
-  <p class="eyebrow">ALIMENTO PARA A ALMA</p>
+  <p class="eyebrow">A PALAVRA E A VIDA DA IGREJA</p>
 
-  <h2>Evangelho do Dia</h2>
+  <h2>Liturgia do Dia</h2>
 
-  <p class="gospel-date" id="gospelDate"></p>
+  <p class="gospel-date" id="gospelDate">A carregar...</p>
 
   <div class="gospel-divider"></div>
 
-  <p class="gospel-subtitle">
+  <p class="gospel-subtitle" id="gospelCelebration">
     A Palavra de Deus ilumina o nosso caminho.
   </p>
 
   <p class="muted">
-    Reserva alguns minutos para escutar o Evangelho,
-    meditar na mensagem de Cristo e levar a Sua Palavra
-    para a tua vida.
+    Acompanha as leituras, o Evangelho e as orações
+    da celebração de cada dia.
   </p>
 
-  <a
+  <button
     class="gospel-button"
-    id="gospelLink"
-    href="https://liturgia.pt/"
-    target="_blank"
-    rel="noopener noreferrer"
+    type="button"
+    onclick="showScreen('liturgia')"
   >
-    LER O EVANGELHO DE HOJE →
-  </a>
+    VER LITURGIA COMPLETA →
+  </button>
 
-  <p class="gospel-source">
-    Fonte litúrgica: Secretariado Nacional de Liturgia
+  <p class="gospel-source" id="gospelStatus">
+    A preparar a liturgia de hoje...
   </p>
 
 </section>
 
-<!-- FIM DO EVANGELHO DO DIA -->
+<!-- FIM DA LITURGIA DO DIA -->
       <div class="section-intro">
         <p class="eyebrow">A VIDA ESPIRITUAL</p>
         <h2>Os caminhos da oração</h2>
@@ -1088,30 +1085,65 @@
     </section>
 
     <!-- LITURGIA -->
-    <section class="screen" id="liturgia">
+    <!-- LITURGIA DO DIA -->
 
-      <div class="screen-heading">
-        <p class="eyebrow">VIDA DA IGREJA</p>
-        <h2>Calendário litúrgico</h2>
-        <p class="muted">Acompanha o calendário da Igreja em Portugal.</p>
-      </div>
+<section class="screen" id="liturgia">
 
-      <div class="liturgical-note">
-        <p class="eyebrow">DIOCESE SELECIONADA</p>
-        <h3>Setúbal</h3>
-        <p class="muted">Diocese predefinida do Caminho de Maria.</p>
-      </div>
+  <div class="screen-heading">
+    <p class="eyebrow">A VIDA DA IGREJA</p>
+    <h2>Liturgia do Dia</h2>
+    <p class="muted">
+      Acompanha a celebração e medita a Palavra de Deus.
+    </p>
+  </div>
 
-      <div class="panel">
-        <p class="eyebrow">CALENDÁRIO</p>
-        <h3>Uma caminhada com a Igreja</h3>
-        <p class="muted">
-          A ligação ao calendário litúrgico oficial e a seleção
-          de outras dioceses serão integradas numa fase seguinte.
-        </p>
-      </div>
+  <div class="liturgical-note">
+    <p class="eyebrow">CELEBRAÇÃO</p>
+    <h3 id="liturgiaCelebration">A carregar...</h3>
+    <p class="muted" id="liturgiaDate"></p>
+    <p class="muted" id="liturgiaColor"></p>
+  </div>
 
-    </section>
+  <div class="panel" id="liturgiaLoading">
+    <p class="muted">A carregar as leituras e orações...</p>
+  </div>
+
+  <div class="panel" id="liturgiaError" hidden>
+    <h3>Não foi possível carregar a liturgia</h3>
+    <p class="muted" id="liturgiaErrorMessage"></p>
+    <button class="secondary-action" onclick="loadDailyLiturgy()">
+      TENTAR NOVAMENTE
+    </button>
+  </div>
+
+  <div id="liturgiaContent" hidden>
+
+    <div id="liturgiaReadings"></div>
+
+    <div class="panel burgundy">
+      <p class="eyebrow">MOMENTO DE CONTEMPLAÇÃO</p>
+      <h3>Meditação</h3>
+      <p class="muted">
+        Lê a Palavra de Deus sem pressa. Procura permanecer
+        em silêncio e pergunta ao Senhor o que deseja transformar
+        no teu coração através da Sua Palavra.
+      </p>
+      <p class="muted">
+        Maria ensina-nos a acolher a vontade de Deus com fé,
+        humildade e confiança.
+      </p>
+    </div>
+
+    <p class="gospel-source" id="liturgiaPreviewNotice">
+      Pré-visualização técnica. Conteúdos sujeitos a confirmação
+      dos direitos de reprodução.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FIM DA LITURGIA DO DIA -->
 
     <!-- ORAÇÕES -->
     <section class="screen" id="oracoes">
