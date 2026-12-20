@@ -1674,6 +1674,80 @@ function switchLiturgyTab(tab, button) {
 }
 
 
+
+function renderDailyLiturgy(data) {
+  const byId = id => document.getElementById(id);
+  const first = byId("liturgiaFirstReading");
+  const psalm = byId("liturgiaPsalm");
+  const second = byId("liturgiaSecondReading");
+  const gospel = byId("liturgiaGospel");
+  const prayers = byId("liturgiaPrayers");
+
+  [first, psalm, second, gospel, prayers].forEach(el => {
+    if (el) el.replaceChildren();
+  });
+
+  byId("liturgiaCelebration").textContent =
+    data.liturgia || "Liturgia do Dia";
+  byId("liturgiaDate").textContent =
+    data.data ? formatLiturgyDate(data.data) : "";
+  byId("liturgiaColor").textContent =
+    data.cor ? "Cor litúrgica: " + data.cor : "";
+
+  const readings = data.leituras || {};
+  addLiturgyReadings(first, "Primeira leitura", readings.primeira_leitura || readings.primeiraLeitura || readings.primeira);
+  addLiturgyReadings(second, "Segunda leitura", readings.segunda_leitura || readings.segundaLeitura || readings.segunda);
+  addLiturgyReadings(gospel, "Evangelho", readings.evangelho);
+
+  const psalmData = readings.salmo || readings.salmo_responsorial || readings.salmoResponsorial;
+  if (psalmData) {
+    const items = Array.isArray(psalmData) ? psalmData : [psalmData];
+    items.forEach(item => {
+      const section = createLiturgySection(
+        item.titulo || "Salmo responsorial",
+        item.referencia || item.refrão || item.refrao || "",
+        item.texto || item.text || ""
+      );
+      psalm.appendChild(section);
+    });
+  } else {
+    psalm.appendChild(createLiturgySection("Salmo responsorial", "", "Texto não disponibilizado."));
+  }
+
+  function appendPrayerValue(parent, title, value) {
+    if (value == null || value === "") return;
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => appendPrayerValue(parent, title + (value.length > 1 ? " " + (index + 1) : ""), item));
+      return;
+    }
+    if (typeof value === "object") {
+      const heading = value.titulo || value.nome || value.title || title;
+      const body = value.texto || value.text || value.conteudo || value.conteúdo;
+      if (body) {
+        parent.appendChild(createLiturgySection(heading, value.referencia || "", body));
+      } else {
+        Object.entries(value).forEach(([key, child]) => {
+          appendPrayerValue(parent, key.replace(/_/g, " "), child);
+        });
+      }
+      return;
+    }
+    parent.appendChild(createLiturgySection(title, "", String(value)));
+  }
+
+  appendPrayerValue(prayers, "Orações", data.oracoes || data.oracoes_do_dia);
+  if (data.antifonas) appendPrayerValue(prayers, "Antífonas", data.antifonas);
+
+  byId("liturgiaPreviewNotice").textContent =
+    data._preview && data._preview.note
+      ? data._preview.note
+      : "Pré-visualização técnica. Conteúdos sujeitos a confirmação dos direitos de reprodução.";
+
+  byId("liturgiaLoading").hidden = true;
+  byId("liturgiaError").hidden = true;
+  byId("liturgiaContent").hidden = false;
+}
+
 async function loadDailyLiturgy() {
   const loading = document.getElementById("liturgiaLoading");
   const errorPanel = document.getElementById("liturgiaError");
