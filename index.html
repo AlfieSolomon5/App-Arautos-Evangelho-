@@ -3769,8 +3769,21 @@ async function addIntention() {
     return;
   }
 
-  if (currentUser) {
+  // Confirmar a sessão no momento de guardar, evitando gravar localmente
+  // por causa de um atraso na atualização do estado de autenticação.
+  const { data: authData, error: authError } =
+    await supabaseClient.auth.getUser();
 
+  if (authError) {
+    console.error("Não foi possível confirmar a sessão antes de guardar a intenção.", authError);
+    alert("Não foi possível confirmar a tua sessão. Verifica a ligação e tenta novamente.");
+    return;
+  }
+
+  currentUser = authData.user || null;
+  updateAccountInterface();
+
+  if (currentUser) {
     const { error } = await supabaseClient
       .from("prayer_intentions")
       .insert({
@@ -3779,14 +3792,14 @@ async function addIntention() {
       });
 
     if (error) {
-      alert("Não foi possível guardar a intenção.");
+      console.error("Erro ao guardar intenção na conta.", error);
+      alert("Não foi possível guardar a intenção na tua conta. O texto foi mantido para poderes tentar novamente.");
       return;
     }
 
     await loadRemoteIntentions();
 
   } else {
-
     const items = loadIntentions();
 
     items.unshift(value);
