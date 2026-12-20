@@ -3558,6 +3558,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   if (currentUser) {
     setTimeout(() => {
       loadRemoteIntentions();
+      loadRemotePrayerReminder();
     }, 0);
   } else {
     renderIntentions();
@@ -3806,18 +3807,64 @@ function updatePrayerReminderStatus(message){
   const el=document.getElementById("reminderStatus");if(!el)return;const s=readPrayerReminder();
   el.textContent=message||(s.enabled?"Lembrete preparado para "+s.time+". Só será enviado nos dias escolhidos e nunca será repetido no mesmo dia.":"Os lembretes estão desligados. As tuas escolhas ficam guardadas neste dispositivo.");
 }
-function savePrayerReminder(){
-  const old=readPrayerReminder(),s={enabled:document.getElementById("reminderEnabled").checked,prayer:document.getElementById("reminderPrayer").value,time:document.getElementById("reminderTime").value||"08:00",days:Array.from(document.querySelectorAll(".reminder-days input:checked")).map(x=>Number(x.value)),lastSent:old.lastSent||""};
+function getPrayerReminderFormState(){
+  const old=readPrayerReminder();
+  return {
+    enabled:document.getElementById("reminderEnabled").checked,
+    prayer:document.getElementById("reminderPrayer").value,
+    time:document.getElementById("reminderTime").value||"08:00",
+    days:Array.from(document.querySelectorAll(".reminder-days input:checked")).map(x=>Number(x.value)),
+    lastSent:old.lastSent||""
+  };
+}
+async function loadRemotePrayerReminder(){
+  if(!currentUser)return false;
+  const {data,error}=await supabaseClient.from("prayer_reminder_preferences")
+    .select("enabled,prayer_type,reminder_time,days_of_week,timezone")
+    .eq("user_id",currentUser.id).maybeSingle();
+  if(error){console.warn("Não foi possível carregar as preferências de oração.",error);return false;}
+  if(!data)return false;
+  const local=readPrayerReminder();
+  const saved={
+    enabled:!!data.enabled,
+    prayer:data.prayer_type||"Oração da manhã",
+    time:String(data.reminder_time||"08:00").slice(0,5),
+    days:Array.isArray(data.days_of_week)?data.days_of_week.map(Number):[0,1,2,3,4,5,6],
+    lastSent:local.lastSent||""
+  };
+  localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(saved));
+  renderPrayerReminder();
+  updatePrayerReminderStatus("As tuas preferências foram sincronizadas com a tua conta.");
+  return true;
+}
+async function savePrayerReminder(){
+  const s=getPrayerReminderFormState();
   if(!s.days.length){updatePrayerReminderStatus("Escolhe pelo menos um dia, ou deixa os lembretes desligados.");return;}
-  localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(s));updatePrayerReminderStatus(s.enabled?"Preferências guardadas. Que este momento seja um convite sereno.":"Preferências guardadas. Os lembretes estão desligados.");
+  localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(s));
+  if(currentUser){
+    const {error}=await supabaseClient.from("prayer_reminder_preferences").upsert({
+      user_id:currentUser.id,
+      enabled:s.enabled,
+      prayer_type:s.prayer,
+      reminder_time:s.time,
+      days_of_week:s.days,
+      timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Lisbon",
+      updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(error){
+      updatePrayerReminderStatus("As escolhas ficaram guardadas neste dispositivo, mas não foi possível sincronizá-las com a conta. Tenta novamente.");
+      console.warn("Erro ao sincronizar lembretes:",error);
+      return;
+    }
+    updatePrayerReminderStatus(s.enabled?"Preferências guardadas na tua conta. Que este momento seja um convite sereno.":"Preferências guardadas na tua conta. Os lembretes estão desligados.");
+  }else{
+    updatePrayerReminderStatus(s.enabled?"Preferências guardadas neste dispositivo. Inicia sessão para as sincronizar e preparar o envio automático.":"Preferências guardadas neste dispositivo. Os lembretes estão desligados.");
+  }
 }
 async function enablePrayerNotifications(){
-  if(!("Notification" in window)){updatePrayerReminderStatus("Este navegador não disponibiliza notificações. Podes guardar as tuas preferências na mesma.");return;}
-  try{const p=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
-    if(p!=="granted"){updatePrayerReminderStatus("As notificações não foram autorizadas. Não voltaremos a pedir automaticamente.");return;}
-    document.getElementById("reminderEnabled").checked=true;savePrayerReminder();
-    updatePrayerReminderStatus("Notificações autorizadas neste navegador. Nesta versão, a aplicação precisa de estar aberta.");
-  }catch(_){updatePrayerReminderStatus("Não foi possível ativar as notificações neste dispositivo. Podes tentar novamente mais tarde.");}
+  updatePrayerReminderStatus(currentUser
+    ?"A sincronização das preferências está preparada. A ativação das notificações ficará disponível quando o serviço de envio estiver configurado."
+    :"Inicia sessão para sincronizar as tuas preferências. A ativação das notificações em segundo plano será disponibilizada após a configuração do serviço.");
 }
 function checkPrayerReminder(){
   const s=readPrayerReminder();if(!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
@@ -3857,6 +3904,7 @@ async function initializeApp() {
 
   if (currentUser) {
     await loadRemoteIntentions();
+    await loadRemotePrayerReminder();
   } else {
     renderIntentions();
   }
