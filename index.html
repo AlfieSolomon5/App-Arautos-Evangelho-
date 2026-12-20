@@ -880,6 +880,20 @@
   color: var(--muted);
   font-size: 10px;
 }
+
+/* SANTUÁRIO DE ORAÇÃO */
+.sanctuary-hero{margin:18px 0 24px;padding:34px 22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(213,173,69,.16),transparent 68%),linear-gradient(160deg,rgba(38,61,115,.45),rgba(8,15,32,.8));border:1px solid rgba(213,173,69,.38);border-radius:4px 4px 28px 4px}
+.sanctuary-symbol{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);font-family:Georgia,serif;font-size:34px;box-shadow:0 0 38px rgba(213,173,69,.12)}
+.sanctuary-hero h3{margin:8px 0 12px;color:var(--gold-light);font-family:Georgia,serif;font-size:28px;font-weight:normal}
+.sanctuary-hero p{max-width:430px;margin:0 auto;color:rgba(255,255,255,.78);font-family:Georgia,serif;font-size:16px;line-height:1.9}
+.sanctuary-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.sanctuary-choice{min-height:76px;padding:12px 7px;color:var(--ivory);background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:11px;line-height:1.5}
+.sanctuary-choice.active{color:var(--gold-light);background:rgba(38,61,115,.55);border-color:var(--gold)}
+.sanctuary-prayer{padding:25px 20px;text-align:center;background:rgba(255,255,255,.045);border-left:2px solid var(--gold)}
+.sanctuary-prayer h3{color:var(--gold-light);font-family:Georgia,serif;font-size:23px;font-weight:normal}
+.sanctuary-prayer p{color:var(--ivory);font-family:Georgia,serif;font-size:17px;line-height:1.95;white-space:pre-line}
+@media(max-width:360px){.sanctuary-choices{grid-template-columns:1fr}.sanctuary-choice{min-height:48px}}
+
 /* LITURGIA COMPLETA */
 
 .liturgy-reading {
@@ -1106,6 +1120,12 @@
           <span class="feature-arrow">↗</span>
         </button>
 
+        <button class="feature" onclick="showScreen('santuario')">
+          <div class="feature-icon">☼</div>
+          <div><h3>Santuário de Oração</h3><p>Encontra um instante de silêncio na presença de Deus.</p></div>
+          <span class="feature-arrow">↗</span>
+        </button>
+
         <button class="feature" onclick="showScreen('liturgia')">
           <div class="feature-icon">◷</div>
           <div>
@@ -1150,6 +1170,40 @@
         <small>JOÃO 2, 5</small>
       </div>
 
+    </section>
+
+    <!-- SANTUÁRIO DE ORAÇÃO -->
+    <section class="screen" id="santuario">
+      <div class="screen-heading">
+        <p class="eyebrow">UM LUGAR DE RECOLHIMENTO</p>
+        <h2>Santuário de Oração</h2>
+        <p class="muted">Deixa por momentos as preocupações do dia. Respira com serenidade e coloca-te na presença de Deus.</p>
+      </div>
+      <div class="sanctuary-hero">
+        <div class="sanctuary-symbol">✧</div>
+        <p class="eyebrow">NA PRESENÇA DO SENHOR</p>
+        <h3>«Permanecei em Mim»</h3>
+        <p>Senhor Jesus, aqui estou. Acalma o meu coração, ilumina os meus pensamentos e ensina-me a escutar a Tua voz.</p>
+      </div>
+      <p class="eyebrow">ESCOLHE O TEU MOMENTO</p>
+      <div class="sanctuary-choices" role="group" aria-label="Momentos de oração">
+        <button class="sanctuary-choice active" type="button" onclick="setSanctuaryMoment('silencio',this)">☼<br>Silêncio</button>
+        <button class="sanctuary-choice" type="button" onclick="setSanctuaryMoment('entrega',this)">♡<br>Entrega</button>
+        <button class="sanctuary-choice" type="button" onclick="setSanctuaryMoment('gratidao',this)">✧<br>Gratidão</button>
+      </div>
+      <article class="sanctuary-prayer" aria-live="polite">
+        <p class="eyebrow" id="sanctuaryMomentLabel">MOMENTO DE SILÊNCIO</p>
+        <h3 id="sanctuaryMomentTitle">Fica na presença de Deus</h3>
+        <p id="sanctuaryMomentText">Respira devagar. Não precisas de encontrar muitas palavras. Permanece simplesmente diante do Senhor, que te conhece e te ama.
+
+«Falai, Senhor, que o vosso servo escuta.»</p>
+      </article>
+      <div class="panel">
+        <p class="eyebrow">ORAÇÃO FINAL</p>
+        <h3>Com Maria, junto de Jesus</h3>
+        <p class="muted">Nossa Senhora, Mãe de Jesus e nossa Mãe, acompanha este momento de oração. Ensina-me a guardar a Palavra no coração e a fazer tudo o que o teu Filho me disser. Ámen.</p>
+        <button class="secondary-action" type="button" onclick="showScreen('inicio')">← Voltar ao início</button>
+      </div>
     </section>
 
     <!-- TERÇO -->
@@ -1558,6 +1612,7 @@
   <script>
     const screens = [
   "inicio",
+  "santuario",
   "terco",
   "liturgia",
   "oracoes",
@@ -1810,6 +1865,21 @@ async function loadDailyLiturgy() {
 
 /* CARREGAR A LITURGIA AO INICIAR A APLICAÇÃO */
 loadDailyLiturgy();
+
+    /* SANTUÁRIO DE ORAÇÃO */
+    const sanctuaryMoments = {
+      silencio: {label:"MOMENTO DE SILÊNCIO",title:"Fica na presença de Deus",text:"Respira devagar. Não precisas de encontrar muitas palavras. Permanece simplesmente diante do Senhor, que te conhece e te ama.\n\n«Falai, Senhor, que o vosso servo escuta.»"},
+      entrega: {label:"MOMENTO DE ENTREGA",title:"Confia-Lhe o que trazes no coração",text:"Apresenta a Deus as tuas alegrias, as tuas dificuldades e as pessoas que amas. Entrega-Lhe aquilo que não consegues resolver e pede a graça de caminhar com confiança.\n\n«Seja feita a vossa vontade.»"},
+      gratidao: {label:"MOMENTO DE GRATIDÃO",title:"Reconhece os dons recebidos",text:"Recorda, com simplicidade, os pequenos e grandes sinais de amor que encontraste hoje. Agradece a vida, a fé, as pessoas que caminham contigo e a presença fiel de Deus.\n\n«A minha alma glorifica o Senhor.»"}
+    };
+    function setSanctuaryMoment(key, button) {
+      const moment = sanctuaryMoments[key];
+      if (!moment) return;
+      document.querySelectorAll(".sanctuary-choice").forEach(item => item.classList.toggle("active", item === button));
+      document.getElementById("sanctuaryMomentLabel").textContent = moment.label;
+      document.getElementById("sanctuaryMomentTitle").textContent = moment.title;
+      document.getElementById("sanctuaryMomentText").textContent = moment.text;
+    }
 
     /* MISTÉRIOS DO TERÇO */
 
