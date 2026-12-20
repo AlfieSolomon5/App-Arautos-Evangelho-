@@ -1673,103 +1673,8 @@ function switchLiturgyTab(tab, button) {
   });
 }
 
-function renderDailyLiturgy(data) {
-  document.getElementById("liturgiaCelebration").textContent =
-    data.liturgia || "Celebração do dia";
 
-  document.getElementById("liturgiaDate").textContent =
-    data.data || "";
-
-  document.getElementById("liturgiaColor").textContent =
-    data.cor ? "Cor litúrgica: " + data.cor : "";
-
-  const readings = data.leituras || {};
-
-  const first = document.getElementById("liturgiaFirstReading");
-  const psalm = document.getElementById("liturgiaPsalm");
-  const second = document.getElementById("liturgiaSecondReading");
-  const gospel = document.getElementById("liturgiaGospel");
-  const prayers = document.getElementById("liturgiaPrayers");
-
-  [first, psalm, second, gospel, prayers].forEach((element) => {
-    element.replaceChildren();
-  });
-
-  addLiturgyReadings(
-    first,
-    "Primeira Leitura",
-    readings.primeiraLeitura || []
-  );
-
-  (readings.salmo || []).forEach((item) => {
-    const section = createLiturgySection(
-      "Salmo Responsorial",
-      item.referencia || "",
-      item.texto || ""
-    );
-
-    if (item.refrao) {
-      const refrain = document.createElement("h4");
-      refrain.textContent = item.refrao;
-      section.prepend(refrain);
-    }
-
-    psalm.appendChild(section);
-  });
-
-  addLiturgyReadings(
-    second,
-    "Segunda Leitura",
-    readings.segundaLeitura || []
-  );
-
-  addLiturgyReadings(
-    gospel,
-    "Evangelho",
-    readings.evangelho || []
-  );
-
-  const prayersData = data.oracoes || {};
-
-  Object.entries(prayersData).forEach(([key, value]) => {
-    if (typeof value === "string" && value.trim()) {
-      prayers.appendChild(
-        createLiturgySection(
-          key.charAt(0).toUpperCase() + key.slice(1),
-          "",
-          value
-        )
-      );
-    } else if (Array.isArray(value)) {
-      addLiturgyReadings(prayers, key, value);
-    }
-  });
-
-  const antiphons = data.antifonas || {};
-
-  Object.entries(antiphons).forEach(([key, value]) => {
-    if (typeof value === "string" && value.trim()) {
-      prayers.appendChild(
-        createLiturgySection(
-          "Antífona — " + key,
-          "",
-          value
-        )
-      );
-    }
-  });
-
-  document.getElementById("liturgiaLoading").hidden = true;
-  document.getElementById("liturgiaError").hidden = true;
-  document.getElementById("liturgiaContent").hidden = false;
-
-  const firstTab = document.querySelector(
-    '.liturgy-tab[onclick*="celebracao"]'
-  );
-
-  switchLiturgyTab("celebracao", firstTab);
-}
-
+async function loadDailyLiturgy() {
   const loading = document.getElementById("liturgiaLoading");
   const errorPanel = document.getElementById("liturgiaError");
   const content = document.getElementById("liturgiaContent");
@@ -1807,6 +1712,15 @@ function renderDailyLiturgy(data) {
 
     renderDailyLiturgy(data);
 
+    document.getElementById("gospelDate").textContent =
+      data.data ? formatLiturgyDate(data.data) : "";
+
+    document.getElementById("gospelCelebration").textContent =
+      data.liturgia || "A Palavra de Deus ilumina o nosso caminho.";
+
+    document.getElementById("gospelStatus").textContent =
+      "Liturgia carregada para hoje.";
+
   } catch (error) {
     loading.hidden = true;
     content.hidden = true;
@@ -1820,10 +1734,9 @@ function renderDailyLiturgy(data) {
   }
 }
 
-
 /* CARREGAR A LITURGIA AO INICIAR A APLICAÇÃO */
-
 loadDailyLiturgy();
+
     /* MISTÉRIOS DO TERÇO */
 
     const mysteries = {
