@@ -1768,34 +1768,24 @@ async function initializeApp() {
   }
 }
 
-initializeApp();
-        });
+/* INICIALIZAÇÃO */
 
-        row.append(text, remove);
-        list.appendChild(row);
-      });
-    }
+async function initializeApp() {
+  const { data } = await supabaseClient.auth.getSession();
 
-    function addIntention() {
-      const input = document.getElementById("intentionInput");
-      const value = input.value.trim();
+  currentUser = data.session?.user || null;
 
-      if (!value) {
-        alert("Escreve primeiro a tua intenção.");
-        return;
-      }
+  updateAccountInterface();
 
-      const items = loadIntentions();
-      items.unshift(value);
-
-      saveIntentions(items);
-
-      input.value = "";
-      renderIntentions();
-    }
-
+  if (currentUser) {
+    await loadRemoteIntentions();
+  } else {
     renderIntentions();
-  </script>
+  }
+}
+
+initializeApp();
+</script>
 
 </body>
 </html>
