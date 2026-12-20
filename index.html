@@ -1124,7 +1124,315 @@ loadDailySaint();
     .mystery-mark{display:inline-flex;align-items:center;color:var(--gold)}
     .mystery-mark svg{width:17px;height:17px}
 
-  </style>
+  
+
+/* SISTEMA VISUAL REFINADO — CAMINHO DE MARIA */
+:root {
+  --navy: #111a31;
+  --navy-deep: #090f1e;
+  --blue: #2b416d;
+  --burgundy: #64283a;
+  --gold: #c9a65a;
+  --gold-light: #ead7a0;
+  --ivory: #f5f2e9;
+  --white: #fffefa;
+  --muted: #b8bdc9;
+  --line: rgba(234,215,160,.17);
+  --surface: rgba(255,255,255,.052);
+  --surface-strong: rgba(255,255,255,.075);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(74,98,148,.22), transparent 48%),
+    linear-gradient(180deg, #111a31 0%, #0c1427 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .005em;
+}
+
+.app-header {
+  min-height: 72px;
+  padding: 13px max(18px, calc((100vw - 760px)/2)) 13px;
+  background: rgba(12,19,36,.94);
+  border-bottom-color: rgba(201,166,90,.22);
+  box-shadow: 0 5px 24px rgba(0,0,0,.12);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-color: rgba(201,166,90,.8);
+  color: var(--gold-light);
+  background: linear-gradient(145deg, rgba(201,166,90,.10), rgba(255,255,255,.015));
+  font-size: 21px;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.55px;
+}
+
+.brand-subtitle {
+  font-size: 8px;
+  letter-spacing: 2.15px;
+}
+
+main {
+  width: min(100% - 32px, 700px);
+}
+
+.screen {
+  padding-top: 20px;
+  padding-bottom: 44px;
+}
+
+.home-hero {
+  min-height: min(700px, 82svh);
+  border: 1px solid rgba(201,166,90,.32);
+  border-radius: 5px 5px 24px 5px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.24);
+}
+
+.home-hero::before {
+  inset: 14px;
+  border-color: rgba(234,215,160,.2);
+}
+
+.home-hero h1 {
+  line-height: 1.08;
+  letter-spacing: -.45px;
+}
+
+.section-intro {
+  margin: 38px 3px 20px;
+}
+
+.section-intro h2,
+.screen-heading h2 {
+  letter-spacing: -.35px;
+  line-height: 1.16;
+}
+
+.feature-grid {
+  gap: 12px;
+}
+
+.feature {
+  min-height: 166px;
+  padding: 19px;
+  background: linear-gradient(150deg, rgba(39,56,91,.96), rgba(22,33,57,.98));
+  border: 1px solid rgba(234,215,160,.16);
+  border-radius: 5px 5px 19px 5px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.feature.wide {
+  min-height: 142px;
+  background: linear-gradient(115deg, #2a416f, #172440);
+}
+
+.feature.burgundy {
+  background: linear-gradient(145deg, #693044, #3c1b2b);
+}
+
+.feature:active {
+  transform: translateY(1px) scale(.99);
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  border-color: rgba(234,215,160,.48);
+  background: rgba(8,15,30,.12);
+}
+
+.feature h3 {
+  font-size: 20px;
+  letter-spacing: -.15px;
+}
+
+.feature p {
+  line-height: 1.65;
+}
+
+.panel,
+.liturgy-reading,
+.mary-path-card,
+.sanctuary-prayer,
+.liturgical-note {
+  background-color: var(--surface);
+  border-color: rgba(234,215,160,.15);
+  border-radius: 5px 5px 19px 5px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.09);
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel.burgundy {
+  background: linear-gradient(145deg, rgba(100,40,58,.56), rgba(43,22,34,.48));
+  border-color: rgba(201,166,90,.23);
+}
+
+.mystery-choice,
+.prayer-item,
+.sanctuary-choice {
+  border-radius: 5px 5px 14px 5px;
+  border-color: rgba(234,215,160,.15);
+  background: rgba(255,255,255,.045);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.mystery-choice.selected,
+.sanctuary-choice.active {
+  background: rgba(43,65,109,.56);
+  border-color: rgba(234,215,160,.68);
+}
+
+.prayer-item {
+  padding: 19px 20px;
+}
+
+.prayer-item strong {
+  letter-spacing: -.1px;
+}
+
+.primary-action,
+.secondary-action,
+.form-field {
+  border-radius: 4px;
+}
+
+.primary-action {
+  min-height: 50px;
+  padding-inline: 25px;
+  letter-spacing: 1.05px;
+  box-shadow: 0 7px 20px rgba(201,166,90,.13);
+}
+
+.secondary-action {
+  min-height: 45px;
+  border-color: rgba(201,166,90,.45);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.form-field {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(234,215,160,.19);
+}
+
+.verse {
+  padding: 27px 24px;
+  background: linear-gradient(110deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+  border-left-width: 2px;
+}
+
+.verse blockquote {
+  font-size: 23px;
+  line-height: 1.48;
+}
+
+.prayer-stage {
+  padding: 34px 18px;
+}
+
+.prayer-stage p,
+.liturgy-text,
+.sanctuary-prayer p {
+  line-height: 1.95;
+}
+
+.bottom-nav {
+  min-height: 78px;
+  padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(10,16,30,.97);
+  border-top: 1px solid rgba(201,166,90,.27);
+  box-shadow: 0 -10px 32px rgba(0,0,0,.22);
+}
+
+.nav-item {
+  gap: 6px;
+  color: #aeb5c4;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.5;
+}
+
+.nav-item small {
+  font-size: 9px;
+  letter-spacing: .4px;
+}
+
+.nav-item.active {
+  color: var(--gold-light);
+}
+
+.liturgy-tabs {
+  gap: 6px;
+  padding: 6px;
+  border-radius: 5px;
+}
+
+.liturgy-tab {
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.liturgy-tab.active {
+  background: rgba(201,166,90,.12);
+  border-color: rgba(201,166,90,.48);
+}
+
+@media (min-width: 700px) {
+  main {
+    width: min(100% - 48px, 700px);
+  }
+  .screen {
+    padding-top: 26px;
+  }
+  .feature-grid {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    width: calc(100% - 26px);
+  }
+  .screen {
+    padding-top: 14px;
+  }
+  .home-hero {
+    min-height: 80svh;
+  }
+  .panel {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
