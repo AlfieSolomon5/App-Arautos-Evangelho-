@@ -1579,6 +1579,21 @@ button, a, input, textarea, select {
 .church-result .church-source-note{font-size:10px;line-height:1.5;margin-top:8px}
 .church-directions{display:inline-block;margin-top:5px;font-size:12px}
 
+/* LEMBRETES GENTIS */
+.reminder-card{margin:18px 0;padding:19px;background:linear-gradient(145deg,rgba(38,61,115,.55),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:3px 3px 20px 3px}
+.reminder-card h3{margin:6px 0 8px;font:normal 23px Georgia,serif}
+.reminder-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:17px 0}
+.reminder-field{display:grid;gap:7px;min-width:0}
+.reminder-field label,.reminder-days legend{font-size:11px;color:var(--gold-light);letter-spacing:.5px}
+.reminder-field select,.reminder-field input{width:100%;min-height:44px;padding:10px;color:var(--ivory);background:#17223d;border:1px solid rgba(240,216,141,.28);border-radius:4px}
+.reminder-days{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0;padding:0;border:0}
+.reminder-day{display:flex;align-items:center;gap:5px;color:var(--ivory);font-size:12px}
+.reminder-day input,.reminder-toggle input{accent-color:var(--gold)}
+.reminder-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.reminder-toggle input{width:20px;height:20px}
+.reminder-status{margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.reminder-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+@media(max-width:420px){.reminder-grid{grid-template-columns:1fr}}
   </style>
 </head>
 
@@ -1620,6 +1635,11 @@ button, a, input, textarea, select {
           <button class="today-secondary" type="button" onclick="showScreen('liturgia')">Ver Evangelho</button>
         </div>
         <p class="today-time-note" id="todayTimeNote">O momento adapta-se à hora local do teu dispositivo.</p>
+        <div class="reminder-card">
+          <p class="eyebrow">UM CONVITE À ORAÇÃO</p><h3>Um momento de recolhimento</h3>
+          <p class="muted">Escolhe se desejas receber um lembrete sereno para a tua oração diária. Sem cobranças, sem insistências.</p>
+          <button class="secondary-action" type="button" onclick="showScreen('lembretes')">PERSONALIZAR LEMBRETES →</button>
+        </div>
       </section>
 <!-- LITURGIA DO DIA -->
 
@@ -2334,6 +2354,29 @@ button, a, input, textarea, select {
 
     </section>
 
+
+    <section class="screen" id="lembretes">
+      <div class="screen-heading"><p class="eyebrow">AO TEU RITMO</p><h2>Lembretes de oração</h2>
+      <p class="muted">Pequenos convites para parar e estar com Deus. Se um dia não for possível, não há nada a compensar.</p></div>
+      <div class="panel">
+        <div class="reminder-toggle"><div><strong>Ativar lembrete diário</strong><p class="muted" style="margin:4px 0 0;font-size:12px">Podes desligá-lo quando quiseres.</p></div><input id="reminderEnabled" type="checkbox" aria-label="Ativar lembretes de oração"></div>
+        <div class="reminder-grid">
+          <div class="reminder-field"><label for="reminderPrayer">Momento de oração</label><select id="reminderPrayer">
+            <option>Oração da manhã</option><option>Angelus</option><option>Santo Terço</option><option>Leitura do Evangelho</option><option>Oração da noite</option><option>Momento de silêncio</option>
+          </select></div>
+          <div class="reminder-field"><label for="reminderTime">Hora preferida</label><input id="reminderTime" type="time" value="08:00"></div>
+        </div>
+        <fieldset class="reminder-days"><legend>Dias em que desejas ser lembrado</legend>
+          <label class="reminder-day"><input type="checkbox" value="1" checked> Seg</label><label class="reminder-day"><input type="checkbox" value="2" checked> Ter</label><label class="reminder-day"><input type="checkbox" value="3" checked> Qua</label><label class="reminder-day"><input type="checkbox" value="4" checked> Qui</label><label class="reminder-day"><input type="checkbox" value="5" checked> Sex</label><label class="reminder-day"><input type="checkbox" value="6" checked> Sáb</label><label class="reminder-day"><input type="checkbox" value="0" checked> Dom</label>
+        </fieldset>
+        <div class="reminder-actions"><button class="primary-action" type="button" onclick="savePrayerReminder()">GUARDAR PREFERÊNCIAS</button><button class="secondary-action" type="button" onclick="enablePrayerNotifications()">ATIVAR NOTIFICAÇÕES</button></div>
+        <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite">Os lembretes estão desligados. As tuas escolhas ficam guardadas neste dispositivo.</p>
+      </div>
+      <div class="panel"><p class="eyebrow">A NOSSA PROMESSA</p><h3>Sem culpa. Sem pressão.</h3>
+        <p class="muted">Enviamos apenas o lembrete que escolheste. Não há alertas de recuperação, mensagens de insistência ou avisos por não teres rezado.</p>
+        <p class="muted" style="font-size:11px">Nesta primeira etapa, as notificações funcionam enquanto a aplicação está aberta. Para as receber com a aplicação fechada no iPhone, será necessário concluir a configuração de notificações push e instalar a aplicação no ecrã principal.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="app-footer">
@@ -2803,7 +2846,8 @@ loadDailySaint();
   "oracoes",
   "confissao",
   "caderno",
-  "conta"
+  "conta",
+  "lembretes"
 ];
 
     const primaryScreens = ["inicio", "terco", "liturgia", "oracoes", "caderno"];
@@ -3740,10 +3784,51 @@ function renderMaryPathReflection() {
   document.getElementById("maryPathPurpose").textContent = item.purpose;
 }
 
+
+/* LEMBRETES GENTIS — preferências locais e sem alertas acumulados */
+const PRAYER_REMINDER_KEY="caminhoMariaPrayerReminderV1";
+let prayerReminderTimer=null;
+function readPrayerReminder(){
+  try{return JSON.parse(localStorage.getItem(PRAYER_REMINDER_KEY)||"null")||{enabled:false,prayer:"Oração da manhã",time:"08:00",days:[0,1,2,3,4,5,6],lastSent:""};}
+  catch(_){return {enabled:false,prayer:"Oração da manhã",time:"08:00",days:[0,1,2,3,4,5,6],lastSent:""};}
+}
+function renderPrayerReminder(){
+  const s=readPrayerReminder(),el=document.getElementById("reminderEnabled");if(!el)return;
+  el.checked=!!s.enabled;document.getElementById("reminderPrayer").value=s.prayer;document.getElementById("reminderTime").value=s.time;
+  document.querySelectorAll(".reminder-days input").forEach(x=>x.checked=s.days.includes(Number(x.value)));updatePrayerReminderStatus();
+}
+function updatePrayerReminderStatus(message){
+  const el=document.getElementById("reminderStatus");if(!el)return;const s=readPrayerReminder();
+  el.textContent=message||(s.enabled?"Lembrete preparado para "+s.time+". Só será enviado nos dias escolhidos e nunca será repetido no mesmo dia.":"Os lembretes estão desligados. As tuas escolhas ficam guardadas neste dispositivo.");
+}
+function savePrayerReminder(){
+  const old=readPrayerReminder(),s={enabled:document.getElementById("reminderEnabled").checked,prayer:document.getElementById("reminderPrayer").value,time:document.getElementById("reminderTime").value||"08:00",days:Array.from(document.querySelectorAll(".reminder-days input:checked")).map(x=>Number(x.value)),lastSent:old.lastSent||""};
+  if(!s.days.length){updatePrayerReminderStatus("Escolhe pelo menos um dia, ou deixa os lembretes desligados.");return;}
+  localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(s));updatePrayerReminderStatus(s.enabled?"Preferências guardadas. Que este momento seja um convite sereno.":"Preferências guardadas. Os lembretes estão desligados.");
+}
+async function enablePrayerNotifications(){
+  if(!("Notification" in window)){updatePrayerReminderStatus("Este navegador não disponibiliza notificações. Podes guardar as tuas preferências na mesma.");return;}
+  try{const p=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
+    if(p!=="granted"){updatePrayerReminderStatus("As notificações não foram autorizadas. Não voltaremos a pedir automaticamente.");return;}
+    document.getElementById("reminderEnabled").checked=true;savePrayerReminder();
+    updatePrayerReminderStatus("Notificações autorizadas neste navegador. Nesta versão, a aplicação precisa de estar aberta.");
+  }catch(_){updatePrayerReminderStatus("Não foi possível ativar as notificações neste dispositivo. Podes tentar novamente mais tarde.");}
+}
+function checkPrayerReminder(){
+  const s=readPrayerReminder();if(!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
+  const n=new Date(),day=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+  if(!s.days.includes(n.getDay())||s.lastSent===day)return;
+  const time=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");if(time!==s.time)return;
+  const messages=["Se te for possível, reserva agora um instante de oração.","Uma pequena pausa para estar com Deus. Sem pressa.","Que a paz de Cristo acompanhe este momento do teu dia."];
+  try{new Notification("Caminho de Maria",{body:messages[n.getDate()%messages.length],tag:"caminho-maria-prayer-"+day,renotify:false});s.lastSent=day;localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(s));}catch(_){}
+}
+function startPrayerReminderChecks(){renderPrayerReminder();if(prayerReminderTimer)clearInterval(prayerReminderTimer);prayerReminderTimer=setInterval(checkPrayerReminder,30000);checkPrayerReminder();}
+
 /* INICIALIZAÇÃO */
 
 async function initializeApp() {
   renderMaryPathReflection();
+  startPrayerReminderChecks();
   const { data } = await supabaseClient.auth.getSession();
 
   currentUser = data.session?.user || null;
