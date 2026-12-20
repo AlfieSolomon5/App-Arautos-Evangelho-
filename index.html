@@ -1768,22 +1768,6 @@ async function initializeApp() {
   }
 }
 
-/* INICIALIZAÇÃO */
-
-async function initializeApp() {
-  const { data } = await supabaseClient.auth.getSession();
-
-  currentUser = data.session?.user || null;
-
-  updateAccountInterface();
-
-  if (currentUser) {
-    await loadRemoteIntentions();
-  } else {
-    renderIntentions();
-  }
-}
-
 initializeApp();
 </script>
 
