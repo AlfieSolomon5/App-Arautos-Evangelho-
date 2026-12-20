@@ -2429,9 +2429,9 @@ async function findChurchesNear(lat,lon,placeLabel){
   try{
     await ensureChurchMap(lat,lon);
     const radius=5000;
-    const query='[out:json][timeout:25];(node["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+');way["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+');relation["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+'););out center tags;';
+    const query='[out:json][timeout:40];(node["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+');way["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+');relation["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+'););out center tags;';
     let data=null;
-    const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+    const endpoints=["https://overpass.private.coffee/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter","https://lz4.overpass-api.de/api/interpreter","https://overpass-api.de/api/interpreter"];
     for(const endpoint of endpoints){
       try{
         const response=await fetch(endpoint+"?data="+encodeURIComponent(query),{method:"GET",headers:{Accept:"application/json"}});
@@ -2446,7 +2446,7 @@ async function findChurchesNear(lat,lon,placeLabel){
         }catch(_error){}
       }
     }
-    if(!data) throw new Error("A localidade foi encontrada, mas os servidores cartográficos não responderam. O mapa pode estar temporariamente limitado; tenta novamente mais tarde.");
+    if(!data) throw new Error("A localidade foi encontrada, mas os serviços de dados cartográficos estão temporariamente indisponíveis ou bloquearam o pedido. A pesquisa por GPS e por localidade continua disponível; tenta novamente mais tarde.");
     const churches=(data.elements||[]).map(item=>{
       const tags=item.tags||{};
       const point=item.type==="node"?{lat:item.lat,lon:item.lon}:item.center;
