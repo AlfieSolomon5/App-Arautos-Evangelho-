@@ -2458,6 +2458,7 @@ async function findChurchesNear(lat,lon,placeLabel){
     const unique=[...new Map(churches.map(item=>[item.id,item])).values()];
     unique.sort((a,b)=>distanceKm(lat,lon,a.lat,a.lon)-distanceKm(lat,lon,b.lat,b.lon));
     const nearby=unique.slice(0,60);
+    await loadChurchSchedules(nearby);
     L.marker([lat,lon]).addTo(churchMapInstance).bindPopup("Localização de pesquisa").openPopup();
     nearby.forEach(church=>{
       const marker=L.marker([church.lat,church.lon]).addTo(churchMapInstance);
@@ -2476,6 +2477,30 @@ function distanceKm(lat1,lon1,lat2,lon2){
 function escapeChurchHtml(value){
   return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
+function normalizeChurchName(value){
+  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+}
+async function loadChurchSchedules(churches){
+  churches.forEach(church=>church.scheduleRecord=null);
+  if(!churches.length)return;
+  try{
+    const names=churches.map(church=>church.name).filter(Boolean).join("|");
+    const response=await fetch("https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/church-schedules?names="+encodeURIComponent(names),{headers:{Accept:"application/json"}});
+    if(!response.ok)return;
+    const data=await response.json();
+    const records=Array.isArray(data.records)?data.records:[];
+    churches.forEach(church=>{
+      const churchName=normalizeChurchName(church.name);
+      church.scheduleRecord=records.find(record=>{
+        const candidates=[record.church_name,...(Array.isArray(record.aliases)?record.aliases:[])].map(normalizeChurchName);
+        return candidates.some(candidate=>candidate===churchName||candidate.includes(churchName)||churchName.includes(candidate));
+      })||null;
+    });
+  }catch(_error){}
+}
+function scheduleValue(values){
+  return Array.isArray(values)&&values.length?values.join(" · "):"Não publicado";
+}
 function renderChurchResults(churches,lat,lon){
   const list=document.getElementById("churchResults");const count=document.getElementById("churchResultCount");
   count.textContent=churches.length+" resultados";list.replaceChildren();
@@ -2491,9 +2516,28 @@ function renderChurchResults(churches,lat,lon){
     const details=document.createElement("details");details.className="church-details";
     const summary=document.createElement("summary");summary.textContent="Ver horários e detalhes";details.appendChild(summary);
     const schedule=document.createElement("div");schedule.className="church-schedule";
-    const groups=[["Dias úteis","Horário não confirmado"],["Sábado","Horário não confirmado"],["Domingo","Horário não confirmado"],["Confissões","Informação não confirmada"],["Adoração ao Santíssimo","Informação não confirmada"]];
+    const record=church.scheduleRecord;
+    const mass=record&&record.mass_schedule?record.mass_schedule:{};
+    const conf=record&&record.confession_schedule?record.confession_schedule:{};
+    const adoration=record&&record.adoration_schedule?record.adoration_schedule:{};
+    const groups=[
+      ["Dias úteis",scheduleValue(mass.weekdays)],
+      ["Sábado",scheduleValue(mass.saturday)],
+      ["Domingo",scheduleValue(mass.sunday)],
+      ["Confissões",scheduleValue(conf.all||conf.weekdays||conf.saturday||conf.sunday)],
+      ["Adoração ao Santíssimo",scheduleValue(adoration.all||adoration.weekdays||adoration.saturday||adoration.sunday)]
+    ];
     groups.forEach(([label,value])=>{const row=document.createElement("div");row.className="church-schedule-row";const name=document.createElement("span");name.textContent=label;const status=document.createElement("strong");status.textContent=value;row.append(name,status);schedule.appendChild(row);});
-    const source=document.createElement("p");source.className="church-source-note";source.textContent="Localização: OpenStreetMap. Horários: sem fonte paroquial ou diocesana confirmada. Última confirmação: ainda não disponível.";schedule.appendChild(source);
+    const source=document.createElement("p");source.className="church-source-note";
+    if(record){
+      const sourceType=record.source_type==="official_parish"?"Fonte oficial da paróquia":record.source_type==="official_diocese"?"Fonte oficial da diocese":"Diretório externo — não confirmado pela paróquia";
+      source.append(document.createTextNode(sourceType+" · Consultado em "+new Date(record.checked_at).toLocaleDateString("pt-PT")+". "));
+      const sourceLink=document.createElement("a");sourceLink.href=record.source_url;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="Consultar fonte";source.appendChild(sourceLink);
+      if(record.seasonal_notes){const note=document.createElement("span");note.textContent=" "+record.seasonal_notes;source.appendChild(note);}
+    }else{
+      source.textContent="Horários não disponíveis na base consultada. Não foram encontrados dados paroquiais ou diocesanos confirmados.";
+    }
+    schedule.appendChild(source);
     details.appendChild(schedule);card.appendChild(details);
     const link=document.createElement("a");link.className="church-directions";link.href="https://www.openstreetmap.org/directions?from="+lat+","+lon+"&to="+church.lat+","+church.lon;link.target="_blank";link.rel="noopener";link.textContent="Ver indicações";card.appendChild(link);
     list.appendChild(card);
