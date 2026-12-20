@@ -1599,7 +1599,101 @@ button, a, input, textarea, select {
 .reminder-status{margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
 .reminder-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 @media(max-width:420px){.reminder-grid{grid-template-columns:1fr}}
-  </style>
+  
+
+/* AJUSTE DE SEGURANÇA — ÁREAS SEGURAS E LARGURA NO IPHONE */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.app-header {
+  width: 100%;
+  max-width: 100%;
+  padding-top: calc(13px + env(safe-area-inset-top, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  gap: 10px;
+}
+.brand {
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 9px;
+}
+.brand > div:last-child {
+  min-width: 0;
+}
+.brand-title {
+  max-width: 100%;
+  font-size: clamp(11px, 3.5vw, 14px);
+  letter-spacing: clamp(.5px, .35vw, 1.4px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.brand-subtitle {
+  font-size: clamp(7px, 2vw, 8px);
+  letter-spacing: clamp(1px, .5vw, 2px);
+  overflow-wrap: anywhere;
+}
+.app-header > button {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 34%;
+  white-space: nowrap;
+}
+main {
+  width: calc(100% - 32px);
+  max-width: 700px;
+  min-width: 0;
+}
+.screen,
+.screen > *,
+.panel,
+.today-panel,
+.home-hero {
+  min-width: 0;
+  max-width: 100%;
+}
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+@media (max-width: 380px) {
+  .app-header {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 7px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    font-size: 19px;
+  }
+  .brand-title {
+    font-size: 10.5px;
+    letter-spacing: .45px;
+  }
+  .brand-subtitle {
+    letter-spacing: .9px;
+  }
+  .app-header > button {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    font-size: 11px;
+  }
+  main {
+    width: calc(100% - 24px);
+  }
+}
+</style>
 </head>
 
 <body>
