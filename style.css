@@ -245,7 +245,29 @@ section::after {
     transparent
   );
 }
+/* ÁREA DE CONTA */
 
+#accountHeaderButton {
+  font-size: 11px;
+  min-height: 38px;
+}
+
+#authPanel .form-field {
+  display: block;
+}
+
+#authPanel .primary-action {
+  margin-top: 8px;
+}
+
+#authSecondaryActions {
+  margin-top: 18px;
+}
+
+#loggedInPanel .secondary-action {
+  display: block;
+  margin-top: 12px;
+}
 /* RODAPÉ */
 
 footer {
