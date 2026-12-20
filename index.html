@@ -881,6 +881,16 @@
   font-size: 10px;
 }
 
+
+/* CAMINHO COM MARIA */
+.mary-path-card{margin:18px 0;padding:25px 20px;background:linear-gradient(145deg,rgba(49,67,113,.42),rgba(12,20,39,.88));border:1px solid rgba(213,173,69,.35);border-radius:4px 4px 24px 4px}
+.mary-path-card h3{margin:8px 0 14px;color:var(--gold-light);font-family:Georgia,serif;font-size:25px;font-weight:normal}
+.mary-path-card p{color:var(--ivory);font-family:Georgia,serif;font-size:16px;line-height:1.9}
+.mary-path-reference{color:var(--gold-light)!important;font-family:inherit!important;font-size:12px!important;letter-spacing:1px}
+.mary-path-purpose{padding:20px;margin-top:16px;background:rgba(255,255,255,.045);border-left:2px solid var(--gold)}
+.mary-path-purpose strong{display:block;margin-bottom:8px;color:var(--gold-light);font-size:11px;letter-spacing:1.4px}
+.mary-path-purpose p{margin:0;font-size:15px}
+
 /* SANTUÁRIO DE ORAÇÃO */
 .sanctuary-hero{margin:18px 0 24px;padding:34px 22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(213,173,69,.16),transparent 68%),linear-gradient(160deg,rgba(38,61,115,.45),rgba(8,15,32,.8));border:1px solid rgba(213,173,69,.38);border-radius:4px 4px 28px 4px}
 .sanctuary-symbol{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);font-family:Georgia,serif;font-size:34px;box-shadow:0 0 38px rgba(213,173,69,.12)}
@@ -1120,6 +1130,12 @@
           <span class="feature-arrow">↗</span>
         </button>
 
+        <button class="feature" onclick="showScreen('caminho-maria')">
+          <div class="feature-icon">✿</div>
+          <div><h3>Caminho com Maria</h3><p>Uma reflexão e um propósito para cada dia.</p></div>
+          <span class="feature-arrow">↗</span>
+        </button>
+
         <button class="feature" onclick="showScreen('santuario')">
           <div class="feature-icon">☼</div>
           <div><h3>Santuário de Oração</h3><p>Encontra um instante de silêncio na presença de Deus.</p></div>
@@ -1203,6 +1219,31 @@
         <h3>Com Maria, junto de Jesus</h3>
         <p class="muted">Nossa Senhora, Mãe de Jesus e nossa Mãe, acompanha este momento de oração. Ensina-me a guardar a Palavra no coração e a fazer tudo o que o teu Filho me disser. Ámen.</p>
         <button class="secondary-action" type="button" onclick="showScreen('inicio')">← Voltar ao início</button>
+      </div>
+    </section>
+
+    <!-- CAMINHO COM MARIA -->
+    <section class="screen" id="caminho-maria">
+      <div class="screen-heading">
+        <p class="eyebrow">UMA CAMINHADA DE FÉ</p>
+        <h2>Caminho com Maria</h2>
+        <p class="muted">Uma pausa diária para acolher a Palavra, meditar com Maria e levar o Evangelho à vida.</p>
+      </div>
+      <div class="mary-path-card">
+        <p class="eyebrow" id="maryPathDate">REFLEXÃO DO DIA</p>
+        <p class="mary-path-reference" id="maryPathReference">PARA MEDITAR</p>
+        <h3 id="maryPathTitle">Acolher a vontade de Deus</h3>
+        <p id="maryPathReflection">Com Maria, aprendemos a escutar com o coração disponível. Deus pode falar nas coisas simples de cada dia; precisamos apenas de Lhe dar espaço e responder com confiança.</p>
+      </div>
+      <div class="mary-path-purpose">
+        <strong>PROPÓSITO PARA HOJE</strong>
+        <p id="maryPathPurpose">Faz hoje um gesto concreto de serviço, sem esperar reconhecimento.</p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">UMA ORAÇÃO BREVE</p>
+        <h3>Maria, acompanha o meu caminho</h3>
+        <p class="muted">Mãe querida, ensina-me a escutar a Palavra de Deus, a confiar mesmo quando não compreendo tudo e a levar a presença de Jesus a quem encontrar hoje. Ámen.</p>
+        <button class="primary-action" type="button" onclick="showScreen('santuario')">IR AO SANTUÁRIO DE ORAÇÃO →</button>
       </div>
     </section>
 
@@ -1612,6 +1653,7 @@
   <script>
     const screens = [
   "inicio",
+  "caminho-maria",
   "santuario",
   "terco",
   "liturgia",
@@ -2487,9 +2529,34 @@ async function migrateLocalIntentions() {
 }
 
 
+/* REFLEXÃO DIÁRIA — CONTEÚDO ORIGINAL */
+const maryPathReflections = [
+  {reference:"LUCAS 1, 38",title:"Um coração disponível",reflection:"Maria acolheu o convite de Deus com humildade e confiança. Também nós podemos abrir espaço para Deus nas decisões pequenas e grandes, sem exigir compreender antecipadamente todo o caminho.",purpose:"Antes de uma decisão, faz uma pausa e pede a Deus luz e serenidade."},
+  {reference:"JOÃO 2, 5",title:"Fazer o que Jesus nos diz",reflection:"Nas bodas de Caná, Maria orienta os servidores para Jesus. A sua presença discreta ensina-nos que a verdadeira devoção nos aproxima de Cristo e nos ajuda a pôr em prática a Sua Palavra.",purpose:"Escolhe uma palavra do Evangelho e procura vivê-la numa situação concreta."},
+  {reference:"LUCAS 2, 19",title:"Guardar no coração",reflection:"Maria guardava os acontecimentos e meditava neles. Nem tudo se entende no momento em que acontece. A oração ajuda-nos a reler a vida com fé e a descobrir nela os sinais da presença de Deus.",purpose:"Reserva cinco minutos de silêncio para recordar o teu dia diante de Deus."},
+  {reference:"LUCAS 1, 46-47",title:"Um coração agradecido",reflection:"O louvor de Maria nasce de um coração que reconhece a ação de Deus. A gratidão não apaga as dificuldades, mas ajuda-nos a não deixar que elas ocupem todo o horizonte.",purpose:"Agradece a Deus por três dons concretos e manifesta gratidão a alguém."},
+  {reference:"JOÃO 19, 26-27",title:"Permanecer junto de quem sofre",reflection:"Junto da cruz, Maria permanece fiel. A sua presença recorda-nos que amar é também acompanhar, escutar e não abandonar quem atravessa momentos difíceis.",purpose:"Procura alguém que precise de atenção e oferece-lhe tempo para escutar."},
+  {reference:"LUCAS 2, 51",title:"Santificar o quotidiano",reflection:"A vida de Maria em Nazaré foi feita de gestos simples e fidelidade diária. Também o trabalho, a família e as tarefas comuns podem tornar-se lugar de encontro com Deus quando são vividos com amor.",purpose:"Realiza uma tarefa habitual com especial cuidado e espírito de serviço."},
+  {reference:"ACTOS 1, 14",title:"Rezar em comunhão",reflection:"Maria rezava com os discípulos, reunida com a comunidade. A fé cresce quando caminhamos juntos, sustentando-nos mutuamente na oração e na esperança.",purpose:"Reza hoje por uma pessoa da tua comunidade e, se possível, contacta-a."}
+];
+
+function renderMaryPathReflection() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const dayNumber = Math.floor((now - start) / 86400000);
+  const item = maryPathReflections[(dayNumber - 1) % maryPathReflections.length];
+  const dateLabel = now.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long"});
+  document.getElementById("maryPathDate").textContent = dateLabel.toLocaleUpperCase("pt-PT");
+  document.getElementById("maryPathReference").textContent = item.reference;
+  document.getElementById("maryPathTitle").textContent = item.title;
+  document.getElementById("maryPathReflection").textContent = item.reflection;
+  document.getElementById("maryPathPurpose").textContent = item.purpose;
+}
+
 /* INICIALIZAÇÃO */
 
 async function initializeApp() {
+  renderMaryPathReflection();
   const { data } = await supabaseClient.auth.getSession();
 
   currentUser = data.session?.user || null;
