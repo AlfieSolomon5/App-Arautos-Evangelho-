@@ -1433,6 +1433,48 @@ select:focus-visible {
     .nav-item[aria-current="page"] small {
       font-weight: 700;
     }
+
+/* UX MOBILE — LEGIBILIDADE E ALVOS DE TOQUE */
+body {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}
+.bottom-nav {
+  min-height: 82px;
+  padding: 9px 6px calc(9px + env(safe-area-inset-bottom));
+}
+.nav-item {
+  min-height: 48px;
+  justify-content: center;
+  padding: 6px 2px;
+  gap: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-item small {
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: .15px;
+  white-space: nowrap;
+}
+.nav-icon {
+  flex: 0 0 22px;
+}
+.screen-back {
+  min-height: 44px;
+}
+button, a, input, textarea, select {
+  touch-action: manipulation;
+}
+@media (max-width: 360px) {
+  .bottom-nav {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+  .nav-item small {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+}
+
 </style>
 </head>
 
