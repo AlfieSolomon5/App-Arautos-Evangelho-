@@ -952,17 +952,26 @@ async function loadDailySaint(force = false) {
       throw new Error(data && data.error ? data.error : "Não foi possível confirmar a data.");
     }
 
-    title.textContent = data.saint_name || data.celebration || "Celebração litúrgica do dia";
-    if (data.saint_name) {
-      description.textContent = data.agenda || "Santo indicado na Liturgia Diária do Secretariado Nacional de Liturgia.";
+    // A celebração do calendário tem sempre prioridade sobre o nome do santo.
+    title.textContent = data.celebration || "Celebração litúrgica do dia";
+    if (data.saint_name && data.saint_status === "optional_memorial") {
+      description.textContent = (data.agenda || "Celebração ferial") + " · Memória facultativa: " + data.saint_name + ".";
       reflectionTitle.textContent = "Um testemunho a conhecer";
-      reflectionText.textContent = "A Igreja apresenta hoje " + data.saint_name + ". A sua memória deve ser entendida segundo as normas litúrgicas próprias desta data. Procuremos acolher o seu exemplo e crescer na fidelidade a Cristo.";
+      reflectionText.textContent = data.saint_name + " é indicado pela fonte oficial como memória facultativa. A celebração principal permanece a do dia litúrgico. Podemos, ainda assim, conhecer o seu testemunho e acolher o seu exemplo de fidelidade a Cristo.";
+    } else if (data.saint_name && data.saint_status === "obligatory_memorial") {
+      description.textContent = (data.agenda || "Celebração litúrgica") + " · Memória obrigatória: " + data.saint_name + ".";
+      reflectionTitle.textContent = "Um testemunho a conhecer";
+      reflectionText.textContent = "A fonte oficial indica hoje a memória de " + data.saint_name + ". Procuremos acolher o seu exemplo e crescer na fidelidade a Cristo.";
+    } else if (data.saint_name) {
+      description.textContent = (data.agenda || "Celebração litúrgica") + " · Santo indicado: " + data.saint_name + ".";
+      reflectionTitle.textContent = "Um testemunho a conhecer";
+      reflectionText.textContent = data.saint_name + " aparece na secção Santo da fonte oficial. Esta indicação não altera, por si só, a celebração litúrgica principal do dia.";
     } else {
-      description.textContent = data.agenda || "Hoje não foi identificada uma entrada própria na secção Santo. A celebração litúrgica do dia mantém o lugar central.";
+      description.textContent = data.agenda || "A celebração litúrgica do dia mantém o lugar central.";
       reflectionTitle.textContent = "Caminhar com a Igreja";
       reflectionText.textContent = "Mesmo nos dias sem memória própria de um santo, somos chamados à santidade. Acolhamos a Palavra de Deus e vivamos este dia com fé, esperança e caridade.";
     }
-    notice.textContent = data.note + " Fonte: Secretariado Nacional de Liturgia — Portugal.";
+    notice.textContent = (data.note || "Informação consultada no calendário litúrgico oficial.") + " Fonte: Secretariado Nacional de Liturgia — Portugal.";
     saintLoadedDate = today;
   } catch (error) {
     title.textContent = "Calendário temporariamente indisponível";
