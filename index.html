@@ -1450,32 +1450,244 @@
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-/* EVANGELHO DO DIA */
+/* LITURGIA DO DIA — CAMINHO DE MARIA */
 
-function initializeDailyGospel() {
-  const today = new Date();
+const DAILY_LITURGY_URL =
+  "https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/daily-gospel-preview";
 
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
 
-  const dateString = `${year}-${month}-${day}`;
+function formatLiturgyDate(dateString) {
+  const parts = dateString.split("/");
 
-  const formattedDate = today.toLocaleDateString("pt-PT", {
+  if (parts.length !== 3) {
+    return dateString;
+  }
+
+  const date = new Date(
+    Number(parts[2]),
+    Number(parts[1]) - 1,
+    Number(parts[0])
+  );
+
+  return date.toLocaleDateString("pt-PT", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric"
   });
-
-  document.getElementById("gospelDate").textContent =
-    formattedDate;
-
-  document.getElementById("gospelLink").href =
-    `https://liturgia.pt/liturgiadiaria/dia.php?data=${dateString}`;
 }
 
-initializeDailyGospel();
+
+function createLiturgySection(title, reference, text) {
+  const section = document.createElement("article");
+  section.className = "liturgy-reading";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  section.appendChild(heading);
+
+  if (reference) {
+    const ref = document.createElement("p");
+    ref.className = "liturgy-reference";
+    ref.textContent = reference;
+    section.appendChild(ref);
+  }
+
+  if (text) {
+    const content = document.createElement("p");
+    content.className = "liturgy-text";
+    content.textContent = text;
+    section.appendChild(content);
+  }
+
+  return section;
+}
+
+
+function addLiturgyReadings(container, title, readings) {
+  if (!Array.isArray(readings)) return;
+
+  readings.forEach(reading => {
+    const section = createLiturgySection(
+      title,
+      reading.referencia || "",
+      reading.texto || ""
+    );
+
+    if (reading.titulo) {
+      const subtitle = document.createElement("h4");
+      subtitle.textContent = reading.titulo;
+      section.insertBefore(subtitle, section.children[1] || null);
+    }
+
+    container.appendChild(section);
+  });
+}
+
+
+function renderDailyLiturgy(data) {
+  const celebration = data.liturgia || "Celebração do dia";
+  const date = data.data || "";
+
+  document.getElementById("gospelDate").textContent =
+    formatLiturgyDate(date);
+
+  document.getElementById("gospelCelebration").textContent =
+    celebration;
+
+  document.getElementById("gospelStatus").textContent =
+    "Liturgia recebida com sucesso.";
+
+  document.getElementById("liturgiaCelebration").textContent =
+    celebration;
+
+  document.getElementById("liturgiaDate").textContent =
+    formatLiturgyDate(date);
+
+  document.getElementById("liturgiaColor").textContent =
+    "Cor litúrgica: " + (data.cor || "Não indicada");
+
+  const container = document.getElementById("liturgiaReadings");
+  container.replaceChildren();
+
+  const readings = data.leituras || {};
+
+  addLiturgyReadings(
+    container,
+    "Primeira leitura",
+    readings.primeiraLeitura
+  );
+
+  if (Array.isArray(readings.salmo)) {
+    readings.salmo.forEach(salmo => {
+      const section = createLiturgySection(
+        "Salmo responsorial",
+        salmo.referencia || "",
+        salmo.texto || ""
+      );
+
+      if (salmo.refrao) {
+        const refrain = document.createElement("h4");
+        refrain.textContent = salmo.refrao;
+        section.insertBefore(refrain, section.children[1] || null);
+      }
+
+      container.appendChild(section);
+    });
+  }
+
+  addLiturgyReadings(
+    container,
+    "Segunda leitura",
+    readings.segundaLeitura
+  );
+
+  addLiturgyReadings(
+    container,
+    "Evangelho",
+    readings.evangelho
+  );
+
+  const prayers = data.oracoes || {};
+
+  const prayerNames = {
+    coleta: "Oração coleta",
+    oferendas: "Oração sobre as oferendas",
+    comunhao: "Oração depois da comunhão"
+  };
+
+  Object.entries(prayerNames).forEach(([key, title]) => {
+    if (prayers[key]) {
+      container.appendChild(
+        createLiturgySection(title, "", prayers[key])
+      );
+    }
+  });
+
+  const antiphons = data.antifonas || {};
+
+  if (antiphons.entrada) {
+    container.appendChild(
+      createLiturgySection(
+        "Antífona de entrada",
+        "",
+        antiphons.entrada
+      )
+    );
+  }
+
+  if (antiphons.comunhao) {
+    container.appendChild(
+      createLiturgySection(
+        "Antífona da comunhão",
+        "",
+        antiphons.comunhao
+      )
+    );
+  }
+
+  document.getElementById("liturgiaLoading").hidden = true;
+  document.getElementById("liturgiaError").hidden = true;
+  document.getElementById("liturgiaContent").hidden = false;
+}
+
+
+async function loadDailyLiturgy() {
+  const loading = document.getElementById("liturgiaLoading");
+  const errorPanel = document.getElementById("liturgiaError");
+  const content = document.getElementById("liturgiaContent");
+
+  loading.hidden = false;
+  errorPanel.hidden = true;
+  content.hidden = true;
+
+  document.getElementById("gospelStatus").textContent =
+    "A consultar a liturgia...";
+
+  try {
+    const response = await fetch(DAILY_LITURGY_URL, {
+      method: "GET",
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        "O serviço respondeu com o código " + response.status
+      );
+    }
+
+    const data = await response.json();
+
+    if (
+      !data.leituras ||
+      !Array.isArray(data.leituras.evangelho) ||
+      !data.leituras.evangelho.length
+    ) {
+      throw new Error("A resposta não contém o Evangelho do dia.");
+    }
+
+    renderDailyLiturgy(data);
+
+  } catch (error) {
+    loading.hidden = true;
+    content.hidden = true;
+    errorPanel.hidden = false;
+
+    document.getElementById("liturgiaErrorMessage").textContent =
+      error.message || "Verifica a ligação à Internet e tenta novamente.";
+
+    document.getElementById("gospelStatus").textContent =
+      "Não foi possível carregar a liturgia.";
+  }
+}
+
+
+/* CARREGAR A LITURGIA AO INICIAR A APLICAÇÃO */
+
+loadDailyLiturgy();
     /* MISTÉRIOS DO TERÇO */
 
     const mysteries = {
