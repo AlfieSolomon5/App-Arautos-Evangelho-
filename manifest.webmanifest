@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Caminho de Maria",
+  "short_name": "Caminho de Maria",
+  "description": "Uma experiência de oração e contemplação.",
+  "lang": "pt-PT",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10172D",
+  "theme_color": "#10172D",
+  "icons": [
+    {
+      "src": "/icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
