@@ -2116,27 +2116,27 @@ img, video, iframe, canvas, svg {
 
     <div class="liturgy-tabs" role="tablist" aria-label="Secções da liturgia">
 
-      <button type="button" class="liturgy-tab active"
-        role="tab" aria-selected="true"
-        onclick="switchLiturgyTab('celebracao',this)">
+      <button type="button" class="liturgy-tab active" id="liturgyTabCelebracao"
+        role="tab" aria-selected="true" aria-controls="liturgyPanelCelebracao" tabindex="0"
+        onkeydown="handleLiturgyTabKey(event)" onclick="switchLiturgyTab('celebracao',this)">
         Celebração
       </button>
 
-      <button type="button" class="liturgy-tab"
-        role="tab" aria-selected="false"
-        onclick="switchLiturgyTab('leituras',this)">
+      <button type="button" class="liturgy-tab" id="liturgyTabLeituras"
+        role="tab" aria-selected="false" aria-controls="liturgyPanelLeituras" tabindex="-1"
+        onkeydown="handleLiturgyTabKey(event)" onclick="switchLiturgyTab('leituras',this)">
         Leituras
       </button>
 
-      <button type="button" class="liturgy-tab"
-        role="tab" aria-selected="false"
-        onclick="switchLiturgyTab('evangelho',this)">
+      <button type="button" class="liturgy-tab" id="liturgyTabEvangelho"
+        role="tab" aria-selected="false" aria-controls="liturgyPanelEvangelho" tabindex="-1"
+        onkeydown="handleLiturgyTabKey(event)" onclick="switchLiturgyTab('evangelho',this)">
         Evangelho
       </button>
 
-      <button type="button" class="liturgy-tab"
-        role="tab" aria-selected="false"
-        onclick="switchLiturgyTab('oracoes',this)">
+      <button type="button" class="liturgy-tab" id="liturgyTabOracoes"
+        role="tab" aria-selected="false" aria-controls="liturgyPanelOracoes" tabindex="-1"
+        onkeydown="handleLiturgyTabKey(event)" onclick="switchLiturgyTab('oracoes',this)">
         Orações
       </button>
 
@@ -2144,7 +2144,7 @@ img, video, iframe, canvas, svg {
 
     <!-- CELEBRAÇÃO -->
 
-    <div class="liturgy-tab-panel" id="liturgyPanelCelebracao">
+    <div class="liturgy-tab-panel" id="liturgyPanelCelebracao" role="tabpanel" aria-labelledby="liturgyTabCelebracao" tabindex="0">
 
       <div class="liturgy-intro">
         <p class="eyebrow">CELEBRAÇÃO EUCARÍSTICA</p>
@@ -2158,7 +2158,7 @@ img, video, iframe, canvas, svg {
 
     <!-- LEITURAS -->
 
-    <div class="liturgy-tab-panel" id="liturgyPanelLeituras" hidden>
+    <div class="liturgy-tab-panel" id="liturgyPanelLeituras" role="tabpanel" aria-labelledby="liturgyTabLeituras" tabindex="0" hidden>
 
       <div class="panel">
         <p class="eyebrow">PRIMEIRA LEITURA</p>
@@ -2179,7 +2179,7 @@ img, video, iframe, canvas, svg {
 
     <!-- EVANGELHO -->
 
-    <div class="liturgy-tab-panel" id="liturgyPanelEvangelho" hidden>
+    <div class="liturgy-tab-panel" id="liturgyPanelEvangelho" role="tabpanel" aria-labelledby="liturgyTabEvangelho" tabindex="0" hidden>
 
       <div class="panel burgundy">
         <p class="eyebrow">EVANGELHO</p>
@@ -2207,7 +2207,7 @@ img, video, iframe, canvas, svg {
 
     <!-- ORAÇÕES -->
 
-    <div class="liturgy-tab-panel" id="liturgyPanelOracoes" hidden>
+    <div class="liturgy-tab-panel" id="liturgyPanelOracoes" role="tabpanel" aria-labelledby="liturgyTabOracoes" tabindex="0" hidden>
 
       <div id="liturgiaPrayers"></div>
 
@@ -3152,11 +3152,26 @@ function addLiturgyReadings(container, title, readings) {
 
 
 
+function handleLiturgyTabKey(event) {
+  const tabs = Array.from(document.querySelectorAll(".liturgy-tab"));
+  const current = tabs.indexOf(event.currentTarget);
+  let next = current;
+  if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+  else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+  else if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = tabs.length - 1;
+  else return;
+  event.preventDefault();
+  tabs[next].focus();
+  tabs[next].click();
+}
+
 function switchLiturgyTab(tab, button) {
   document.querySelectorAll(".liturgy-tab").forEach((item) => {
     const active = item === button;
     item.classList.toggle("active", active);
     item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
   });
 
   document.querySelectorAll(".liturgy-tab-panel").forEach((panel) => {
