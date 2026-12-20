@@ -1172,6 +1172,12 @@
           </div>
           <span class="feature-arrow">↗</span>
         </button>
+        
+        <button class="feature" onclick="showScreen('santo-dia')">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c.7-3.5 3.1-5.5 7-5.5s6.3 2 7 5.5M12 2v1M4.5 5l1 1M19.5 5l-1 1"/></svg></div>
+          <div><h3>Santo do Dia</h3><p>Conhece os testemunhos de santidade da Igreja.</p></div>
+          <span class="feature-arrow">↗</span>
+        </button>
 
         <button class="feature burgundy" onclick="showScreen('oracoes')">
           <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3.2-.9 5.8-.3 8 1.7v12c-2.2-2-4.8-2.6-8-1.7z"/><path d="M20 5.5c-3.2-.9-5.8-.3-8 1.7v12c2.2-2 4.8-2.6 8-1.7z"/></svg></div>
@@ -1511,6 +1517,36 @@
 
     </section>
 
+    <!-- SANTO DO DIA -->
+    <section class="screen" id="santo-dia">
+      <div class="screen-heading">
+        <p class="eyebrow">SANTORAL DA IGREJA</p>
+        <h2>Santo do Dia</h2>
+        <p class="muted">Conhece os santos e aprende com o seu testemunho de fé.</p>
+      </div>
+
+      <div class="panel burgundy" id="saintTodayCurrent">
+        <p class="eyebrow">CALENDÁRIO LITÚRGICO · 20 DE DEZEMBRO DE 2026</p>
+        <h3>Domingo IV do Advento</h3>
+        <p class="muted">Neste domingo, a celebração do Advento tem precedência sobre as memórias dos santos. A liturgia convida-nos a contemplar a disponibilidade de Maria e o seu acolhimento da vontade de Deus.</p>
+      </div>
+
+      <div class="panel" id="saintTodayReflection">
+        <p class="eyebrow">UMA MENSAGEM PARA HOJE</p>
+        <h3>«Faça-se em mim segundo a vossa palavra.»</h3>
+        <p class="muted">Como Maria, somos chamados a acolher Deus com confiança e a transformar a fé em disponibilidade, serviço e amor concreto.</p>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">ORAÇÃO</p>
+        <h3>Com Maria, acolher Jesus</h3>
+        <p class="muted">Senhor, dá-me um coração disponível como o de Maria. Ensina-me a escutar a tua Palavra, a confiar na tua presença e a responder com generosidade ao teu chamamento. Ámen.</p>
+      </div>
+
+      <p class="muted" id="saintCalendarNotice">As próximas entradas do santoral serão apresentadas após confirmação no calendário litúrgico de Portugal.</p>
+      <button class="secondary-action" type="button" onclick="showScreen('inicio')">← Voltar ao início</button>
+    </section>
+
     <!-- CONFISSÃO -->
     <section class="screen" id="confissao">
 
@@ -1762,6 +1798,7 @@
   "santuario",
   "terco",
   "liturgia",
+  "santo-dia",
   "oracoes",
   "confissao",
   "caderno",
