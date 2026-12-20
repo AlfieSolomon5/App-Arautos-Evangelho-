@@ -1401,6 +1401,38 @@ select:focus-visible {
     gap: 5px;
   }
 }
+
+    /* NAVEGAÇÃO SECUNDÁRIA CONSISTENTE */
+    .screen-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      margin: 0 0 14px;
+      padding: 8px 13px;
+      color: var(--gold-light, #e6c875);
+      background: rgba(213,173,69,.08);
+      border: 1px solid rgba(213,173,69,.28);
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .screen-back:hover,
+    .screen-back:focus-visible {
+      background: rgba(213,173,69,.16);
+      border-color: var(--gold, #d5ad45);
+      outline: none;
+    }
+    .screen-back:focus-visible,
+    .nav-item:focus-visible {
+      outline: 2px solid var(--gold-light, #e6c875);
+      outline-offset: 3px;
+    }
+    .nav-item[aria-current="page"] small {
+      font-weight: 700;
+    }
 </style>
 </head>
 
@@ -2353,24 +2385,57 @@ loadDailySaint();
   "conta"
 ];
 
-    function showScreen(id) {
+    const primaryScreens = ["inicio", "terco", "liturgia", "oracoes", "caderno"];
+    const screenHistory = [];
+
+    function goBack() {
+      const previous = screenHistory.pop() || "inicio";
+      showScreen(previous, { remember: false });
+    }
+
+    function showScreen(id, options = {}) {
+      if (!screens.includes(id)) return;
+      const current = document.querySelector(".screen.active")?.id;
+      if (options.remember !== false && current && current !== id) {
+        screenHistory.push(current);
+        if (screenHistory.length > 20) screenHistory.shift();
+      }
+
       screens.forEach(screen => {
-        document.getElementById(screen).classList.toggle(
-          "active",
-          screen === id
-        );
+        const element = document.getElementById(screen);
+        if (element) element.classList.toggle("active", screen === id);
       });
 
       document.querySelectorAll(".nav-item").forEach(item => {
-        item.classList.toggle(
-          "active",
-          item.dataset.screen === id
-        );
+        const active = item.dataset.screen === id;
+        item.classList.toggle("active", active);
+        if (active) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      });
+
+      document.querySelectorAll(".screen-back").forEach(button => {
+        button.hidden = primaryScreens.includes(id);
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (id === "santo-dia") loadDailySaint();
     }
+
+    function installScreenBackButtons() {
+      screens.filter(id => !primaryScreens.includes(id)).forEach(id => {
+        const section = document.getElementById(id);
+        if (!section || section.querySelector(".screen-back")) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "screen-back";
+        button.innerHTML = '<span aria-hidden="true">←</span><span>Voltar</span>';
+        button.setAttribute("aria-label", "Voltar ao ecrã anterior");
+        button.addEventListener("click", goBack);
+        section.prepend(button);
+      });
+    }
+
+    installScreenBackButtons();
 /* LITURGIA DO DIA — CAMINHO DE MARIA */
 
 const DAILY_LITURGY_URL =
