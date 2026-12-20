@@ -1041,7 +1041,41 @@
       style="margin-top:18px"></p>
   </div>
 
-  <div class="panel" id="loggedInPanel" hidden>
+  <div class="panel account-profile" id="loggedInPanel" hidden>
+
+  <div class="account-emblem">✧</div>
+
+  <p class="eyebrow">A TUA CAMINHADA ESPIRITUAL</p>
+
+  <h3>Bem-vindo ao Caminho de Maria</h3>
+
+  <div class="account-status">
+    <span class="status-dot"></span>
+    Conta ativa
+  </div>
+
+  <p class="muted" id="loggedInEmail"></p>
+
+  <div class="account-divider"></div>
+
+  <button class="primary-action"
+    onclick="showScreen('caderno')">
+    ABRIR O MEU CADERNO →
+  </button>
+
+  <div class="action-row">
+    <button class="secondary-action"
+      onclick="migrateLocalIntentions()">
+      Transferir intenções deste dispositivo
+    </button>
+
+    <button class="secondary-action"
+      onclick="signOutUser()">
+      Terminar sessão
+    </button>
+  </div>
+
+</div>
     <p class="eyebrow">SESSÃO INICIADA</p>
     <h3>Bem-vindo ao Caminho de Maria</h3>
     <p class="muted" id="loggedInEmail"></p>
