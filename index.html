@@ -2379,7 +2379,7 @@ button, a, input, textarea, select {
       </div>
       <div class="panel"><p class="eyebrow">A NOSSA PROMESSA</p><h3>Sem culpa. Sem pressão.</h3>
         <p class="muted">Enviamos apenas o lembrete que escolheste. Não há alertas de recuperação, mensagens de insistência ou avisos por não teres rezado.</p>
-        <p class="muted" style="font-size:11px">Nesta primeira etapa, as notificações funcionam enquanto a aplicação está aberta. Para as receber com a aplicação fechada no iPhone, será necessário concluir a configuração de notificações push e instalar a aplicação no ecrã principal.</p>
+        <p class="muted" style="font-size:11px">Para receber notificações com a aplicação fechada no iPhone, instala primeiro esta aplicação no ecrã principal através do Safari. As notificações push estão a ser preparadas e dependem da autorização neste dispositivo.</p>
       </div>
     </section>
   </main>
@@ -3814,7 +3814,8 @@ function getPrayerReminderFormState(){
     prayer:document.getElementById("reminderPrayer").value,
     time:document.getElementById("reminderTime").value||"08:00",
     days:Array.from(document.querySelectorAll(".reminder-days input:checked")).map(x=>Number(x.value)),
-    lastSent:old.lastSent||""
+    lastSent:old.lastSent||"",
+    pushEnabled:!!old.pushEnabled
   };
 }
 async function loadRemotePrayerReminder(){
@@ -3830,7 +3831,8 @@ async function loadRemotePrayerReminder(){
     prayer:data.prayer_type||"Oração da manhã",
     time:String(data.reminder_time||"08:00").slice(0,5),
     days:Array.isArray(data.days_of_week)?data.days_of_week.map(Number):[0,1,2,3,4,5,6],
-    lastSent:local.lastSent||""
+    lastSent:local.lastSent||"",
+    pushEnabled:!!local.pushEnabled
   };
   localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(saved));
   renderPrayerReminder();
@@ -3861,13 +3863,36 @@ async function savePrayerReminder(){
     updatePrayerReminderStatus(s.enabled?"Preferências guardadas neste dispositivo. Inicia sessão para as sincronizar e preparar o envio automático.":"Preferências guardadas neste dispositivo. Os lembretes estão desligados.");
   }
 }
+const PRAYER_VAPID_PUBLIC_KEY="BPRmIrIKiBks4VPbUasVyTRM4Mv18YnrAgMugTfMvkipMLu-nIIFZB_sCVkLxe0OWlp4hFH3xquwuNd4XPNRCk4";
+function prayerBase64UrlToBytes(value){
+  const padding="=".repeat((4-value.length%4)%4);
+  const base64=(value+padding).replace(/-/g,"+").replace(/_/g,"/");
+  const raw=atob(base64),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return bytes;
+}
 async function enablePrayerNotifications(){
-  updatePrayerReminderStatus(currentUser
-    ?"A sincronização das preferências está preparada. A ativação das notificações ficará disponível quando o serviço de envio estiver configurado."
-    :"Inicia sessão para sincronizar as tuas preferências. A ativação das notificações em segundo plano será disponibilizada após a configuração do serviço.");
+  if(!currentUser){updatePrayerReminderStatus("Inicia sessão na tua conta para ativar as notificações neste dispositivo.");return;}
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){updatePrayerReminderStatus("Este navegador não suporta notificações push. Podes continuar a guardar as tuas preferências.");return;}
+  const appleDevice=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const installed=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  if(appleDevice&&!installed){updatePrayerReminderStatus("No iPhone ou iPad, adiciona primeiro o Caminho de Maria ao ecrã principal através do Safari. Depois abre a aplicação pelo novo ícone e ativa aqui as notificações.");return;}
+  try{
+    const permission=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+    if(permission!=="granted"){updatePrayerReminderStatus("As notificações não foram autorizadas. Não voltaremos a pedir automaticamente.");return;}
+    const registration=await navigator.serviceWorker.ready;
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:prayerBase64UrlToBytes(PRAYER_VAPID_PUBLIC_KEY)});
+    const {error}=await supabaseClient.functions.invoke("register-push",{body:{operation:"register",subscription:subscription.toJSON()}});
+    if(error){await subscription.unsubscribe();throw error;}
+    const saved=readPrayerReminder();saved.pushEnabled=true;localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(saved));
+    document.getElementById("reminderEnabled").checked=true;
+    await savePrayerReminder();
+    updatePrayerReminderStatus("Notificações ativadas neste dispositivo. Os lembretes seguirão a hora e os dias escolhidos, sem insistência.");
+  }catch(error){console.warn("Não foi possível ativar as notificações push.",error);updatePrayerReminderStatus("Não foi possível ativar as notificações. Confirma a ligação à internet e tenta novamente.");}
 }
 function checkPrayerReminder(){
-  const s=readPrayerReminder();if(!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
+  const s=readPrayerReminder();if(s.pushEnabled||!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
   const n=new Date(),day=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
   if(!s.days.includes(n.getDay())||s.lastSent===day)return;
   const time=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");if(time!==s.time)return;
