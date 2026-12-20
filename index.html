@@ -1659,56 +1659,117 @@ function addLiturgyReadings(container, title, readings) {
 }
 
 
+
+function switchLiturgyTab(tab, button) {
+  document.querySelectorAll(".liturgy-tab").forEach((item) => {
+    const active = item === button;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-selected", String(active));
+  });
+
+  document.querySelectorAll(".liturgy-tab-panel").forEach((panel) => {
+    panel.hidden = panel.id !== "liturgyPanel" +
+      tab.charAt(0).toUpperCase() + tab.slice(1);
+  });
+}
+
 function renderDailyLiturgy(data) {
-  const celebration = data.liturgia || "Celebração do dia";
-  const date = data.data || "";
-
-  document.getElementById("gospelDate").textContent =
-    formatLiturgyDate(date);
-
-  document.getElementById("gospelCelebration").textContent =
-    celebration;
-
-  document.getElementById("gospelStatus").textContent =
-    "Liturgia recebida com sucesso.";
-
   document.getElementById("liturgiaCelebration").textContent =
-    celebration;
+    data.liturgia || "Celebração do dia";
 
   document.getElementById("liturgiaDate").textContent =
-    formatLiturgyDate(date);
+    data.data || "";
 
   document.getElementById("liturgiaColor").textContent =
-    "Cor litúrgica: " + (data.cor || "Não indicada");
-
-  const container = document.getElementById("liturgiaReadings");
-  container.replaceChildren();
+    data.cor ? "Cor litúrgica: " + data.cor : "";
 
   const readings = data.leituras || {};
 
+  const first = document.getElementById("liturgiaFirstReading");
+  const psalm = document.getElementById("liturgiaPsalm");
+  const second = document.getElementById("liturgiaSecondReading");
+  const gospel = document.getElementById("liturgiaGospel");
+  const prayers = document.getElementById("liturgiaPrayers");
+
+  [first, psalm, second, gospel, prayers].forEach((element) => {
+    element.replaceChildren();
+  });
+
   addLiturgyReadings(
-    container,
-    "Primeira leitura",
-    readings.primeiraLeitura
+    first,
+    "Primeira Leitura",
+    readings.primeiraLeitura || []
   );
 
-  if (Array.isArray(readings.salmo)) {
-    readings.salmo.forEach(salmo => {
-      const section = createLiturgySection(
-        "Salmo responsorial",
-        salmo.referencia || "",
-        salmo.texto || ""
+  (readings.salmo || []).forEach((item) => {
+    const section = createLiturgySection(
+      "Salmo Responsorial",
+      item.referencia || "",
+      item.texto || ""
+    );
+
+    if (item.refrao) {
+      const refrain = document.createElement("h4");
+      refrain.textContent = item.refrao;
+      section.prepend(refrain);
+    }
+
+    psalm.appendChild(section);
+  });
+
+  addLiturgyReadings(
+    second,
+    "Segunda Leitura",
+    readings.segundaLeitura || []
+  );
+
+  addLiturgyReadings(
+    gospel,
+    "Evangelho",
+    readings.evangelho || []
+  );
+
+  const prayersData = data.oracoes || {};
+
+  Object.entries(prayersData).forEach(([key, value]) => {
+    if (typeof value === "string" && value.trim()) {
+      prayers.appendChild(
+        createLiturgySection(
+          key.charAt(0).toUpperCase() + key.slice(1),
+          "",
+          value
+        )
       );
+    } else if (Array.isArray(value)) {
+      addLiturgyReadings(prayers, key, value);
+    }
+  });
 
-      if (salmo.refrao) {
-        const refrain = document.createElement("h4");
-        refrain.textContent = salmo.refrao;
-        section.insertBefore(refrain, section.children[1] || null);
-      }
+  const antiphons = data.antifonas || {};
 
-      container.appendChild(section);
-    });
-  }
+  Object.entries(antiphons).forEach(([key, value]) => {
+    if (typeof value === "string" && value.trim()) {
+      prayers.appendChild(
+        createLiturgySection(
+          "Antífona — " + key,
+          "",
+          value
+        )
+      );
+    }
+  });
+
+  document.getElementById("liturgiaLoading").hidden = true;
+  document.getElementById("liturgiaError").hidden = true;
+  document.getElementById("liturgiaContent").hidden = false;
+
+  const firstTab = document.querySelector(
+    '.liturgy-tab[onclick*="celebracao"]'
+  );
+
+  switchLiturgyTab("celebracao", firstTab);
+}
+
 
   addLiturgyReadings(
     container,
