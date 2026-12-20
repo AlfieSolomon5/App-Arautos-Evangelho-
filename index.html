@@ -1339,56 +1339,443 @@
       });
     }
 
-    /* CADERNO DE INTENÇÕES */
+    /* SUPABASE — CAMINHO DE MARIA */
 
-    function loadIntentions() {
-      try {
-        return JSON.parse(
-          localStorage.getItem("caminhoMariaIntentions") || "[]"
+const SUPABASE_URL = "https://rxswxgvthlzdmptfhift.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_zU4-O17BOtTt0kau8TZ16g_406bW2Mr";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let authMode = "login";
+let remoteIntentions = [];
+
+
+/* AUTENTICAÇÃO */
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  const titles = {
+    login: "Entrar na tua conta",
+    signup: "Criar conta gratuita",
+    reset: "Recuperar palavra-passe",
+    password: "Definir nova palavra-passe"
+  };
+
+  document.getElementById("authTitle").textContent = titles[mode];
+
+  document.getElementById("confirmPasswordField").hidden =
+    mode !== "signup" && mode !== "password";
+
+  document.getElementById("authPassword").hidden =
+    mode === "reset";
+
+  document.getElementById("authSecondaryActions").hidden =
+    mode === "password";
+
+  const labels = {
+    login: "ENTRAR",
+    signup: "CRIAR CONTA",
+    reset: "ENVIAR EMAIL",
+    password: "GUARDAR NOVA PALAVRA-PASSE"
+  };
+
+  document.getElementById("authSubmitButton").textContent =
+    labels[mode];
+
+  document.getElementById("authMessage").textContent = "";
+
+  document.getElementById("authPassword").value = "";
+  document.getElementById("authPasswordConfirm").value = "";
+}
+
+
+function showAuthMessage(message, isError = false) {
+  const element = document.getElementById("authMessage");
+
+  element.textContent = message;
+  element.style.color = isError ? "#FFB0B0" : "#F0D88D";
+}
+
+
+async function submitAuth() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const confirmation =
+    document.getElementById("authPasswordConfirm").value;
+
+  const button = document.getElementById("authSubmitButton");
+
+  if (authMode !== "password" && authMode !== "reset" && !email) {
+    showAuthMessage("Introduz o teu endereço de email.", true);
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    let result;
+
+    if (authMode === "signup") {
+
+      if (password.length < 8) {
+        throw new Error("A palavra-passe deve ter pelo menos 8 caracteres.");
+      }
+
+      if (password !== confirmation) {
+        throw new Error("As palavras-passe não coincidem.");
+      }
+
+      result = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin
+        }
+      });
+
+      if (result.error) throw result.error;
+
+      if (result.data.session) {
+        showAuthMessage("Conta criada com sucesso.");
+      } else {
+        showAuthMessage(
+          "Conta criada! Consulta o teu email e confirma o endereço para ativares a conta."
         );
-      } catch {
-        return [];
       }
-    }
 
-    function saveIntentions(items) {
-      localStorage.setItem(
-        "caminhoMariaIntentions",
-        JSON.stringify(items)
+    } else if (authMode === "login") {
+
+      result = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (result.error) throw result.error;
+
+      showAuthMessage("Sessão iniciada com sucesso.");
+
+    } else if (authMode === "reset") {
+
+      result = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
+
+      if (result.error) throw result.error;
+
+      showAuthMessage(
+        "Enviámos um email com as instruções para recuperar a palavra-passe."
       );
-    }
 
-    function renderIntentions() {
-      const list = document.getElementById("intentionsList");
-      const items = loadIntentions();
+    } else if (authMode === "password") {
 
-      list.replaceChildren();
-
-      if (!items.length) {
-        const empty = document.createElement("p");
-        empty.className = "muted";
-        empty.textContent = "Ainda não guardaste intenções.";
-        list.appendChild(empty);
-        return;
+      if (password.length < 8) {
+        throw new Error("A palavra-passe deve ter pelo menos 8 caracteres.");
       }
 
-      items.forEach((item, index) => {
-        const row = document.createElement("div");
-        row.className = "intention";
+      if (password !== confirmation) {
+        throw new Error("As palavras-passe não coincidem.");
+      }
 
-        const text = document.createElement("span");
-        text.textContent = item;
+      result = await supabaseClient.auth.updateUser({
+        password
+      });
 
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.textContent = "Apagar";
-        remove.setAttribute("aria-label", "Apagar intenção");
+      if (result.error) throw result.error;
 
-        remove.addEventListener("click", () => {
-          const updated = loadIntentions();
-          updated.splice(index, 1);
-          saveIntentions(updated);
-          renderIntentions();
+      setAuthMode("login");
+      showAuthMessage("A tua palavra-passe foi atualizada.");
+    }
+
+  } catch (error) {
+    showAuthMessage(
+      error.message || "Não foi possível concluir a operação.",
+      true
+    );
+  } finally {
+    button.disabled = false;
+  }
+}
+
+
+/* ESTADO DA CONTA */
+
+function updateAccountInterface() {
+  const loggedIn = Boolean(currentUser);
+
+  document.getElementById("authPanel").hidden = loggedIn;
+  document.getElementById("loggedInPanel").hidden = !loggedIn;
+
+  document.getElementById("accountHeaderButton").textContent =
+    loggedIn ? "A minha conta" : "Entrar";
+
+  if (loggedIn) {
+    document.getElementById("loggedInEmail").textContent =
+      currentUser.email || "";
+  }
+}
+
+
+async function signOutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  currentUser = null;
+  remoteIntentions = [];
+
+  updateAccountInterface();
+  renderIntentions();
+
+  showScreen("inicio");
+}
+
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+
+  updateAccountInterface();
+
+  if (event === "PASSWORD_RECOVERY") {
+    setAuthMode("password");
+    showScreen("conta");
+  }
+
+  if (currentUser) {
+    setTimeout(() => {
+      loadRemoteIntentions();
+    }, 0);
+  } else {
+    renderIntentions();
+  }
+});
+
+
+/* INTENÇÕES LOCAIS */
+
+function loadIntentions() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("caminhoMariaIntentions") || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+
+function saveIntentions(items) {
+  localStorage.setItem(
+    "caminhoMariaIntentions",
+    JSON.stringify(items)
+  );
+}
+
+
+/* INTENÇÕES NO SUPABASE */
+
+async function loadRemoteIntentions() {
+  if (!currentUser) return;
+
+  const { data, error } = await supabaseClient
+    .from("prayer_intentions")
+    .select("id, content, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    alert("Não foi possível carregar as intenções da tua conta.");
+    return;
+  }
+
+  remoteIntentions = data || [];
+
+  renderIntentions();
+}
+
+
+function renderIntentions() {
+  const list = document.getElementById("intentionsList");
+
+  if (!list) return;
+
+  list.replaceChildren();
+
+  const items = currentUser
+    ? remoteIntentions
+    : loadIntentions();
+
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "Ainda não guardaste intenções.";
+    list.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "intention";
+
+    const text = document.createElement("span");
+
+    text.textContent = currentUser
+      ? item.content
+      : item;
+
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+    remove.textContent = "Apagar";
+
+    remove.addEventListener("click", async () => {
+      if (currentUser) {
+        await deleteRemoteIntention(item.id);
+      } else {
+        const updated = loadIntentions();
+
+        updated.splice(index, 1);
+
+        saveIntentions(updated);
+        renderIntentions();
+      }
+    });
+
+    row.append(text, remove);
+    list.appendChild(row);
+  });
+}
+
+
+async function addIntention() {
+  const input = document.getElementById("intentionInput");
+  const value = input.value.trim();
+
+  if (!value) {
+    alert("Escreve primeiro a tua intenção.");
+    return;
+  }
+
+  if (value.length > 2000) {
+    alert("A intenção não pode ultrapassar 2000 caracteres.");
+    return;
+  }
+
+  if (currentUser) {
+
+    const { error } = await supabaseClient
+      .from("prayer_intentions")
+      .insert({
+        user_id: currentUser.id,
+        content: value
+      });
+
+    if (error) {
+      alert("Não foi possível guardar a intenção.");
+      return;
+    }
+
+    await loadRemoteIntentions();
+
+  } else {
+
+    const items = loadIntentions();
+
+    items.unshift(value);
+
+    saveIntentions(items);
+
+    renderIntentions();
+  }
+
+  input.value = "";
+}
+
+
+async function deleteRemoteIntention(id) {
+  const { error } = await supabaseClient
+    .from("prayer_intentions")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Não foi possível apagar a intenção.");
+    return;
+  }
+
+  await loadRemoteIntentions();
+}
+
+
+/* TRANSFERIR INTENÇÕES DO DISPOSITIVO PARA A CONTA */
+
+async function migrateLocalIntentions() {
+  if (!currentUser) {
+    alert("Inicia sessão primeiro.");
+    return;
+  }
+
+  const localItems = loadIntentions();
+
+  if (!localItems.length) {
+    alert("Não existem intenções locais para transferir.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Queres transferir " + localItems.length +
+    " intenção(ões) deste dispositivo para a tua conta? " +
+    "Depois da transferência, serão retiradas do armazenamento local."
+  );
+
+  if (!confirmed) return;
+
+  const records = localItems.map(content => ({
+    user_id: currentUser.id,
+    content
+  }));
+
+  const { error } = await supabaseClient
+    .from("prayer_intentions")
+    .insert(records);
+
+  if (error) {
+    alert("A transferência não foi concluída. As intenções locais foram preservadas.");
+    return;
+  }
+
+  localStorage.removeItem("caminhoMariaIntentions");
+
+  await loadRemoteIntentions();
+
+  alert("As tuas intenções foram transferidas com sucesso.");
+}
+
+
+/* INICIALIZAÇÃO */
+
+async function initializeApp() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  currentUser = data.session?.user || null;
+
+  updateAccountInterface();
+
+  if (currentUser) {
+    await loadRemoteIntentions();
+  } else {
+    renderIntentions();
+  }
+}
+
+initializeApp();
         });
 
         row.append(text, remove);
