@@ -1767,6 +1767,31 @@ img, video, iframe, canvas, svg {
   font-size: 14px;
   line-height: 1.9;
 }
+
+/* Acessibilidade de foco e áreas de toque */
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.nav-item {
+  min-height: 48px;
+  padding: 7px 2px;
+  justify-content: center;
+}
+.nav-item small {
+  font-size: 10px;
+  line-height: 1.25;
+}
+#churchSearch {
+  min-height: 46px;
+}
+@media (pointer: coarse) {
+  .secondary-action,
+  .primary-action {
+    min-height: 48px;
+  }
+}
 </style>
 </head>
 
