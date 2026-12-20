@@ -1475,6 +1475,72 @@ button, a, input, textarea, select {
   }
 }
 
+ 
+/* ECRÃ HOJE — PAINEL ESPIRITUAL ADAPTÁVEL */
+.today-panel {
+  position: relative;
+  overflow: hidden;
+  margin: 4px 0 26px;
+  padding: clamp(24px, 6vw, 38px) clamp(20px, 5vw, 34px);
+  border: 1px solid rgba(213,173,69,.34);
+  border-radius: 6px 6px 24px 6px;
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(201,166,90,.18), transparent 42%),
+    linear-gradient(145deg, #26395f 0%, #172440 58%, #10172d 100%);
+  box-shadow: 0 20px 48px rgba(0,0,0,.2);
+}
+.today-panel::after {
+  content: "";
+  position: absolute;
+  right: -48px;
+  bottom: -68px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(240,216,141,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(240,216,141,.025), 0 0 0 38px rgba(240,216,141,.02);
+  pointer-events: none;
+}
+.today-topline,.today-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.today-topline .eyebrow { margin-bottom:0; letter-spacing:2px; }
+.today-live {
+  display:inline-flex; align-items:center; gap:7px;
+  color:var(--gold-light); font-size:10px; letter-spacing:1.5px; font-weight:700;
+}
+.today-live span {
+  width:7px;height:7px;border-radius:50%;background:#a9c99a;
+  box-shadow:0 0 0 4px rgba(169,201,154,.12);
+}
+.today-date { margin:22px 0 10px; color:#d5d9e3; font-size:13px; text-transform:capitalize; }
+.today-panel h1 {
+  max-width:540px; margin:0 0 12px; color:var(--ivory);
+  font-family:Georgia,"Times New Roman",serif; font-size:clamp(29px,7vw,42px);
+  font-weight:400; line-height:1.14; letter-spacing:-.5px;
+}
+.today-intro,.today-period-text { max-width:520px; color:#d2d7e2; font-size:15px; line-height:1.75; }
+.today-divider { height:1px; margin:24px 0 20px; background:rgba(240,216,141,.22); }
+.today-period-label { margin-bottom:8px; color:var(--gold-light); font-size:10px; font-weight:700; letter-spacing:2px; }
+.today-panel h2 { margin:0 0 8px; color:var(--ivory); font-family:Georgia,serif; font-size:24px; font-weight:400; }
+.today-period-text { margin-bottom:22px; }
+.today-actions { justify-content:flex-start; flex-wrap:wrap; position:relative; z-index:1; }
+.today-actions .primary-action { min-height:48px; }
+.today-secondary {
+  min-height:46px; padding:10px 15px; color:var(--gold-light);
+  border:1px solid rgba(240,216,141,.4); border-radius:4px;
+  background:rgba(255,255,255,.045); font-size:13px;
+}
+.today-time-note { margin:18px 0 0; color:#aeb8ca; font-size:11px; line-height:1.5; }
+@media(max-width:420px) {
+  .today-panel { padding:23px 19px; }
+  .today-actions { align-items:stretch; flex-direction:column; }
+  .today-actions button { width:100%; }
+}
+
 </style>
 </head>
 
@@ -1499,26 +1565,24 @@ button, a, input, textarea, select {
     <!-- INÍCIO -->
     <section class="screen active" id="inicio">
 
-      <div class="home-hero">
-        <p class="eyebrow hero-caption">UM CAMINHO DE FÉ E CONTEMPLAÇÃO</p>
-
-        <h1>
-          Com Maria,<br>
-          ao encontro<br>
-          <span>de Jesus.</span>
-        </h1>
-
-        <p class="hero-description">
-          Entra no silêncio, encontra a oração e caminha
-          na companhia de Nossa Senhora.
-        </p>
-
-        <p class="hero-motto">Ad Iesum per Mariam</p>
-
-        <button class="primary-action" onclick="showScreen('terco')">
-          INICIAR CAMINHADA <span>→</span>
-        </button>
-      </div>
+      <section class="today-panel" aria-labelledby="todayGreeting">
+        <div class="today-topline">
+          <p class="eyebrow">O TEU CAMINHO DE ORAÇÃO</p>
+          <span class="today-live"><span></span> HOJE</span>
+        </div>
+        <p class="today-date" id="todayDate">A carregar a data…</p>
+        <h1 id="todayGreeting">Que a paz de Cristo esteja contigo.</h1>
+        <p class="today-intro" id="todayIntro">Um momento para fazer silêncio e caminhar com Deus.</p>
+        <div class="today-divider"></div>
+        <p class="today-period-label" id="todayPeriodLabel">MOMENTO DE ORAÇÃO</p>
+        <h2 id="todayPeriodTitle">A oração de hoje</h2>
+        <p class="today-period-text" id="todayPeriodText">Reserva alguns instantes para a presença de Deus.</p>
+        <div class="today-actions">
+          <button class="primary-action" type="button" onclick="showScreen('santuario')">COMEÇAR A ORAR <span>→</span></button>
+          <button class="today-secondary" type="button" onclick="showScreen('liturgia')">Ver Evangelho</button>
+        </div>
+        <p class="today-time-note" id="todayTimeNote">O momento adapta-se à hora local do teu dispositivo.</p>
+      </section>
 <!-- LITURGIA DO DIA -->
 
 <section class="daily-gospel">
@@ -2205,7 +2269,7 @@ button, a, input, textarea, select {
   <nav class="bottom-nav" aria-label="Navegação principal">
 
     <button class="nav-item active" data-screen="inicio" onclick="showScreen('inicio')">
-      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.5v10h13v-10M9.5 19.5v-6h5v6"/></svg><small>Início</small>
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.5v10h13v-10M9.5 19.5v-6h5v6"/></svg><small>Hoje</small>
     </button>
 
     <button class="nav-item" data-screen="terco" onclick="showScreen('terco')">
@@ -2227,6 +2291,65 @@ button, a, input, textarea, select {
   </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+/* PAINEL HOJE — adapta a proposta espiritual à hora local */
+function updateTodayPanel() {
+  const now = new Date();
+  const hour = now.getHours();
+  const dateEl = document.getElementById("todayDate");
+  const greetingEl = document.getElementById("todayGreeting");
+  const introEl = document.getElementById("todayIntro");
+  const labelEl = document.getElementById("todayPeriodLabel");
+  const titleEl = document.getElementById("todayPeriodTitle");
+  const textEl = document.getElementById("todayPeriodText");
+  if (!dateEl || !greetingEl || !introEl || !labelEl || !titleEl || !textEl) return;
+
+  dateEl.textContent = new Intl.DateTimeFormat("pt-PT", {
+    timeZone: "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(now);
+
+  let content;
+  if (hour >= 5 && hour < 12) {
+    content = {
+      greeting: "Bom dia. Começa o dia na presença de Deus.",
+      intro: "Entrega ao Senhor as horas que tens pela frente e caminha com Maria, em confiança.",
+      label: "ORAÇÃO DA MANHÃ",
+      title: "Laudes e Palavra de Deus",
+      text: "A manhã convida ao louvor e à oferta do trabalho do dia. Reza a Liturgia das Horas, se a tiveres disponível, e acolhe o Evangelho de hoje."
+    };
+  } else if (hour >= 12 && hour < 18) {
+    content = {
+      greeting: "Que Cristo ilumine o teu caminho.",
+      intro: "Faz uma pausa no meio das tuas tarefas e volta o coração para Deus.",
+      label: "PAUSA DE ORAÇÃO",
+      title: "Oração do meio-dia e Angelus",
+      text: "Interrompe por alguns instantes a atividade. Recorda a Encarnação do Senhor e pede a Maria um coração disponível à vontade de Deus."
+    };
+  } else if (hour >= 18 && hour < 22) {
+    content = {
+      greeting: "A paz do Senhor acompanhe o teu entardecer.",
+      intro: "Recolhe o que viveste hoje e apresenta-o a Deus com gratidão.",
+      label: "ORAÇÃO DA TARDE",
+      title: "Vésperas e ação de graças",
+      text: "A Igreja reúne-se em louvor ao cair do dia. Reza as Vésperas, se possível, e agradece a Deus pelas graças recebidas."
+    };
+  } else {
+    content = {
+      greeting: "A noite é tempo de confiar.",
+      intro: "Entrega a Deus as preocupações e descansa na sua presença.",
+      label: "ORAÇÃO DA NOITE",
+      title: "Completas e entrega",
+      text: "Antes de repousares, faz um breve exame do dia, pede perdão pelo que faltou ao amor e confia a noite à proteção do Senhor."
+    };
+  }
+  greetingEl.textContent = content.greeting;
+  introEl.textContent = content.intro;
+  labelEl.textContent = content.label;
+  titleEl.textContent = content.title;
+  textEl.textContent = content.text;
+}
+updateTodayPanel();
+setInterval(updateTodayPanel, 60000);
+
 /* SANTO DO DIA — CALENDÁRIO OFICIAL DE PORTUGAL */
 const DAILY_SAINT_URL = "https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/daily-saint-calendar";
 let saintLoadedDate = "";
