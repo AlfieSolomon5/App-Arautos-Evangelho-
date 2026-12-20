@@ -1562,6 +1562,23 @@ button, a, input, textarea, select {
 .locator-disclaimer{font-size:12px;line-height:1.6;color:var(--muted);margin-top:18px}
 @media(max-width:480px){.locator-search-row{flex-direction:column}.church-map{height:300px}}
 
+
+/* RESULTADOS COMPACTOS DO LOCALIZADOR */
+.church-result{padding:13px 15px;display:grid;gap:5px}
+.church-result-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.church-result-heading h3{margin:0;font-size:15px;line-height:1.35}
+.church-catholic-tag{flex:none;border:1px solid rgba(201,169,102,.45);border-radius:20px;padding:3px 8px;color:var(--gold-light);font-size:10px}
+.church-result p{margin:0}
+.church-result .church-distance,.church-result .church-address{font-size:12px}
+.church-details{margin-top:5px;border-top:1px solid var(--line);padding-top:8px}
+.church-details summary{cursor:pointer;color:var(--gold-light);font-size:12px;font-weight:600;min-height:28px;display:flex;align-items:center}
+.church-schedule{display:grid;gap:0;padding:5px 0 2px}
+.church-schedule-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.church-schedule-row span{color:var(--muted)}
+.church-schedule-row strong{font-size:11px;text-align:right;font-weight:500;color:var(--ivory)}
+.church-result .church-source-note{font-size:10px;line-height:1.5;margin-top:8px}
+.church-directions{display:inline-block;margin-top:5px;font-size:12px}
+
   </style>
 </head>
 
@@ -2465,12 +2482,20 @@ function renderChurchResults(churches,lat,lon){
   if(!churches.length){const p=document.createElement("p");p.className="muted";p.textContent="Não existem resultados cartografados nesta área.";list.appendChild(p);return;}
   churches.forEach(church=>{
     const card=document.createElement("article");card.className="church-result";
-    const title=document.createElement("h3");title.textContent=church.name;card.appendChild(title);
-    const distance=document.createElement("p");distance.textContent=distanceKm(lat,lon,church.lat,church.lon).toFixed(1)+" km de distância";card.appendChild(distance);
-    if(church.address){const address=document.createElement("p");address.textContent=church.address;card.appendChild(address);}
-    if(church.denomination){const denomination=document.createElement("p");denomination.textContent="Confissão: "+church.denomination;card.appendChild(denomination);}
-    const schedule=document.createElement("p");schedule.textContent=church.opening?"Horário geral indicado no mapa: "+church.opening:"Horários de Missa, Confissão e Adoração: ainda não confirmados.";card.appendChild(schedule);
-    const link=document.createElement("a");link.href="https://www.openstreetmap.org/directions?from="+lat+","+lon+"&to="+church.lat+","+church.lon;link.target="_blank";link.rel="noopener";link.textContent="Ver indicações";card.appendChild(link);
+    const heading=document.createElement("div");heading.className="church-result-heading";
+    const title=document.createElement("h3");title.textContent=church.name;heading.appendChild(title);
+    const catholic=document.createElement("span");catholic.className="church-catholic-tag";catholic.textContent="Católica";heading.appendChild(catholic);
+    card.appendChild(heading);
+    const distance=document.createElement("p");distance.className="church-distance";distance.textContent=distanceKm(lat,lon,church.lat,church.lon).toFixed(1)+" km de distância";card.appendChild(distance);
+    if(church.address){const address=document.createElement("p");address.className="church-address";address.textContent=church.address;card.appendChild(address);}
+    const details=document.createElement("details");details.className="church-details";
+    const summary=document.createElement("summary");summary.textContent="Ver horários e detalhes";details.appendChild(summary);
+    const schedule=document.createElement("div");schedule.className="church-schedule";
+    const groups=[["Dias úteis","Horário não confirmado"],["Sábado","Horário não confirmado"],["Domingo","Horário não confirmado"],["Confissões","Informação não confirmada"],["Adoração ao Santíssimo","Informação não confirmada"]];
+    groups.forEach(([label,value])=>{const row=document.createElement("div");row.className="church-schedule-row";const name=document.createElement("span");name.textContent=label;const status=document.createElement("strong");status.textContent=value;row.append(name,status);schedule.appendChild(row);});
+    const source=document.createElement("p");source.className="church-source-note";source.textContent="Localização: OpenStreetMap. Horários: sem fonte paroquial ou diocesana confirmada. Última confirmação: ainda não disponível.";schedule.appendChild(source);
+    details.appendChild(schedule);card.appendChild(details);
+    const link=document.createElement("a");link.className="church-directions";link.href="https://www.openstreetmap.org/directions?from="+lat+","+lon+"&to="+church.lat+","+church.lon;link.target="_blank";link.rel="noopener";link.textContent="Ver indicações";card.appendChild(link);
     list.appendChild(card);
   });
 }
