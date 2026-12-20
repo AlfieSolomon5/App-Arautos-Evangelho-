@@ -3769,31 +3769,44 @@ async function addIntention() {
     return;
   }
 
-  // Confirmar a sessão no momento de guardar, evitando gravar localmente
-  // por causa de um atraso na atualização do estado de autenticação.
+  // Confirmar a sessão no momento de guardar. Em Safari, o estado
+  // de getUser pode ainda não estar atualizado após a restauração da sessão.
+  let verifiedUser = null;
   const { data: authData, error: authError } =
     await supabaseClient.auth.getUser();
 
-  if (authError) {
-    console.error("Não foi possível confirmar a sessão antes de guardar a intenção.", authError);
-    alert("Não foi possível confirmar a tua sessão. Verifica a ligação e tenta novamente.");
-    return;
+  if (!authError) verifiedUser = authData.user || null;
+
+  // Segunda verificação pela sessão local antes de optar pelo armazenamento local.
+  if (!verifiedUser) {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) {
+      console.error("Não foi possível confirmar a sessão antes de guardar a intenção.", sessionError);
+      alert("Não foi possível confirmar a tua sessão. Verifica a ligação e tenta novamente.");
+      return;
+    }
+
+    verifiedUser = sessionData.session?.user || null;
   }
 
-  currentUser = authData.user || null;
+  currentUser = verifiedUser;
   updateAccountInterface();
 
   if (currentUser) {
-    const { error } = await supabaseClient
+    const { data: savedIntention, error } = await supabaseClient
       .from("prayer_intentions")
       .insert({
         user_id: currentUser.id,
         content: value
-      });
+      })
+      .select("id, content, created_at")
+      .single();
 
-    if (error) {
+    if (error || !savedIntention) {
       console.error("Erro ao guardar intenção na conta.", error);
-      alert("Não foi possível guardar a intenção na tua conta. O texto foi mantido para poderes tentar novamente.");
+      alert("Não foi possível confirmar a gravação na tua conta. O texto foi mantido para poderes tentar novamente.");
       return;
     }
 
