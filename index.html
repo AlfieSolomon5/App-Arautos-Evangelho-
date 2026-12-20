@@ -1751,7 +1751,7 @@ button, a, input, textarea, select {
         <p class="map-placeholder">O mapa será apresentado depois de escolheres uma localização.</p>
       </div>
       <div class="locator-results-head">
-        <h2>Igrejas encontradas</h2>
+        <h2>Igrejas e locais de culto</h2>
         <span id="churchResultCount" class="muted">0 resultados</span>
       </div>
       <div id="churchResults" class="church-results">
@@ -2410,7 +2410,7 @@ async function findChurchesNear(lat,lon,placeLabel){
     const data=await response.json();
     const churches=(data.elements||[]).map(item=>{
       const tags=item.tags||{};const point=item.type==="node"?{lat:item.lat,lon:item.lon}:item.center;
-      if(!point||!(tags.religion==="christian"||tags.amenity==="place_of_worship"))return null;
+      if(!point||(tags.religion&&tags.religion!=="christian"))return null;
       return {id:item.type+"/"+item.id,name:tags.name||tags["name:pt"]||"Igreja ou local de culto",lat:point.lat,lon:point.lon,address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:postcode"],tags["addr:city"]].filter(Boolean).join(", "),denomination:tags.denomination||"",opening:tags.opening_hours||""};
     }).filter(Boolean);
     const unique=[...new Map(churches.map(item=>[item.id,item])).values()];
