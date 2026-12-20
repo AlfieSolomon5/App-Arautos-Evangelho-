@@ -1541,7 +1541,28 @@ button, a, input, textarea, select {
   .today-actions button { width:100%; }
 }
 
-</style>
+
+/* LOCALIZADOR DE IGREJAS */
+.locator-panel{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;display:grid;gap:12px}
+.locator-panel label{font-size:13px;color:var(--gold-light);font-weight:600}
+.locator-search-row{display:flex;gap:8px;align-items:stretch}
+.locator-search-row input{min-width:0;flex:1;background:rgba(8,15,32,.65);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ivory)}
+.locator-search-row .primary-action{padding:10px 14px;white-space:nowrap;font-size:12px}
+.locator-panel .secondary-action{min-height:44px}
+.locator-status{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.church-map{height:340px;min-height:280px;border-radius:16px;overflow:hidden;background:#e8e5dc;border:1px solid var(--line);display:grid;place-items:center;color:#303747}
+.church-map .map-placeholder{padding:20px;text-align:center;color:#303747}
+.locator-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}
+.locator-results-head h2{font-size:20px;margin:0}
+.church-results{display:grid;gap:10px}
+.church-result{padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+.church-result h3{margin:0 0 6px;font-size:16px;color:var(--ivory)}
+.church-result p{margin:4px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.church-result a{color:var(--gold-light);font-size:13px}
+.locator-disclaimer{font-size:12px;line-height:1.6;color:var(--muted);margin-top:18px}
+@media(max-width:480px){.locator-search-row{flex-direction:column}.church-map{height:300px}}
+
+  </style>
 </head>
 
 <body>
@@ -1629,6 +1650,13 @@ button, a, input, textarea, select {
 
       <div class="feature-grid">
 
+        <button class="feature wide" onclick="showScreen('encontrar-igreja')">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></div>
+          <div><h3>Encontrar uma Igreja</h3><p>Localiza paróquias e lugares de oração próximos.</p></div>
+          <span class="feature-arrow">↗</span>
+        </button>
+
+
         <button class="feature wide" onclick="showScreen('terco')">
           <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="4.1" r="1"/><circle cx="18.2" cy="8" r="1"/><circle cx="18.2" cy="16" r="1"/><circle cx="12" cy="19.9" r="1"/><circle cx="5.8" cy="16" r="1"/><circle cx="5.8" cy="8" r="1"/></svg></div>
           <div>
@@ -1700,6 +1728,36 @@ button, a, input, textarea, select {
         <small>JOÃO 2, 5</small>
       </div>
 
+    </section>
+
+
+    <section class="screen" id="encontrar-igreja">
+      <button class="screen-back" type="button" onclick="goBack()">← Voltar</button>
+      <div class="section-intro">
+        <p class="eyebrow">PRESENÇA E COMUNHÃO</p>
+        <h1>Encontrar uma Igreja</h1>
+        <p class="muted">Descobre igrejas e paróquias perto de ti, onde quer que estejas.</p>
+      </div>
+      <div class="locator-panel">
+        <label for="churchSearch">Localidade ou código postal</label>
+        <div class="locator-search-row">
+          <input id="churchSearch" type="search" placeholder="Ex.: Braga, Portugal" autocomplete="off">
+          <button type="button" class="primary-action" onclick="searchChurchesByPlace()">Pesquisar</button>
+        </div>
+        <button type="button" class="secondary-action" onclick="locateNearbyChurches()">◎ Usar a minha localização</button>
+        <p class="locator-status" id="churchLocatorStatus" role="status" aria-live="polite">Pesquisa uma localidade ou permite o acesso à localização do teu dispositivo.</p>
+      </div>
+      <div id="churchMap" class="church-map" role="application" aria-label="Mapa de igrejas próximas">
+        <p class="map-placeholder">O mapa será apresentado depois de escolheres uma localização.</p>
+      </div>
+      <div class="locator-results-head">
+        <h2>Igrejas encontradas</h2>
+        <span id="churchResultCount" class="muted">0 resultados</span>
+      </div>
+      <div id="churchResults" class="church-results">
+        <p class="muted">Os resultados aparecerão aqui.</p>
+      </div>
+      <p class="locator-disclaimer">Os locais são identificados através de dados cartográficos colaborativos do OpenStreetMap. Os horários de Missas, Confissões e Adoração não são fornecidos de forma fiável por esta fonte; serão apresentados apenas quando forem confirmados por uma fonte paroquial ou diocesana.</p>
     </section>
 
     <!-- SANTUÁRIO DE ORAÇÃO -->
@@ -2289,7 +2347,110 @@ button, a, input, textarea, select {
     </button>
 
   </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+/* LOCALIZADOR DE IGREJAS — OpenStreetMap */
+let churchMapInstance = null;
+let churchMapMarkers = [];
+let churchLeafletLoading = null;
+
+function setChurchLocatorStatus(message, isError=false){
+  const el=document.getElementById("churchLocatorStatus");
+  if(el){el.textContent=message;el.style.color=isError?"#ffb0b0":"var(--muted)";}
+}
+function loadChurchMapLibrary(){
+  if(window.L) return Promise.resolve();
+  if(churchLeafletLoading) return churchLeafletLoading;
+  churchLeafletLoading=new Promise((resolve,reject)=>{
+    const css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+    const script=document.createElement("script");script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";script.onload=resolve;script.onerror=()=>reject(new Error("Não foi possível carregar o mapa."));document.head.appendChild(script);
+  });
+  return churchLeafletLoading;
+}
+async function ensureChurchMap(lat,lon){
+  await loadChurchMapLibrary();
+  const holder=document.getElementById("churchMap");
+  if(!churchMapInstance){
+    holder.innerHTML="";
+    churchMapInstance=L.map(holder).setView([lat,lon],14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(churchMapInstance);
+  } else {churchMapInstance.setView([lat,lon],14);}
+  setTimeout(()=>churchMapInstance&&churchMapInstance.invalidateSize(),150);
+  churchMapMarkers.forEach(marker=>marker.remove());churchMapMarkers=[];
+}
+async function searchChurchesByPlace(){
+  const query=document.getElementById("churchSearch").value.trim();
+  if(!query){setChurchLocatorStatus("Escreve uma localidade ou código postal.",true);return;}
+  setChurchLocatorStatus("A procurar a localidade…");
+  try{
+    const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(query);
+    const response=await fetch(url,{headers:{Accept:"application/json"}});
+    if(!response.ok) throw new Error("O serviço de pesquisa não respondeu.");
+    const places=await response.json();
+    if(!places.length) throw new Error("Não encontrámos essa localidade. Experimenta acrescentar o país.");
+    await findChurchesNear(Number(places[0].lat),Number(places[0].lon),places[0].display_name);
+  }catch(error){setChurchLocatorStatus(error.message||"Não foi possível pesquisar a localidade.",true);}
+}
+function locateNearbyChurches(){
+  if(!navigator.geolocation){setChurchLocatorStatus("Este dispositivo não disponibiliza localização GPS.",true);return;}
+  setChurchLocatorStatus("A aguardar autorização e localização do dispositivo…");
+  navigator.geolocation.getCurrentPosition(
+    position=>findChurchesNear(position.coords.latitude,position.coords.longitude,"a tua localização"),
+    error=>setChurchLocatorStatus(error.code===1?"A localização não foi autorizada. Podes pesquisar manualmente uma localidade.":"Não foi possível obter a localização. Verifica o GPS e tenta novamente.",true),
+    {enableHighAccuracy:true,timeout:15000,maximumAge:300000}
+  );
+}
+async function findChurchesNear(lat,lon,placeLabel){
+  setChurchLocatorStatus("A procurar igrejas e locais de culto próximos…");
+  try{
+    await ensureChurchMap(lat,lon);
+    const radius=5000;
+    const query='[out:json][timeout:25];(node["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+');way["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+');relation["amenity"="place_of_worship"](around:'+radius+','+lat+','+lon+'););out center tags;';
+    const response=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query)});
+    if(!response.ok) throw new Error("O serviço cartográfico está temporariamente indisponível. Tenta novamente mais tarde.");
+    const data=await response.json();
+    const churches=(data.elements||[]).map(item=>{
+      const tags=item.tags||{};const point=item.type==="node"?{lat:item.lat,lon:item.lon}:item.center;
+      if(!point||!(tags.religion==="christian"||tags.amenity==="place_of_worship"))return null;
+      return {id:item.type+"/"+item.id,name:tags.name||tags["name:pt"]||"Igreja ou local de culto",lat:point.lat,lon:point.lon,address:[tags["addr:street"],tags["addr:housenumber"],tags["addr:postcode"],tags["addr:city"]].filter(Boolean).join(", "),denomination:tags.denomination||"",opening:tags.opening_hours||""};
+    }).filter(Boolean);
+    const unique=[...new Map(churches.map(item=>[item.id,item])).values()];
+    unique.sort((a,b)=>distanceKm(lat,lon,a.lat,a.lon)-distanceKm(lat,lon,b.lat,b.lon));
+    const nearby=unique.slice(0,60);
+    L.marker([lat,lon]).addTo(churchMapInstance).bindPopup("Localização de pesquisa").openPopup();
+    nearby.forEach(church=>{
+      const marker=L.marker([church.lat,church.lon]).addTo(churchMapInstance);
+      marker.bindPopup("<strong>"+escapeChurchHtml(church.name)+"</strong><br>"+distanceKm(lat,lon,church.lat,church.lon).toFixed(1)+" km");
+      churchMapMarkers.push(marker);
+    });
+    renderChurchResults(nearby,lat,lon);
+    setChurchLocatorStatus(nearby.length?nearby.length+" locais encontrados num raio de 5 km de "+placeLabel+".":"Não foram encontrados locais cartografados num raio de 5 km. Podes tentar outra localidade.");
+  }catch(error){setChurchLocatorStatus(error.message||"Ocorreu um erro na pesquisa.",true);}
+}
+function distanceKm(lat1,lon1,lat2,lon2){
+  const rad=value=>value*Math.PI/180;const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+  return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function escapeChurchHtml(value){
+  return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function renderChurchResults(churches,lat,lon){
+  const list=document.getElementById("churchResults");const count=document.getElementById("churchResultCount");
+  count.textContent=churches.length+" resultados";list.replaceChildren();
+  if(!churches.length){const p=document.createElement("p");p.className="muted";p.textContent="Não existem resultados cartografados nesta área.";list.appendChild(p);return;}
+  churches.forEach(church=>{
+    const card=document.createElement("article");card.className="church-result";
+    const title=document.createElement("h3");title.textContent=church.name;card.appendChild(title);
+    const distance=document.createElement("p");distance.textContent=distanceKm(lat,lon,church.lat,church.lon).toFixed(1)+" km de distância";card.appendChild(distance);
+    if(church.address){const address=document.createElement("p");address.textContent=church.address;card.appendChild(address);}
+    if(church.denomination){const denomination=document.createElement("p");denomination.textContent="Confissão: "+church.denomination;card.appendChild(denomination);}
+    const schedule=document.createElement("p");schedule.textContent=church.opening?"Horário geral indicado no mapa: "+church.opening:"Horários de Missa, Confissão e Adoração: ainda não confirmados.";card.appendChild(schedule);
+    const link=document.createElement("a");link.href="https://www.openstreetmap.org/directions?from="+lat+","+lon+"&to="+church.lat+","+church.lon;link.target="_blank";link.rel="noopener";link.textContent="Ver indicações";card.appendChild(link);
+    list.appendChild(card);
+  });
+}
+
+</script>
   <script>
 /* PAINEL HOJE — adapta a proposta espiritual à hora local */
 function updateTodayPanel() {
@@ -2540,6 +2701,7 @@ loadDailySaint();
     const screens = [
   "inicio",
   "caminho-maria",
+  "encontrar-igreja",
   "santuario",
   "terco",
   "liturgia",
