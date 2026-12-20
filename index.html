@@ -1952,7 +1952,7 @@ img, video, iframe, canvas, svg {
       <div class="locator-panel">
         <label for="churchSearch">Localidade ou código postal</label>
         <div class="locator-search-row">
-          <input id="churchSearch" type="search" placeholder="Ex.: Braga, Portugal" autocomplete="off">
+          <input id="churchSearch" type="search" placeholder="Ex.: Braga, Portugal" autocomplete="off" aria-describedby="churchLocatorStatus" onkeydown="if(event.key===\'Enter\'){event.preventDefault();searchChurchesByPlace();}">
           <button type="button" class="primary-action" onclick="searchChurchesByPlace()">Pesquisar</button>
         </div>
         <button type="button" class="secondary-action" onclick="locateNearbyChurches()">◎ Usar a minha localização</button>
@@ -2428,16 +2428,16 @@ img, video, iframe, canvas, svg {
 
     <label class="muted" for="authEmail">Email</label>
     <input class="form-field" id="authEmail" type="email"
-      autocomplete="email" placeholder="O teu endereço de email">
+      autocomplete="email" placeholder="O teu endereço de email" onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitAuth();}">
 
     <label class="muted" for="authPassword">Palavra-passe</label>
     <input class="form-field" id="authPassword" type="password"
-      autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+      autocomplete="current-password" placeholder="Mínimo de 8 caracteres" onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitAuth();}">
 
     <div id="confirmPasswordField" hidden>
       <label class="muted" for="authPasswordConfirm">Confirmar palavra-passe</label>
       <input class="form-field" id="authPasswordConfirm" type="password"
-        autocomplete="new-password" placeholder="Repete a palavra-passe">
+        autocomplete="new-password" placeholder="Repete a palavra-passe" onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitAuth();}">
     </div>
 
     <button type="button" class="primary-action" id="authSubmitButton"
