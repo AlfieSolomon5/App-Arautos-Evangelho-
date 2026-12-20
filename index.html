@@ -3082,6 +3082,14 @@ loadDailySaint();
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (current !== id) {
+        const activeScreen = document.getElementById(id);
+        const heading = activeScreen && activeScreen.querySelector("h1, h2");
+        if (heading) {
+          if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+      }
       if (id === "santo-dia") loadDailySaint();
     }
 
