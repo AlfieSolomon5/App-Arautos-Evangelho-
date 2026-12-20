@@ -1361,6 +1361,46 @@ select:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* Apresentação estruturada do calendário litúrgico */
+.liturgical-details {
+  display: grid;
+  gap: 0;
+  margin-top: 20px;
+  border-top: 1px solid rgba(234,215,160,.22);
+}
+.liturgical-item {
+  display: grid;
+  grid-template-columns: minmax(104px, .34fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(234,215,160,.14);
+  align-items: start;
+}
+.liturgical-item span {
+  color: var(--gold-light);
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.liturgical-item strong {
+  color: var(--ivory, #f3efe5);
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.liturgical-item[hidden],
+.liturgical-details[hidden] {
+  display: none !important;
+}
+@media (max-width: 420px) {
+  .liturgical-item {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
 </style>
 </head>
 
