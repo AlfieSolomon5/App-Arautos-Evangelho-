@@ -1837,6 +1837,15 @@ select:focus-visible {
         <p class="eyebrow" id="saintTodayDate">CALENDÁRIO LITÚRGICO · A CONSULTAR</p>
         <h3 id="saintTodayTitle">A consultar o calendário oficial…</h3>
         <p class="muted" id="saintTodayDescription">Aguarda um momento enquanto confirmamos a celebração do dia.</p>
+        <div class="liturgical-details" id="saintLiturgicalDetails" hidden>
+          <div class="liturgical-item" id="liturgicalOfficeItem" hidden><span>Cor e Ofício</span><strong id="liturgicalOffice"></strong></div>
+          <div class="liturgical-item" id="liturgicalMassItem" hidden><span>Missa</span><strong id="liturgicalMass"></strong></div>
+          <div class="liturgical-item" id="liturgicalFirstReadingItem" hidden><span>Primeira leitura</span><strong id="liturgicalFirstReading"></strong></div>
+          <div class="liturgical-item" id="liturgicalPsalmItem" hidden><span>Salmo</span><strong id="liturgicalPsalm"></strong></div>
+          <div class="liturgical-item" id="liturgicalSecondReadingItem" hidden><span>Segunda leitura</span><strong id="liturgicalSecondReading"></strong></div>
+          <div class="liturgical-item" id="liturgicalGospelItem" hidden><span>Evangelho</span><strong id="liturgicalGospel"></strong></div>
+          <div class="liturgical-item" id="liturgicalOtherItem" hidden><span>Outras indicações</span><strong id="liturgicalOther"></strong></div>
+        </div>
       </div>
 
       <div class="panel" id="saintTodayReflection">
@@ -2121,6 +2130,47 @@ function formatPortugalDate(isoDate) {
   });
 }
 
+function renderLiturgicalDetails(rawAgenda, celebration) {
+  const details = document.getElementById("saintLiturgicalDetails");
+  const fields = {
+    office: ["liturgicalOfficeItem", "liturgicalOffice"],
+    mass: ["liturgicalMassItem", "liturgicalMass"],
+    firstReading: ["liturgicalFirstReadingItem", "liturgicalFirstReading"],
+    psalm: ["liturgicalPsalmItem", "liturgicalPsalm"],
+    secondReading: ["liturgicalSecondReadingItem", "liturgicalSecondReading"],
+    gospel: ["liturgicalGospelItem", "liturgicalGospel"],
+    other: ["liturgicalOtherItem", "liturgicalOther"]
+  };
+  Object.values(fields).forEach(([itemId, valueId]) => {
+    document.getElementById(itemId).hidden = true;
+    document.getElementById(valueId).textContent = "";
+  });
+  const text = String(rawAgenda || "").replace(/\s+/g, " ").trim();
+  if (!text) { details.hidden = true; return; }
+  const parts = text.split(/\s*[·•]\s*/).filter(Boolean);
+  const values = { office: [], mass: [], firstReading: [], psalm: [], secondReading: [], gospel: [], other: [] };
+  parts.forEach((part) => {
+    const clean = part.trim();
+    if (!clean || (celebration && clean.toLocaleUpperCase("pt-PT") === celebration.toLocaleUpperCase("pt-PT"))) return;
+    if (/^(?:L\s*1\s*:|1\.ª?\s*leitura\s*:)/i.test(clean)) values.firstReading.push(clean.replace(/^(?:L\s*1\s*:|1\.ª?\s*leitura\s*:)/i, "").trim());
+    else if (/^(?:Sl\s*\d|Salmo\s*:)/i.test(clean)) values.psalm.push(clean.replace(/^Salmo\s*:\s*/i, "").trim());
+    else if (/^(?:L\s*2\s*:|2\.ª?\s*leitura\s*:)/i.test(clean)) values.secondReading.push(clean.replace(/^(?:L\s*2\s*:|2\.ª?\s*leitura\s*:)/i, "").trim());
+    else if (/^(?:Ev\s*:|Evangelho\s*:)/i.test(clean)) values.gospel.push(clean.replace(/^(?:Ev\s*:|Evangelho\s*:)/i, "").trim());
+    else if (/\bMissa\b/i.test(clean)) values.mass.push(clean);
+    else if (/\b(Roxo|Verde|Branco|Vermelho|Rosa)\b|Ofício/i.test(clean)) values.office.push(clean);
+    else values.other.push(clean);
+  });
+  Object.entries(fields).forEach(([key, [itemId, valueId]]) => {
+    const value = values[key].join(" · ");
+    if (value) {
+      document.getElementById(valueId).textContent = value;
+      document.getElementById(itemId).hidden = false;
+    }
+  });
+  details.hidden = !Object.values(values).some((items) => items.length);
+}
+
+
 async function loadDailySaint(force = false) {
   const today = portugalTodayISO();
   if (saintLoadInProgress || (!force && saintLoadedDate === today)) return;
@@ -2148,6 +2198,7 @@ async function loadDailySaint(force = false) {
 
     // A celebração do calendário tem sempre prioridade sobre o nome do santo.
     title.textContent = data.celebration || "Celebração litúrgica do dia";
+    renderLiturgicalDetails(data.agenda, data.celebration);
     if (data.saint_name && data.saint_status === "optional_memorial") {
       description.textContent = (data.agenda || "Celebração ferial") + " · Memória facultativa: " + data.saint_name + ".";
       reflectionTitle.textContent = "Um testemunho a conhecer";
@@ -2168,6 +2219,7 @@ async function loadDailySaint(force = false) {
     notice.textContent = (data.note || "Informação consultada no calendário litúrgico oficial.") + " Fonte: Secretariado Nacional de Liturgia — Portugal.";
     saintLoadedDate = today;
   } catch (error) {
+    document.getElementById("saintLiturgicalDetails").hidden = true;
     title.textContent = "Calendário temporariamente indisponível";
     description.textContent = error.message || "Não foi possível consultar a fonte oficial. Tenta novamente.";
     reflectionTitle.textContent = "Permanece em oração";
