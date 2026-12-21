@@ -775,7 +775,31 @@
         transition-duration: .01ms !important;
       }
     }
-    /* PERFIL DA CONTA */
+    /* EMBLEMA NOS PAINÉIS DE ACESSO E CONTA */
+.auth-emblem {
+  display: block;
+  width: 76px;
+  height: 100px;
+  margin: 0 auto 18px;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.2));
+}
+.account-emblem {
+  width: 76px;
+  height: 100px;
+  margin: 0 auto 20px;
+  display: block;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 480px) {
+  .auth-emblem { width: 68px; height: 90px; margin-bottom: 15px; }
+  .account-emblem { width: 68px; height: 90px; }
+}
+/* PERFIL DA CONTA */
 
 .account-profile {
   text-align: center;
@@ -2487,6 +2511,7 @@ a:focus-visible {
 
   <div class="panel" id="authPanel">
 
+    <img class="auth-emblem" src="/icons/maria-emblema.webp" alt="Emblema de Nossa Senhora" width="76" height="100" decoding="async">
     <p class="eyebrow">ÁREA PESSOAL</p>
     <h3 id="authTitle">Entrar na tua conta</h3>
 
@@ -2529,7 +2554,7 @@ a:focus-visible {
 
   <div class="panel account-profile" id="loggedInPanel" hidden>
 
-  <div class="account-emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></div>
+  <img class="account-emblem" src="/icons/maria-emblema.webp" alt="Emblema de Nossa Senhora" width="76" height="100" decoding="async">
 
   <p class="eyebrow">A TUA CAMINHADA ESPIRITUAL</p>
 
