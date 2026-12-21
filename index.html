@@ -26,7 +26,27 @@
       --white: #FFFFFF;
       --muted: #AEB5C6;
       --line: rgba(240,216,141,.18);
-    }
+    
+      /* Sistema visual centralizado — Fase 2 */
+      --surface: rgba(255,255,255,.045);
+      --surface-raised: rgba(255,255,255,.07);
+      --surface-blue: #202F52;
+      --surface-blue-deep: #17223D;
+      --surface-input: #17223D;
+      --text-soft: #D2D7E2;
+      --text-subtle: #AEB5C6;
+      --border-soft: rgba(240,216,141,.18);
+      --border-strong: rgba(213,173,69,.42);
+      --success: #A9C99A;
+      --danger: #FFB0B0;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: Georgia, "Times New Roman", serif;
+      --text-body: 15px;
+      --line-body: 1.75;
+      --radius-control: 6px;
+      --radius-card: 14px;
+      --space-card: 20px;
+}
 
     * {
       box-sizing: border-box;
@@ -336,11 +356,11 @@
     .feature.wide {
       grid-column: span 2;
       min-height: 150px;
-      background: linear-gradient(120deg, #263D73, #14203D);
+      background: linear-gradient(120deg, var(--blue), #14203D);
     }
 
     .feature.burgundy {
-      background: linear-gradient(145deg, #6F1830, #3B1021);
+      background: linear-gradient(145deg, var(--burgundy), #3B1021);
     }
 
     .feature-icon {
@@ -600,7 +620,7 @@
     }
 
     .form-field::placeholder {
-      color: #AEB5C6;
+      color: var(--muted);
     }
 
     textarea.form-field {
@@ -678,7 +698,7 @@
       align-items: center;
       gap: 4px;
       padding: 5px 0;
-      color: #AEB5C6;
+      color: var(--muted);
       background: transparent;
       border: 0;
       font-size: 20px;
@@ -1475,7 +1495,7 @@ select:focus-visible {
     .screen-back:hover,
     .screen-back:focus-visible {
       background: rgba(213,173,69,.16);
-      border-color: var(--gold, #d5ad45);
+      border-color: var(--gold, var(--gold));
       outline: none;
     }
     .screen-back:focus-visible,
@@ -1546,7 +1566,7 @@ button, a, input, textarea, select {
   padding: clamp(24px, 6vw, 38px) clamp(20px, 5vw, 34px);
   border: 1px solid rgba(213,173,69,.34);
   border-radius: 6px 6px 24px 6px;
-  background: #10172d;
+  background: var(--navy);
   box-shadow: 0 20px 48px rgba(0,0,0,.2);
 }
 .today-panel::after {
@@ -1849,6 +1869,107 @@ a:focus-visible {
   min-height: 44px;
   padding: 8px 10px;
 }
+
+
+/* =========================================================
+   SISTEMA VISUAL CONSOLIDADO — FASE 2
+   Tokens e componentes partilhados; sem alterar a estrutura
+   funcional nem os estilos específicos dos ecrãs.
+   ========================================================= */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+h1, h2, h3, .serif,
+.brand-title, .feature h3, .panel h3,
+.prayer-item strong, .mystery-choice strong {
+  font-family: var(--font-display);
+}
+p { line-height: var(--line-body); }
+
+/* Cartões: mesma linguagem de superfície e contorno. */
+.panel, .locator-panel, .reminder-card, .church-result,
+.account-profile, .prayer-item, .mystery-choice {
+  border-radius: var(--radius-card);
+}
+.panel, .locator-panel, .reminder-card, .church-result,
+.account-profile, .prayer-item {
+  border-color: var(--border-soft);
+}
+
+/* Botões: altura, tipografia e resposta de interacção coerentes. */
+.primary-action, .secondary-action, .today-secondary,
+.gospel-button, .screen-back, .liturgy-tab {
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: var(--radius-control);
+  transition: background-color .18s ease, border-color .18s ease,
+              color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.primary-action { min-height: 48px; letter-spacing: .7px; }
+.secondary-action, .today-secondary, .screen-back {
+  border-color: var(--border-strong);
+}
+button:disabled, button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .52;
+  transform: none;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary-action:not(:disabled):hover { filter: brightness(1.06); }
+  .secondary-action:not(:disabled):hover,
+  .today-secondary:not(:disabled):hover,
+  .screen-back:not(:disabled):hover {
+    background: rgba(213,173,69,.12);
+    border-color: var(--gold);
+  }
+}
+
+/* Campos: dimensões, contraste e foco previsíveis. */
+.form-field, .locator-search-row input,
+.reminder-field select, .reminder-field input {
+  min-height: 46px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: var(--radius-control);
+}
+.form-field:focus-visible, .locator-search-row input:focus-visible,
+.reminder-field select:focus-visible, .reminder-field input:focus-visible {
+  border-color: var(--gold-light);
+  outline: 2px solid rgba(240,216,141,.55);
+  outline-offset: 2px;
+}
+.form-field[aria-invalid="true"],
+.locator-search-row input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.form-field:disabled, .locator-search-row input:disabled,
+.reminder-field select:disabled, .reminder-field input:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+}
+
+/* Hierarquia tipográfica e leitura em ecrãs pequenos. */
+.screen-heading h2, .section-intro h2 {
+  line-height: 1.16;
+  letter-spacing: -.35px;
+}
+.today-panel h1 { line-height: 1.16; }
+.muted, .today-intro, .today-period-text,
+.locator-status, .reminder-status { line-height: 1.75; }
+.feature p, .prayer-item small, .mystery-choice small {
+  line-height: 1.55;
+}
+@media (max-width: 380px) {
+  .panel, .locator-panel, .reminder-card, .account-profile,
+  .prayer-item, .mystery-choice { padding: 16px; }
+}
+
 </style>
 </head>
 
