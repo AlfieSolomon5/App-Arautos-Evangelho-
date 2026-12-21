@@ -1,5 +1,5 @@
-const CACHE_NAME = "caminho-de-maria-shell-v3";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/maria-emblema.webp?v=3"];
+const CACHE_NAME = "caminho-de-maria-shell-v4";
+const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
