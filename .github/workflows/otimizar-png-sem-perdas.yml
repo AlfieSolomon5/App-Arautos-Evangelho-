@@ -1,0 +1,87 @@
+name: Optimizar PNG sem perdas
+
+on:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  optimizar-imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar processador PNG
+        run: npm install --no-save sharp
+
+      - name: Recompressão lossless e verificação exacta dos pixels
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs/promises');
+          const path = require('node:path');
+          const sharp = require('sharp');
+
+          const files = [
+            'icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png',
+            'icons/maria-emblema.png'
+          ];
+
+          (async () => {
+            for (const file of files) {
+              const original = await fs.readFile(file);
+              const before = await sharp(original).raw().toBuffer({ resolveWithObject: true });
+              const temp = file + '.optimizado.png';
+
+              await sharp(original)
+                .png({ compressionLevel: 9, adaptiveFiltering: true, palette: false, effort: 10 })
+                .toFile(temp);
+
+              const candidate = await fs.readFile(temp);
+              const after = await sharp(candidate).raw().toBuffer({ resolveWithObject: true });
+
+              const sameShape =
+                before.info.width === after.info.width &&
+                before.info.height === after.info.height &&
+                before.info.channels === after.info.channels;
+              const samePixels = sameShape && before.data.equals(after.data);
+
+              if (!samePixels) {
+                await fs.unlink(temp);
+                throw new Error('A verificação exacta dos pixels falhou em ' + file + '. O original foi preservado.');
+              }
+
+              if (candidate.length < original.length) {
+                await fs.rename(temp, file);
+                console.log(file + ': ' + original.length + ' -> ' + candidate.length + ' bytes; pixels e transparência preservados.');
+              } else {
+                await fs.unlink(temp);
+                console.log(file + ': já estava optimizado; original mantido.');
+              }
+            }
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Registar optimização
+        run: |
+          if ! git diff --quiet -- icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png icons/maria-emblema.png; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png icons/maria-emblema.png
+            git commit -m "Optimiza PNGs sem perdas [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Não foi necessária qualquer alteração."
+          fi
