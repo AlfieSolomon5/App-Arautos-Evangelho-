@@ -1,4 +1,4 @@
-const CACHE_NAME = "caminho-de-maria-shell-v9";
+const CACHE_NAME = "caminho-de-maria-shell-v10";
 const CORE_SHELL = ["/", "/index.html", "/manifest.webmanifest"];
 const OPTIONAL_SHELL = ["/icons/apple-touch-icon.png", "/icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png", "/icons/maria-emblema.png"];
 
