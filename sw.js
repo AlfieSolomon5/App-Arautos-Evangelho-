@@ -1,4 +1,4 @@
-const CACHE_NAME = "caminho-de-maria-shell-v4";
+const CACHE_NAME = "caminho-de-maria-shell-v5";
 const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
@@ -60,8 +60,8 @@ self.addEventListener("push", event => {
   const title = payload.title || "Caminho de Maria";
   const options = {
     body: payload.body || "Se te for possível, reserva um instante de oração. Sem pressa.",
-    icon: "/icons/app-icon.svg",
-    badge: "/icons/app-icon.svg",
+    icon: "/icons/apple-touch-icon.png?v=5",
+    badge: "/icons/apple-touch-icon.png?v=5",
     tag: payload.tag || "caminho-maria-prayer",
     renotify: false,
     data: { url: payload.url || "/" }
