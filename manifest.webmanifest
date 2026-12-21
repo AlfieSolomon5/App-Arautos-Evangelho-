@@ -12,8 +12,8 @@
   "theme_color": "#10172D",
   "icons": [
     {
-      "src": "/icons/maria-emblema.webp?v=3",
-      "sizes": "any",
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     }
