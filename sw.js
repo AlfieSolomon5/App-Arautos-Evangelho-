@@ -1,10 +1,20 @@
-const CACHE_NAME = "caminho-de-maria-shell-v7";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/apple-touch-icon.png", "/icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png"];
+const CACHE_NAME = "caminho-de-maria-shell-v8";
+const CORE_SHELL = ["/", "/index.html", "/manifest.webmanifest"];
+const OPTIONAL_SHELL = ["/icons/apple-touch-icon.png", "/icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    // A aplicação só depende dos documentos essenciais para concluir a instalação.
+    await cache.addAll(CORE_SHELL);
+    // Imagens são recursos opcionais: uma falha não deve impedir a instalação da PWA.
+    await Promise.all(OPTIONAL_SHELL.map(async path => {
+      try {
+        await cache.add(path);
+      } catch (error) {
+        console.warn("Não foi possível guardar um recurso opcional em cache:", path, error);
+      }
+    }));
     await self.skipWaiting();
   })());
 });
