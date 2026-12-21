@@ -1,7 +1,7 @@
 name: Optimizar PNG sem perdas
 
 on:
-  push:
+  workflow_dispatch:
 
 permissions:
   contents: write
