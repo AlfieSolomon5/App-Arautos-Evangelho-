@@ -12,10 +12,10 @@
   "theme_color": "#10172D",
   "icons": [
     {
-      "src": "/icons/app-icon.svg",
+      "src": "/icons/maria-emblema.webp?v=3",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
