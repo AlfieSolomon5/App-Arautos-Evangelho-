@@ -1,4 +1,4 @@
-const CACHE_NAME = "caminho-de-maria-shell-v1";
+const CACHE_NAME = "caminho-de-maria-shell-v2";
 const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/app-icon.svg"];
 
 self.addEventListener("install", event => {
