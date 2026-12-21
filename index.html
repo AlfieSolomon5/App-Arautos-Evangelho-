@@ -2783,14 +2783,15 @@ function normalizeChurchName(value){
   return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 }
 async function loadChurchSchedules(churches){
-  churches.forEach(church=>church.scheduleRecord=null);
-  if(!churches.length)return;
+  churches.forEach(church=>{church.scheduleRecord=null;church.scheduleLookupFailed=false;});
+  if(!churches.length)return true;
   try{
     const names=churches.map(church=>church.name).filter(Boolean).join("|");
     const response=await fetch("https://rxswxgvthlzdmptfhift.supabase.co/functions/v1/church-schedules?names="+encodeURIComponent(names),{headers:{Accept:"application/json"}});
-    if(!response.ok)return;
+    if(!response.ok)throw new Error("O serviço de horários respondeu com o estado "+response.status+".");
     const data=await response.json();
-    const records=Array.isArray(data.records)?data.records:[];
+    if(!data||!Array.isArray(data.records))throw new Error("A resposta do serviço de horários não tem o formato esperado.");
+    const records=data.records;
     churches.forEach(church=>{
       const churchName=normalizeChurchName(church.name);
       church.scheduleRecord=records.find(record=>{
@@ -2798,7 +2799,12 @@ async function loadChurchSchedules(churches){
         return candidates.includes(churchName);
       })||null;
     });
-  }catch(_error){}
+    return true;
+  }catch(error){
+    churches.forEach(church=>{church.scheduleLookupFailed=true;});
+    console.warn("Não foi possível consultar os horários das igrejas.",error);
+    return false;
+  }
 }
 function scheduleValue(values){
   return Array.isArray(values)&&values.length?values.join(" · "):"Não publicado";
@@ -2836,8 +2842,10 @@ function renderChurchResults(churches,lat,lon){
       source.append(document.createTextNode(sourceType+" · Consultado em "+new Date(record.checked_at).toLocaleDateString("pt-PT")+". "));
       const sourceLink=document.createElement("a");sourceLink.href=record.source_url;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="Consultar fonte";source.appendChild(sourceLink);
       if(record.seasonal_notes){const note=document.createElement("span");note.textContent=" "+record.seasonal_notes;source.appendChild(note);}
+    }else if(church.scheduleLookupFailed){
+      source.textContent="Não foi possível consultar os horários neste momento. Verifica a ligação e tenta novamente mais tarde.";
     }else{
-      source.textContent="Horários não disponíveis na base consultada. Não foram encontrados dados paroquiais ou diocesanos confirmados.";
+      source.textContent="Sem horários publicados na base consultada. Não foram encontrados dados paroquiais ou diocesanos confirmados.";
     }
     schedule.appendChild(source);
     details.appendChild(schedule);card.appendChild(details);
@@ -4149,27 +4157,33 @@ async function loadRemotePrayerReminder(){
 }
 async function savePrayerReminder(){
   const s=getPrayerReminderFormState();
-  if(!s.days.length){updatePrayerReminderStatus("Escolhe pelo menos um dia, ou deixa os lembretes desligados.");return;}
+  if(!s.days.length){
+    updatePrayerReminderStatus("Escolhe pelo menos um dia, ou deixa os lembretes desligados.");
+    return false;
+  }
   localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(s));
   if(currentUser){
-    const {error}=await supabaseClient.from("prayer_reminder_preferences").upsert({
-      user_id:currentUser.id,
-      enabled:s.enabled,
-      prayer_type:s.prayer,
-      reminder_time:s.time,
-      days_of_week:s.days,
-      timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Lisbon",
-      updated_at:new Date().toISOString()
-    },{onConflict:"user_id"});
-    if(error){
+    try{
+      const {error}=await supabaseClient.from("prayer_reminder_preferences").upsert({
+        user_id:currentUser.id,
+        enabled:s.enabled,
+        prayer_type:s.prayer,
+        reminder_time:s.time,
+        days_of_week:s.days,
+        timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Lisbon",
+        updated_at:new Date().toISOString()
+      },{onConflict:"user_id"});
+      if(error)throw error;
+    }catch(error){
       updatePrayerReminderStatus("As escolhas ficaram guardadas neste dispositivo, mas não foi possível sincronizá-las com a conta. Tenta novamente.");
       console.warn("Erro ao sincronizar lembretes:",error);
-      return;
+      return false;
     }
     updatePrayerReminderStatus(s.enabled?"Preferências guardadas na tua conta. Que este momento seja um convite sereno.":"Preferências guardadas na tua conta. Os lembretes estão desligados.");
   }else{
     updatePrayerReminderStatus(s.enabled?"Preferências guardadas neste dispositivo. Inicia sessão para as sincronizar e preparar o envio automático.":"Preferências guardadas neste dispositivo. Os lembretes estão desligados.");
   }
+  return true;
 }
 const PRAYER_VAPID_PUBLIC_KEY="BPRmIrIKiBks4VPbUasVyTRM4Mv18YnrAgMugTfMvkipMLu-nIIFZB_sCVkLxe0OWlp4hFH3xquwuNd4XPNRCk4";
 function prayerBase64UrlToBytes(value){
@@ -4181,6 +4195,7 @@ function prayerBase64UrlToBytes(value){
 }
 async function enablePrayerNotifications(){
   if(!currentUser){updatePrayerReminderStatus("Inicia sessão na tua conta para ativar as notificações neste dispositivo.");return;}
+  if(!getPrayerReminderFormState().days.length){updatePrayerReminderStatus("Escolhe pelo menos um dia antes de ativar as notificações.");return;}
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){updatePrayerReminderStatus("Este navegador não suporta notificações push. Podes continuar a guardar as tuas preferências.");return;}
   const appleDevice=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   const installed=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -4192,12 +4207,16 @@ async function enablePrayerNotifications(){
     let subscription=await registration.pushManager.getSubscription();
     if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:prayerBase64UrlToBytes(PRAYER_VAPID_PUBLIC_KEY)});
     const {error}=await supabaseClient.functions.invoke("register-push",{body:{operation:"register",subscription:subscription.toJSON()}});
-    if(error){await subscription.unsubscribe();throw error;}
+    if(error){if(subscription)await subscription.unsubscribe();throw error;}
     const saved=readPrayerReminder();saved.pushEnabled=true;localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(saved));
     document.getElementById("reminderEnabled").checked=true;
-    await savePrayerReminder();
+    const preferencesSaved=await savePrayerReminder();
+    if(!preferencesSaved){
+      updatePrayerReminderStatus("Notificações autorizadas e dispositivo registado, mas as preferências não foram sincronizadas. Revê os dias escolhidos e tenta guardar novamente.");
+      return;
+    }
     updatePrayerReminderStatus("Notificações ativadas neste dispositivo. Os lembretes seguirão a hora e os dias escolhidos, sem insistência.");
-  }catch(error){console.warn("Não foi possível ativar as notificações push.",error);updatePrayerReminderStatus("Não foi possível ativar as notificações. Confirma a ligação à internet e tenta novamente.");}
+  }catch(error){console.warn("Não foi possível ativar as notificações push.",error);updatePrayerReminderStatus("Não foi possível concluir a ativação das notificações. Confirma a ligação à internet e tenta novamente.");}
 }
 function checkPrayerReminder(){
   const s=readPrayerReminder();if(s.pushEnabled||!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
