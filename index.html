@@ -1503,6 +1503,16 @@ button, a, input, textarea, select {
 
  
 /* ECRÃ HOJE — PAINEL ESPIRITUAL ADAPTÁVEL */
+.today-emblem {
+  display: block;
+  width: 82px;
+  height: 108px;
+  max-width: 24vw;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 5px 12px rgba(0,0,0,.24));
+}
 .today-panel {
   position: relative;
   overflow: hidden;
@@ -1846,6 +1856,7 @@ a:focus-visible {
     <section class="screen active" id="inicio">
 
       <section class="today-panel" aria-labelledby="todayGreeting">
+        <img class="today-emblem" src="/icons/maria-emblema.webp" alt="Emblema de Nossa Senhora" width="82" height="108" decoding="async">
         <div class="today-topline">
           <p class="eyebrow">O TEU CAMINHO DE ORAÇÃO</p>
           <span class="today-live"><span></span> HOJE</span>
