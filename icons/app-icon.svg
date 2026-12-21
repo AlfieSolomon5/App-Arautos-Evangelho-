@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#10172D"/>
-  <image x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice" xlink:href="/icons/maria-emblema.webp"/>
+  <image x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice" xlink:href="/icons/maria-emblema.png"/>
   <rect x="7" y="7" width="498" height="498" rx="106" fill="none" stroke="#D5AD45" stroke-width="12"/>
 </svg>
