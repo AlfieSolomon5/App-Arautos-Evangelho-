@@ -83,3 +83,16 @@ test("a data é apresentada em português de Portugal", () => {
   assert.match(formatted, /2026/);
 });
 
+test("a data litúrgica é formatada a partir do módulo de datas", () => {
+  const source = fs.readFileSync(path.join(root, "js/date-utils.js"), "utf8");
+  const context = {};
+  vm.runInNewContext(source, context);
+  const formatted = context.formatLiturgyDate("22/12/2026").toLowerCase();
+
+  assert.match(formatted, /terça-feira/);
+  assert.match(formatted, /22/);
+  assert.match(formatted, /dezembro/);
+  assert.match(formatted, /2026/);
+  assert.equal(context.formatLiturgyDate("data inválida"), "data inválida");
+});
+
