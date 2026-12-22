@@ -53,3 +53,33 @@ test("o service worker declara uma versão de cache", () => {
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
   assert.match(sw, /caminho-de-maria-shell-v\d+/);
 });
+
+test("as funções de data respeitam o fuso horário de Portugal", () => {
+  const source = fs.readFileSync(path.join(root, "js/date-utils.js"), "utf8");
+  const createContext = (instant) => {
+    class FixedDate extends Date {
+      constructor(...args) {
+        super(...(args.length ? args : [instant]));
+      }
+    }
+    const context = { Date: FixedDate };
+    vm.runInNewContext(source, context);
+    return context;
+  };
+
+  assert.equal(createContext("2026-12-22T23:30:00.000Z").portugalTodayISO(), "2026-12-22");
+  assert.equal(createContext("2026-07-01T23:30:00.000Z").portugalTodayISO(), "2026-07-02");
+});
+
+test("a data é apresentada em português de Portugal", () => {
+  const source = fs.readFileSync(path.join(root, "js/date-utils.js"), "utf8");
+  const context = {};
+  vm.runInNewContext(source, context);
+  const formatted = context.formatPortugalDate("2026-12-22").toLowerCase();
+
+  assert.match(formatted, /terça-feira/);
+  assert.match(formatted, /22/);
+  assert.match(formatted, /dezembro/);
+  assert.match(formatted, /2026/);
+});
+
