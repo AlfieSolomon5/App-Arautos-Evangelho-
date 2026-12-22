@@ -97,3 +97,19 @@ test("a função de apresentação da data litúrgica está disponível no scrip
   assert.equal(context.formatLiturgyDate("data inválida"), "data inválida");
 });
 
+
+test("a reflexão espiritual diária é fornecida pelo módulo independente", () => {
+  const source = fs.readFileSync(path.join(root, "js/spiritual-content.js"), "utf8");
+  const window = {};
+  vm.runInNewContext(source, { window });
+  assert.equal(typeof window.getDailySpiritualContent, "function");
+
+  const advent = window.getDailySpiritualContent({ celebration: "Segunda-feira do Advento", agenda: "" });
+  assert.equal(advent.title, "Preparar o coração para o Senhor");
+  assert.ok(advent.text.length > 0);
+  assert.ok(advent.practice.length > 0);
+  assert.ok(advent.prayer.length > 0);
+
+  const ordinary = window.getDailySpiritualContent({ celebration: "Memória facultativa", agenda: "" });
+  assert.equal(ordinary.title, "A Palavra de Deus na vida quotidiana");
+});
