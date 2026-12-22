@@ -3184,6 +3184,27 @@ function renderChurchResults(churches,lat,lon){
 </script>
   <script src="/js/date-utils.js"></script>
   <script>
+function formatLiturgyDate(dateString) {
+  const parts = dateString.split("/");
+
+  if (parts.length !== 3) {
+    return dateString;
+  }
+
+  const date = new Date(
+    Number(parts[2]),
+    Number(parts[1]) - 1,
+    Number(parts[0])
+  );
+
+  return date.toLocaleDateString("pt-PT", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
 /* PAINEL HOJE — adapta a proposta espiritual à hora local */
 function updateTodayPanel() {
   const now = new Date();
