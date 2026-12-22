@@ -83,8 +83,9 @@ test("a data é apresentada em português de Portugal", () => {
   assert.match(formatted, /2026/);
 });
 
-test("a data litúrgica é formatada a partir do módulo de datas", () => {
-  const source = fs.readFileSync(path.join(root, "js/date-utils.js"), "utf8");
+test("a função de apresentação da data litúrgica está disponível no script principal", () => {
+  const source = html.match(/function formatLiturgyDate\\(dateString\\) \\{[\\s\\S]*?\\n\\}/)?.[0];
+  assert.ok(source, "a função deve estar incluída no HTML principal para garantir disponibilidade no Safari");
   const context = {};
   vm.runInNewContext(source, context);
   const formatted = context.formatLiturgyDate("22/12/2026").toLowerCase();
