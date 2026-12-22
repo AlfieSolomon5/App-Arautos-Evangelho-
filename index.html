@@ -16,19 +16,20 @@
 
   <style>
     :root {
-      --navy: #10172D;
-      --navy-deep: #080F20;
-      --blue: #263D73;
-      --burgundy: #6F1830;
-      --gold: #D5AD45;
-      --gold-light: #F0D88D;
-      --ivory: #F7F4EC;
-      --white: #FFFFFF;
-      --muted: #AEB5C6;
-      --line: rgba(240,216,141,.18);
+      --navy: #111a31;
+      --navy-deep: #090f1e;
+      --blue: #2b416d;
+      --burgundy: #64283a;
+      --gold: #c9a65a;
+      --gold-light: #ead7a0;
+      --ivory: #f5f2e9;
+      --white: #fffefa;
+      --muted: #b8bdc9;
+      --line: rgba(234,215,160,.17);
     
       /* Sistema visual centralizado — Fase 2 */
-      --surface: rgba(255,255,255,.045);
+      --surface: rgba(255,255,255,.052);
+      --surface-strong: rgba(255,255,255,.075);
       --surface-raised: rgba(255,255,255,.07);
       --surface-blue: #202F52;
       --surface-blue-deep: #17223D;
@@ -85,7 +86,7 @@
       background:
         radial-gradient(ellipse at 50% -10%, rgba(64,91,145,.25), transparent 48%),
         var(--navy);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -106,7 +107,7 @@
     }
 
     .serif {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-display);
       font-weight: normal;
     }
 
@@ -163,7 +164,7 @@
     }
 
     .brand-title {
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 15px;
       letter-spacing: 1.3px;
     }
@@ -257,7 +258,7 @@
       max-width: 550px;
       margin: 0 0 15px;
       color: white;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-display);
       font-size: clamp(36px, 9vw, 58px);
       font-weight: normal;
       line-height: 1.05;
@@ -282,7 +283,7 @@
     .hero-motto {
       margin: 0 0 21px;
       color: var(--gold-light);
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 11px;
       font-style: italic;
       letter-spacing: 2px;
@@ -318,7 +319,7 @@
 
     .section-intro h2 {
       margin: 8px 0;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 30px;
       font-weight: normal;
     }
@@ -371,13 +372,13 @@
       border: 1px solid rgba(213,173,69,.55);
       border-radius: 50%;
       color: var(--gold-light);
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 21px;
     }
 
     .feature h3 {
       margin: 13px 0 4px;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 21px;
       font-weight: normal;
     }
@@ -407,7 +408,7 @@
     .verse blockquote {
       margin: 12px 0;
       color: var(--gold-light);
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 22px;
       line-height: 1.5;
     }
@@ -430,7 +431,7 @@
 
     .screen-heading h2 {
       margin-bottom: 10px;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: clamp(30px, 7vw, 42px);
       font-weight: normal;
       line-height: 1.15;
@@ -446,7 +447,7 @@
 
     .panel h3 {
       margin-bottom: 9px;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 22px;
       font-weight: normal;
     }
@@ -484,7 +485,7 @@
 
     .mystery-choice strong {
       display: block;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 19px;
       font-weight: normal;
     }
@@ -529,13 +530,13 @@
 
     .prayer-stage h3 {
       color: var(--gold-light);
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
     }
 
     .prayer-stage p {
       color: var(--muted);
       line-height: 1.9;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 17px;
     }
 
@@ -570,7 +571,7 @@
 
     .liturgical-note h3 {
       color: var(--gold-light);
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-weight: normal;
     }
 
@@ -592,7 +593,7 @@
     .prayer-item strong {
       display: block;
       margin-bottom: 5px;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 19px;
       font-weight: normal;
     }
@@ -659,7 +660,7 @@
       display: block;
       margin-bottom: 5px;
       color: var(--gold-light);
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
       font-size: 15px;
       font-weight: normal;
       letter-spacing: 2px;
@@ -842,7 +843,7 @@
   border: 1px solid rgba(213,173,69,.75);
   border-radius: 50%;
   color: var(--gold-light);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 30px;
   box-shadow: 0 0 32px rgba(213,173,69,.12);
 }
@@ -913,14 +914,14 @@
 .gospel-ornament {
   margin-bottom: 14px;
   color: var(--gold-light);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 30px;
 }
 
 .daily-gospel h2 {
   margin: 9px 0;
   color: var(--ivory);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 32px;
   font-weight: normal;
 }
@@ -941,7 +942,7 @@
 
 .gospel-subtitle {
   color: var(--gold-light);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 19px;
   line-height: 1.5;
 }
@@ -974,8 +975,8 @@
 
 /* CAMINHO COM MARIA */
 .mary-path-card{margin:18px 0;padding:25px 20px;background:linear-gradient(145deg,rgba(49,67,113,.42),rgba(12,20,39,.88));border:1px solid rgba(213,173,69,.35);border-radius:4px 4px 24px 4px}
-.mary-path-card h3{margin:8px 0 14px;color:var(--gold-light);font-family:Georgia,serif;font-size:25px;font-weight:normal}
-.mary-path-card p{color:var(--ivory);font-family:Georgia,serif;font-size:16px;line-height:1.9}
+.mary-path-card h3{margin:8px 0 14px;color:var(--gold-light);font-family: var(--font-display);font-size:25px;font-weight:normal}
+.mary-path-card p{color:var(--ivory);font-family: var(--font-display);font-size:16px;line-height:1.9}
 .mary-path-reference{color:var(--gold-light)!important;font-family:inherit!important;font-size:12px!important;letter-spacing:1px}
 .mary-path-purpose{padding:20px;margin-top:16px;background:rgba(255,255,255,.045);border-left:2px solid var(--gold)}
 .mary-path-purpose strong{display:block;margin-bottom:8px;color:var(--gold-light);font-size:11px;letter-spacing:1.4px}
@@ -983,15 +984,15 @@
 
 /* SANTUÁRIO DE ORAÇÃO */
 .sanctuary-hero{margin:18px 0 24px;padding:34px 22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(213,173,69,.16),transparent 68%),linear-gradient(160deg,rgba(38,61,115,.45),rgba(8,15,32,.8));border:1px solid rgba(213,173,69,.38);border-radius:4px 4px 28px 4px}
-.sanctuary-symbol{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);font-family:Georgia,serif;font-size:34px;box-shadow:0 0 38px rgba(213,173,69,.12)}
-.sanctuary-hero h3{margin:8px 0 12px;color:var(--gold-light);font-family:Georgia,serif;font-size:28px;font-weight:normal}
-.sanctuary-hero p{max-width:430px;margin:0 auto;color:rgba(255,255,255,.78);font-family:Georgia,serif;font-size:16px;line-height:1.9}
+.sanctuary-symbol{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);font-family: var(--font-display);font-size:34px;box-shadow:0 0 38px rgba(213,173,69,.12)}
+.sanctuary-hero h3{margin:8px 0 12px;color:var(--gold-light);font-family: var(--font-display);font-size:28px;font-weight:normal}
+.sanctuary-hero p{max-width:430px;margin:0 auto;color:rgba(255,255,255,.78);font-family: var(--font-display);font-size:16px;line-height:1.9}
 .sanctuary-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
 .sanctuary-choice{min-height:76px;padding:12px 7px;color:var(--ivory);background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:11px;line-height:1.5}
 .sanctuary-choice.active{color:var(--gold-light);background:rgba(38,61,115,.55);border-color:var(--gold)}
 .sanctuary-prayer{padding:25px 20px;text-align:center;background:rgba(255,255,255,.045);border-left:2px solid var(--gold)}
-.sanctuary-prayer h3{color:var(--gold-light);font-family:Georgia,serif;font-size:23px;font-weight:normal}
-.sanctuary-prayer p{color:var(--ivory);font-family:Georgia,serif;font-size:17px;line-height:1.95;white-space:pre-line}
+.sanctuary-prayer h3{color:var(--gold-light);font-family: var(--font-display);font-size:23px;font-weight:normal}
+.sanctuary-prayer p{color:var(--ivory);font-family: var(--font-display);font-size:17px;line-height:1.95;white-space:pre-line}
 @media(max-width:360px){.sanctuary-choices{grid-template-columns:1fr}.sanctuary-choice{min-height:48px}}
 
 /* LITURGIA COMPLETA */
@@ -1007,7 +1008,7 @@
 .liturgy-reading h3 {
   margin: 8px 0;
   color: var(--gold-light);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: normal;
 }
@@ -1015,7 +1016,7 @@
 .liturgy-reading h4 {
   margin: 15px 0 8px;
   color: var(--gold-light);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 18px;
   font-weight: normal;
 }
@@ -1029,7 +1030,7 @@
 
 .liturgy-text {
   color: var(--ivory);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 16px;
   line-height: 1.95;
   white-space: pre-line;
@@ -1101,7 +1102,7 @@
 
 .liturgy-intro h3 {
   color: var(--gold-light);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 25px;
   font-weight: normal;
 }
@@ -1129,27 +1130,13 @@
 
   
 
-/* SISTEMA VISUAL REFINADO — CAMINHO DE MARIA */
-:root {
-  --navy: #111a31;
-  --navy-deep: #090f1e;
-  --blue: #2b416d;
-  --burgundy: #64283a;
-  --gold: #c9a65a;
-  --gold-light: #ead7a0;
-  --ivory: #f5f2e9;
-  --white: #fffefa;
-  --muted: #b8bdc9;
-  --line: rgba(234,215,160,.17);
-  --surface: rgba(255,255,255,.052);
-  --surface-strong: rgba(255,255,255,.075);
-}
+/* A paleta única está definida no início deste bloco de estilos. */
 
 body {
   background:
     radial-gradient(ellipse at 50% -12%, rgba(74,98,148,.22), transparent 48%),
     linear-gradient(180deg, #111a31 0%, #0c1427 100%);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   letter-spacing: .005em;
 }
 
@@ -1599,13 +1586,13 @@ button, a, input, textarea, select {
 .today-date { margin:22px 0 10px; color:#d5d9e3; font-size:13px; text-transform:capitalize; }
 .today-panel h1 {
   max-width:540px; margin:0 0 12px; color:var(--ivory);
-  font-family:Georgia,"Times New Roman",serif; font-size:clamp(29px,7vw,42px);
+  font-family: var(--font-display); font-size:clamp(29px,7vw,42px);
   font-weight:400; line-height:1.14; letter-spacing:-.5px;
 }
 .today-intro,.today-period-text { max-width:520px; color:#d2d7e2; font-size:15px; line-height:1.75; }
 .today-divider { height:1px; margin:24px 0 20px; background:rgba(240,216,141,.22); }
 .today-period-label { margin-bottom:8px; color:var(--gold-light); font-size:10px; font-weight:700; letter-spacing:2px; }
-.today-panel h2 { margin:0 0 8px; color:var(--ivory); font-family:Georgia,serif; font-size:24px; font-weight:400; }
+.today-panel h2 { margin:0 0 8px; color:var(--ivory); font-family: var(--font-display); font-size:24px; font-weight:400; }
 .today-period-text { margin-bottom:22px; }
 .today-actions { justify-content:flex-start; flex-wrap:wrap; position:relative; z-index:1; }
 .today-actions .primary-action { min-height:48px; }
@@ -1766,7 +1753,7 @@ img, video, iframe, canvas, svg {
 /* Leitura confortável — orações e liturgia */
 #selectedPrayerText {
   color: var(--ivory);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(17px, 4.4vw, 19px);
   line-height: 1.95;
   letter-spacing: .01em;
@@ -1792,7 +1779,7 @@ img, video, iframe, canvas, svg {
 }
 .liturgy-reading .liturgy-text {
   color: var(--ivory);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(16px, 4.2vw, 18px);
   line-height: 1.95;
   letter-spacing: .005em;
