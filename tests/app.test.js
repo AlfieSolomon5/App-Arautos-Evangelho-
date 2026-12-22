@@ -146,3 +146,21 @@ test("o módulo do Terço constrói os passos sem depender do DOM", () => {
   assert.equal(steps[76].name, "Sinal da Cruz");
   assert.equal(steps[76].kind, "closing");
 });
+
+test("todos os módulos JavaScript estão ligados ao HTML e à cache essencial", () => {
+  const scriptPaths = [...html.matchAll(/<script\\b[^>]*src=["'](\\/js\\/[^"']+\\.js)["']/gi)]
+    .map((match) => match[1]);
+  const moduleFiles = fs.readdirSync(path.join(root, "js"))
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => "/js/" + file)
+    .sort();
+  const serviceWorker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  const coreShell = serviceWorker.match(/CORE_SHELL\\s*=\\s*\\[([^\\]]+)\\]/)?.[1] || "";
+  const cachedFiles = [...coreShell.matchAll(/["']([^"']+)["']/g)].map((match) => match[1]);
+
+  assert.deepEqual([...scriptPaths].sort(), moduleFiles,
+    "cada módulo deve ser carregado uma vez e não devem existir módulos órfãos");
+  scriptPaths.forEach((script) => {
+    assert.ok(cachedFiles.includes(script), script + " deve estar na cache essencial da PWA");
+  });
+});
