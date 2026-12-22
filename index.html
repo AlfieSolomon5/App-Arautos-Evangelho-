@@ -1957,6 +1957,148 @@ button:disabled, button[aria-disabled="true"] {
   .prayer-item, .mystery-choice { padding: 16px; }
 }
 
+
+
+/* CONSOLIDAÇÃO DE COMPONENTES — FASE 2 */
+:root {
+  --radius-card: 5px 5px 16px 5px;
+  --radius-control: 6px;
+  --surface-shadow: 0 10px 26px rgba(0,0,0,.12);
+}
+
+/* Cartões: mesma linguagem visual, preservando fundos e variantes. */
+.feature,
+.panel,
+.locator-panel,
+.reminder-card,
+.account-profile,
+.prayer-item,
+.mystery-choice,
+.sanctuary-choice,
+.liturgy-reading,
+.mary-path-card,
+.sanctuary-prayer,
+.liturgical-note {
+  border-radius: var(--radius-card);
+  border-color: var(--border-soft);
+}
+
+.feature,
+.panel,
+.locator-panel,
+.reminder-card,
+.account-profile,
+.liturgy-reading,
+.mary-path-card,
+.liturgical-note {
+  box-shadow: var(--surface-shadow);
+}
+
+.prayer-item,
+.mystery-choice,
+.sanctuary-choice {
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+/* Acções: áreas de toque confortáveis e estados previsíveis. */
+.primary-action,
+.secondary-action,
+.today-secondary,
+.gospel-button {
+  min-height: 46px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-weight: 650;
+  transition: background-color .18s ease, border-color .18s ease,
+    color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.primary-action {
+  min-height: 48px;
+}
+
+.secondary-action,
+.today-secondary {
+  border-color: var(--border-strong);
+}
+
+/* Campos: tipografia, superfície e foco consistentes. */
+.form-field,
+.reminder-field,
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+textarea,
+select {
+  min-height: 46px;
+  color: var(--ivory);
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.form-field,
+.reminder-field,
+textarea {
+  padding: 12px 14px;
+}
+
+textarea.form-field,
+textarea {
+  min-height: 110px;
+}
+
+.form-field::placeholder,
+.reminder-field::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.form-field:focus,
+.reminder-field:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold-light);
+}
+
+.form-field:disabled,
+.reminder-field:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .primary-action:hover {
+    box-shadow: 0 8px 22px rgba(201,166,90,.2);
+  }
+  .secondary-action:hover,
+  .today-secondary:hover {
+    background-color: rgba(201,166,90,.1);
+  }
+  .mystery-choice:hover,
+  .prayer-item:hover,
+  .sanctuary-choice:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (max-width: 380px) {
+  .panel,
+  .locator-panel,
+  .reminder-card,
+  .account-profile,
+  .prayer-item,
+  .mystery-choice {
+    padding: 16px;
+  }
+}
 </style>
 </head>
 
