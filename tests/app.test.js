@@ -84,8 +84,10 @@ test("a data é apresentada em português de Portugal", () => {
 });
 
 test("a função de apresentação da data litúrgica está disponível no script principal", () => {
-  const source = html.match(/function formatLiturgyDate\\(dateString\\) \\{[\\s\\S]*?\\n\\}/)?.[0];
-  assert.ok(source, "a função deve estar incluída no HTML principal para garantir disponibilidade no Safari");
+  const start = html.indexOf("function formatLiturgyDate(dateString)");
+  const end = start < 0 ? -1 : html.indexOf("\\n}", start) + 2;
+  assert.ok(start >= 0 && end > start, "a função deve estar incluída no HTML principal para garantir disponibilidade no Safari");
+  const source = html.slice(start, end);
   const context = {};
   vm.runInNewContext(source, context);
   const formatted = context.formatLiturgyDate("22/12/2026").toLowerCase();
