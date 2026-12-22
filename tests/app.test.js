@@ -140,8 +140,8 @@ test("o módulo do Terço constrói os passos sem depender do DOM", () => {
   assert.equal(steps[5].text, "Meditação Primeiro");
   assert.equal(steps[6].name, "Pai-Nosso");
   assert.equal(steps[7].name, "Ave-Maria · 1 de 10");
-  assert.equal(steps[16].name, "Glória");
-  assert.equal(steps[17].name, "Oração de Fátima");
+  assert.equal(steps[17].name, "Glória");
+  assert.equal(steps[18].name, "Oração de Fátima");
   assert.equal(steps[75].name, "Salve-Rainha");
   assert.equal(steps[76].name, "Sinal da Cruz");
   assert.equal(steps[76].kind, "closing");
