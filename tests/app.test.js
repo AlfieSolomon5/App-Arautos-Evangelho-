@@ -14,7 +14,7 @@ test("os scripts JavaScript incorporados têm sintaxe válida", () => {
     .filter((content) => content.trim());
   assert.ok(blocks.length > 0, "não foram encontrados scripts incorporados");
   blocks.forEach((content, index) => {
-    assert.doesNotThrow(() => new vm.Script(content, { filename: `index-inline-${index + 1}.js` }));
+    assert.doesNotThrow(() => new vm.Script(content, { filename: \`index-inline-\${index + 1}.js\` }));
   });
 });
 
