@@ -12,3 +12,24 @@ function formatPortugalDate(isoDate) {
     timeZone: "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", year: "numeric"
   });
 }
+
+function formatLiturgyDate(dateString) {
+  const parts = dateString.split("/");
+
+  if (parts.length !== 3) {
+    return dateString;
+  }
+
+  const date = new Date(
+    Number(parts[2]),
+    Number(parts[1]) - 1,
+    Number(parts[0])
+  );
+
+  return date.toLocaleDateString("pt-PT", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
