@@ -2094,6 +2094,88 @@ select:disabled {
     padding: 16px;
   }
 }
+
+
+/* HIERARQUIA, LEGIBILIDADE E ESTADOS — FASE 2 */
+/* Títulos de ecrã com escala consistente e leitura confortável. */
+.screen-heading h2,
+.section-intro h2 {
+  font-size: clamp(28px, 6.8vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -.3px;
+  text-wrap: balance;
+}
+
+.home-hero h1,
+.today-panel h1 {
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.panel h3,
+.feature h3,
+.liturgy-reading h3 {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.screen-heading p,
+.section-intro p,
+.panel p,
+.locator-status,
+.reminder-status {
+  line-height: 1.7;
+}
+
+/* Estados seleccionados e actuais fáceis de reconhecer. */
+.nav-item[aria-current="page"],
+.nav-item.active,
+.liturgy-tab[aria-selected="true"],
+.liturgy-tab.active,
+.mystery-choice[aria-pressed="true"],
+.mystery-choice.selected,
+.sanctuary-choice[aria-pressed="true"],
+.sanctuary-choice.active {
+  color: var(--gold-light);
+  border-color: var(--border-strong);
+}
+
+[aria-invalid="true"],
+.form-field[aria-invalid="true"],
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+[aria-live="polite"],
+[role="status"] {
+  overflow-wrap: anywhere;
+}
+
+/* Foco visível uniforme, sem depender apenas da cor. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* Respeita a preferência do sistema por movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 
