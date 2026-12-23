@@ -3185,6 +3185,7 @@ function renderChurchResults(churches,lat,lon){
   <script src="/js/date-utils.js"></script>
   <script src="/js/spiritual-content.js"></script>
   <script src="/js/rosary-builder.js"></script>
+  <script src="/js/mary-path-reflections.js"></script>
 <script>
 function formatLiturgyDate(dateString) {
   const parts = dateString.split("/");
@@ -4326,27 +4327,13 @@ async function migrateLocalIntentions() {
 
 
 /* REFLEXÃO DIÁRIA — CONTEÚDO ORIGINAL */
-const maryPathReflections = [
-  {reference:"LUCAS 1, 38",title:"Um coração disponível",reflection:"Maria acolheu o convite de Deus com humildade e confiança. Também nós podemos abrir espaço para Deus nas decisões pequenas e grandes, sem exigir compreender antecipadamente todo o caminho.",purpose:"Antes de uma decisão, faz uma pausa e pede a Deus luz e serenidade."},
-  {reference:"JOÃO 2, 5",title:"Fazer o que Jesus nos diz",reflection:"Nas bodas de Caná, Maria orienta os servidores para Jesus. A sua presença discreta ensina-nos que a verdadeira devoção nos aproxima de Cristo e nos ajuda a pôr em prática a Sua Palavra.",purpose:"Escolhe uma palavra do Evangelho e procura vivê-la numa situação concreta."},
-  {reference:"LUCAS 2, 19",title:"Guardar no coração",reflection:"Maria guardava os acontecimentos e meditava neles. Nem tudo se entende no momento em que acontece. A oração ajuda-nos a reler a vida com fé e a descobrir nela os sinais da presença de Deus.",purpose:"Reserva cinco minutos de silêncio para recordar o teu dia diante de Deus."},
-  {reference:"LUCAS 1, 46-47",title:"Um coração agradecido",reflection:"O louvor de Maria nasce de um coração que reconhece a ação de Deus. A gratidão não apaga as dificuldades, mas ajuda-nos a não deixar que elas ocupem todo o horizonte.",purpose:"Agradece a Deus por três dons concretos e manifesta gratidão a alguém."},
-  {reference:"JOÃO 19, 26-27",title:"Permanecer junto de quem sofre",reflection:"Junto da cruz, Maria permanece fiel. A sua presença recorda-nos que amar é também acompanhar, escutar e não abandonar quem atravessa momentos difíceis.",purpose:"Procura alguém que precise de atenção e oferece-lhe tempo para escutar."},
-  {reference:"LUCAS 2, 51",title:"Santificar o quotidiano",reflection:"A vida de Maria em Nazaré foi feita de gestos simples e fidelidade diária. Também o trabalho, a família e as tarefas comuns podem tornar-se lugar de encontro com Deus quando são vividos com amor.",purpose:"Realiza uma tarefa habitual com especial cuidado e espírito de serviço."},
-  {reference:"ACTOS 1, 14",title:"Rezar em comunhão",reflection:"Maria rezava com os discípulos, reunida com a comunidade. A fé cresce quando caminhamos juntos, sustentando-nos mutuamente na oração e na esperança.",purpose:"Reza hoje por uma pessoa da tua comunidade e, se possível, contacta-a."}
-];
-
 function renderMaryPathReflection() {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const dayNumber = Math.floor((now - start) / 86400000);
-  const item = maryPathReflections[(dayNumber - 1) % maryPathReflections.length];
-  const dateLabel = now.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long"});
-  document.getElementById("maryPathDate").textContent = dateLabel.toLocaleUpperCase("pt-PT");
-  document.getElementById("maryPathReference").textContent = item.reference;
-  document.getElementById("maryPathTitle").textContent = item.title;
-  document.getElementById("maryPathReflection").textContent = item.reflection;
-  document.getElementById("maryPathPurpose").textContent = item.purpose;
+  const reflection = window.getMaryPathReflection(new Date());
+  document.getElementById("maryPathDate").textContent = reflection.dateLabel.toLocaleUpperCase("pt-PT");
+  document.getElementById("maryPathReference").textContent = reflection.reference;
+  document.getElementById("maryPathTitle").textContent = reflection.title;
+  document.getElementById("maryPathReflection").textContent = reflection.reflection;
+  document.getElementById("maryPathPurpose").textContent = reflection.purpose;
 }
 
 
