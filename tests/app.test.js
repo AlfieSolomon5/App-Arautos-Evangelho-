@@ -182,3 +182,26 @@ test("o calendário valida o estado HTTP antes de interpretar o JSON", () => {
   assert.ok(statusCheck >= 0 && jsonParse > statusCheck,
     "uma resposta HTTP de erro deve ser tratada antes de tentar interpretar JSON");
 });
+
+
+test("a liturgia valida a resposta HTTP antes de interpretar o JSON", () => {
+  const start = html.indexOf("async function loadDailyLiturgy(");
+  const end = html.indexOf("\n}\n", start);
+  assert.ok(start >= 0 && end > start, "a função da liturgia deve existir");
+  const source = html.slice(start, end);
+  const statusCheck = source.indexOf("if (!response.ok)");
+  const jsonParse = source.indexOf("await response.json()");
+  assert.ok(statusCheck >= 0 && jsonParse > statusCheck,
+    "uma resposta HTTP de erro deve ser tratada antes de tentar interpretar JSON");
+});
+
+test("a biblioteca Leaflet só é carregada quando o mapa é solicitado", () => {
+  assert.doesNotMatch(html, /<script\\b[^>]*src=["'][^"']*leaflet/i,
+    "Leaflet não deve bloquear o arranque da aplicação");
+  const loader = html.indexOf("function loadChurchMapLibrary()");
+  assert.ok(loader >= 0, "deve existir um carregador explícito do mapa");
+  const end = html.indexOf("\\n}", loader);
+  const source = html.slice(loader, end);
+  assert.match(source, /document\\.createElement\\(["']script["']\\)/);
+  assert.match(source, /leaflet@1\\.9\\.4\\/dist\\/leaflet\\.js/);
+});
