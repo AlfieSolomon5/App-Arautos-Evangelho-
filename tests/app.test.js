@@ -202,6 +202,6 @@ test("a biblioteca Leaflet só é carregada quando o mapa é solicitado", () => 
   assert.ok(loader >= 0, "deve existir um carregador explícito do mapa");
   const end = html.indexOf("\n}", loader);
   const source = html.slice(loader, end);
-  assert.match(source, /document\.createElement\(["']script["']\\)/);
+  assert.match(source, /document\.createElement\(["']script["']\)/);
   assert.match(source, /leaflet@1\.9\.4\/dist\/leaflet\.js/);
 });
