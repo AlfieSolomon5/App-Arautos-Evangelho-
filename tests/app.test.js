@@ -235,7 +235,7 @@ test("a biblioteca Leaflet só é carregada quando o mapa é solicitado", () => 
 test("os módulos são carregados antes do código principal da aplicação", () => {
   const appStart = html.indexOf("function initializeApp()");
   assert.ok(appStart >= 0, "deve existir o ponto de inicialização da aplicação");
-  const moduleScripts = [...html.matchAll(/<script\\b[^>]*src=["'](\\/js\\/[^"']+\\.js)["'][^>]*><\\/script>/gi)];
+  const moduleScripts = [...html.matchAll(/<script\b[^>]*src=["'](\/js\/[^"']+\.js)["'][^>]*><\/script>/gi)];
   assert.ok(moduleScripts.length > 0, "devem existir módulos JavaScript externos");
   moduleScripts.forEach((script) => {
     assert.ok(script.index < appStart,
@@ -244,12 +244,12 @@ test("os módulos são carregados antes do código principal da aplicação", ()
 });
 
 test("não existem funções globais duplicadas nos scripts incorporados", () => {
-  const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter((match) => !/\\bsrc\\s*=/.test(match[1]))
+  const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter((match) => !/\bsrc\s*=/.test(match[1]))
     .map((match) => match[2])
     .filter((content) => content.trim());
   const names = blocks.flatMap((source) =>
-    [...source.matchAll(/(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)\\s*\\(/g)]
+    [...source.matchAll(/(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/g)]
       .map((match) => match[1])
   );
   const duplicates = names.filter((name, index) => names.indexOf(name) !== index);
