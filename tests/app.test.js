@@ -192,6 +192,19 @@ test("todos os módulos JavaScript estão ligados ao HTML e à cache essencial",
 });
 
 
+test("todos os módulos JavaScript independentes têm sintaxe válida", () => {
+  const moduleDirectory = path.join(root, "js");
+  const modules = fs.readdirSync(moduleDirectory).filter((file) => file.endsWith(".js"));
+  assert.ok(modules.length > 0, "devem existir módulos JavaScript independentes");
+  modules.forEach((file) => {
+    const source = fs.readFileSync(path.join(moduleDirectory, file), "utf8");
+    assert.doesNotThrow(
+      () => new vm.Script(source, { filename: file }),
+      file + " deve ter sintaxe JavaScript válida"
+    );
+  });
+});
+
 test("o runtime Node está limitado à versão principal validada no CI", () => {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
   assert.equal(packageJson.engines.node, ">=22 <23");
