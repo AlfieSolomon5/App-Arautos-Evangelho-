@@ -231,3 +231,28 @@ test("a biblioteca Leaflet só é carregada quando o mapa é solicitado", () => 
   assert.match(source, /document\.createElement\(["']script["']\)/);
   assert.match(source, /leaflet@1\.9\.4\/dist\/leaflet\.js/);
 });
+
+test("os módulos são carregados antes do código principal da aplicação", () => {
+  const appStart = html.indexOf("function initializeApp()");
+  assert.ok(appStart >= 0, "deve existir o ponto de inicialização da aplicação");
+  const moduleScripts = [...html.matchAll(/<script\\b[^>]*src=["'](\\/js\\/[^"']+\\.js)["'][^>]*><\\/script>/gi)];
+  assert.ok(moduleScripts.length > 0, "devem existir módulos JavaScript externos");
+  moduleScripts.forEach((script) => {
+    assert.ok(script.index < appStart,
+      script[1] + " deve ser carregado antes do código principal, para evitar dependências indisponíveis no Safari");
+  });
+});
+
+test("não existem funções globais duplicadas nos scripts incorporados", () => {
+  const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    .filter((match) => !/\\bsrc\\s*=/.test(match[1]))
+    .map((match) => match[2])
+    .filter((content) => content.trim());
+  const names = blocks.flatMap((source) =>
+    [...source.matchAll(/(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)\\s*\\(/g)]
+      .map((match) => match[1])
+  );
+  const duplicates = names.filter((name, index) => names.indexOf(name) !== index);
+  assert.deepEqual([...new Set(duplicates)], [],
+    "cada função global deve ter uma única declaração");
+});
