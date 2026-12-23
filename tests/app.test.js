@@ -163,6 +163,16 @@ test("a reflexão mariana diária é fornecida por um módulo independente", () 
   assert.equal(eighthDay.title, "Um coração disponível");
 });
 
+test("os momentos do santuário estão num módulo independente", () => {
+  const source = fs.readFileSync(path.join(root, "js/sanctuary-moments.js"), "utf8");
+  const window = {};
+  vm.runInNewContext(source, { window });
+  assert.deepEqual(Object.keys(window.sanctuaryMoments).sort(), ["entrega", "gratidao", "silencio"]);
+  assert.equal(window.sanctuaryMoments.silencio.label, "MOMENTO DE SILÊNCIO");
+  assert.match(window.sanctuaryMoments.entrega.text, /Seja feita a vossa vontade/);
+  assert.match(window.sanctuaryMoments.gratidao.text, /A minha alma glorifica o Senhor/);
+});
+
 test("todos os módulos JavaScript estão ligados ao HTML e à cache essencial", () => {
   const scriptPaths = [...html.matchAll(/<script\b[^>]*src=["'](\/js\/[^"']+\.js)["']/gi)]
     .map((match) => match[1]);
