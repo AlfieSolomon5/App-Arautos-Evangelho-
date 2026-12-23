@@ -196,12 +196,12 @@ test("a liturgia valida a resposta HTTP antes de interpretar o JSON", () => {
 });
 
 test("a biblioteca Leaflet só é carregada quando o mapa é solicitado", () => {
-  assert.doesNotMatch(html, /<script\\b[^>]*src=["'][^"']*leaflet/i,
+  assert.doesNotMatch(html, /<script\b[^>]*src=["'][^"']*leaflet/i,
     "Leaflet não deve bloquear o arranque da aplicação");
   const loader = html.indexOf("function loadChurchMapLibrary()");
   assert.ok(loader >= 0, "deve existir um carregador explícito do mapa");
-  const end = html.indexOf("\\n}", loader);
+  const end = html.indexOf("\n}", loader);
   const source = html.slice(loader, end);
-  assert.match(source, /document\\.createElement\\(["']script["']\\)/);
-  assert.match(source, /leaflet@1\\.9\\.4\\/dist\\/leaflet\\.js/);
+  assert.match(source, /document\.createElement\(["']script["']\\)/);
+  assert.match(source, /leaflet@1\.9\.4\/dist\/leaflet\.js/);
 });
