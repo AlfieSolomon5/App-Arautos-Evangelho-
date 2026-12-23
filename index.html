@@ -3336,8 +3336,11 @@ async function loadDailySaint(force = false) {
     const response = await fetch(DAILY_SAINT_URL + "?date=" + encodeURIComponent(today), {
       method: "GET", headers: { "Accept": "application/json" }, cache: "no-store"
     });
+    if (!response.ok) {
+      throw new Error("O serviço do calendário respondeu com o código " + response.status + ".");
+    }
     const data = await response.json();
-    if (!response.ok || !data || data.date !== today) {
+    if (!data || data.date !== today) {
       throw new Error(data && data.error ? data.error : "Não foi possível confirmar a data.");
     }
 
