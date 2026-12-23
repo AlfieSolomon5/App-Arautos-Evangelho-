@@ -164,3 +164,9 @@ test("todos os módulos JavaScript estão ligados ao HTML e à cache essencial",
     assert.ok(cachedFiles.includes(script), script + " deve estar na cache essencial da PWA");
   });
 });
+
+
+test("o runtime Node está limitado à versão principal validada no CI", () => {
+  const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+  assert.equal(packageJson.engines.node, ">=22 <23");
+});
