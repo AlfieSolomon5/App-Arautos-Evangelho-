@@ -170,3 +170,15 @@ test("o runtime Node está limitado à versão principal validada no CI", () => 
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
   assert.equal(packageJson.engines.node, ">=22 <23");
 });
+
+
+test("o calendário valida o estado HTTP antes de interpretar o JSON", () => {
+  const start = html.indexOf("async function loadDailySaint(");
+  const end = html.indexOf("\n}\n", start);
+  assert.ok(start >= 0 && end > start, "a função do calendário deve existir");
+  const source = html.slice(start, end);
+  const statusCheck = source.indexOf("if (!response.ok)");
+  const jsonParse = source.indexOf("await response.json()");
+  assert.ok(statusCheck >= 0 && jsonParse > statusCheck,
+    "uma resposta HTTP de erro deve ser tratada antes de tentar interpretar JSON");
+});
