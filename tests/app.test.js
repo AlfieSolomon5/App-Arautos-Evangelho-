@@ -147,6 +147,22 @@ test("o módulo do Terço constrói os passos sem depender do DOM", () => {
   assert.equal(steps[76].kind, "closing");
 });
 
+test("a reflexão mariana diária é fornecida por um módulo independente", () => {
+  const source = fs.readFileSync(path.join(root, "js/mary-path-reflections.js"), "utf8");
+  const window = {};
+  vm.runInNewContext(source, { window, Date });
+  assert.equal(typeof window.getMaryPathReflection, "function");
+
+  const firstDay = window.getMaryPathReflection(new Date(2026, 0, 1));
+  assert.equal(firstDay.reference, "LUCAS 1, 38");
+  assert.equal(firstDay.title, "Um coração disponível");
+  assert.ok(firstDay.dateLabel.length > 0);
+
+  const eighthDay = window.getMaryPathReflection(new Date(2026, 0, 8));
+  assert.equal(eighthDay.reference, "LUCAS 1, 38");
+  assert.equal(eighthDay.title, "Um coração disponível");
+});
+
 test("todos os módulos JavaScript estão ligados ao HTML e à cache essencial", () => {
   const scriptPaths = [...html.matchAll(/<script\b[^>]*src=["'](\/js\/[^"']+\.js)["']/gi)]
     .map((match) => match[1]);
