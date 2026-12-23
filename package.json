@@ -4,7 +4,7 @@
   "private": true,
   "description": "Aplicação PWA Caminho de Maria",
   "engines": {
-    "node": ">=22"
+    "node": ">=22 <23"
   },
   "scripts": {
     "test": "node --test"
