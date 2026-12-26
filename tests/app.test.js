@@ -305,3 +305,21 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.match(source, /Aplicação à vida cristã/);
   assert.match(source, /Misericórdia e perdão/);
 });
+
+
+test("a notificação diária do Evangelho tem preferências próprias e abre a liturgia", () => {
+  assert.match(html, /id="dailyGospelEnabled"/);
+  assert.match(html, /id="dailyGospelTime"/);
+  assert.match(html, /function saveDailyGospelReminder\(\)/);
+  assert.match(html, /daily_gospel_preferences/);
+  assert.match(html, /requestedScreen === "liturgia"/);
+  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  assert.match(sw, /caminho-de-maria-shell-v20/);
+  assert.match(sw, /notificationclick/);
+});
+
+test("a preferência diária do Evangelho não reutiliza o bloqueio diário dos lembretes de oração", () => {
+  assert.match(html, /last_gospel_sent_local_date/);
+  assert.match(html, /dailyGospelTime/);
+  assert.match(html, /DAILY_GOSPEL_REMINDER_KEY/);
+});
