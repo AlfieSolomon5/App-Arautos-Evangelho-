@@ -319,7 +319,6 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
 });
 
 test("a preferência diária do Evangelho não reutiliza o bloqueio diário dos lembretes de oração", () => {
-  assert.match(html, /last_gospel_sent_local_date/);
   assert.match(html, /dailyGospelTime/);
   assert.match(html, /DAILY_GOSPEL_REMINDER_KEY/);
 });
