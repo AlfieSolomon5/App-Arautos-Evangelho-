@@ -271,14 +271,28 @@ test("não existem funções globais duplicadas nos scripts incorporados", () =>
     "cada função global deve ter uma única declaração");
 });
 
-test("o módulo de estudo bíblico disponibiliza estudos estruturados por livros e temas", () => {
+test("o estudo bíblico começa em Génesis e segue a História da Salvação por ordem cronológica", () => {
   const source = fs.readFileSync(path.join(root, "js/bible-study.js"), "utf8");
   const window = {};
   vm.runInNewContext(source, { window, document: {} });
   assert.equal(typeof window.openBibleStudy, "function");
   assert.equal(typeof window.setBibleStudyMode, "function");
   assert.equal(typeof window.initBibleStudy, "function");
-  assert.match(source, /João 2, 1–11/);
+  assert.equal(typeof window.getBibleStudyCurriculum, "function");
+  const stages = window.getBibleStudyCurriculum();
+  assert.equal(stages.length, 8);
+  assert.equal(stages[0].id, "origens");
+  assert.deepEqual(Array.from(stages[0].studyIds), ["creation"]);
+  assert.equal(stages[1].id, "patriarcas");
+  assert.deepEqual(Array.from(stages[1].studyIds), ["abraham"]);
+  assert.deepEqual(Array.from(stages[2].studyIds), ["moses"]);
+  assert.deepEqual(Array.from(stages[3].studyIds), ["psalm23"]);
+  assert.deepEqual(Array.from(stages[4].studyIds), ["isaiah"]);
+  assert.deepEqual(Array.from(stages[5].studyIds), ["cana", "beatitudes", "prodigal", "resurrection"]);
+  assert.deepEqual(Array.from(stages[6].studyIds), []);
+  assert.deepEqual(Array.from(stages[7].studyIds), []);
+  assert.match(source, /Génesis 1, 1–31/);
+  assert.match(source, /Abraão e a promessa de Deus/);
   assert.match(source, /Interpretação na fé católica/);
   assert.match(source, /Aplicação à vida cristã/);
   assert.match(source, /Misericórdia e perdão/);
