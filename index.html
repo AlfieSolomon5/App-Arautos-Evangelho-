@@ -2984,6 +2984,15 @@ select:focus-visible,
         <div class="reminder-actions"><button class="primary-action" type="button" onclick="savePrayerReminder()">GUARDAR PREFERÊNCIAS</button><button class="secondary-action" type="button" onclick="enablePrayerNotifications()">ATIVAR NOTIFICAÇÕES</button></div>
         <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite">Os lembretes estão desligados. As tuas escolhas ficam guardadas neste dispositivo.</p>
       </div>
+      <div class="panel">
+        <p class="eyebrow">PALAVRA DE DEUS</p>
+        <h3>Evangelho da manhã</h3>
+        <p class="muted">Recebe uma notificação diária com a referência do Evangelho da liturgia católica. Ao tocar, abre a Liturgia do Dia na aplicação.</p>
+        <div class="reminder-toggle"><div><strong>Receber o Evangelho do dia</strong><p class="muted" style="margin:4px 0 0;font-size:12px">Uma mensagem serena, todos os dias.</p></div><input id="dailyGospelEnabled" type="checkbox" aria-label="Receber notificação diária do Evangelho"></div>
+        <div class="reminder-field" style="margin-top:14px"><label for="dailyGospelTime">Hora preferida</label><input id="dailyGospelTime" type="time" value="08:00"></div>
+        <div class="reminder-actions"><button class="primary-action" type="button" onclick="saveDailyGospelReminder()">GUARDAR PREFERÊNCIA</button></div>
+        <p class="reminder-status" id="dailyGospelStatus" role="status" aria-live="polite">Desativado. Inicia sessão e ativa primeiro as notificações para receberes a Palavra de Deus pela manhã.</p>
+      </div>
       <div class="panel"><p class="eyebrow">A NOSSA PROMESSA</p><h3>Sem culpa. Sem pressão.</h3>
         <p class="muted">Enviamos apenas o lembrete que escolheste. Não há alertas de recuperação, mensagens de insistência ou avisos por não teres rezado.</p>
         <p class="muted" style="font-size:11px">No iPhone, adiciona primeiro esta aplicação ao ecrã principal através do Safari e abre-a pelo novo ícone. Inicia sessão e permite as notificações neste dispositivo para receber os lembretes mesmo com a aplicação fechada.</p>
@@ -4144,6 +4153,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     setTimeout(() => {
       loadRemoteIntentions();
       loadRemotePrayerReminder();
+      loadRemoteDailyGospelReminder();
     }, 0);
   } else {
     renderIntentions();
@@ -4468,6 +4478,83 @@ async function savePrayerReminder(){
   }
   return true;
 }
+const DAILY_GOSPEL_REMINDER_KEY="caminhoMariaDailyGospelReminderV1";
+function readDailyGospelReminder(){
+  try{return JSON.parse(localStorage.getItem(DAILY_GOSPEL_REMINDER_KEY)||"null")||{enabled:false,time:"08:00"};}
+  catch(_){return {enabled:false,time:"08:00"};}
+}
+function renderDailyGospelReminder(){
+  const s=readDailyGospelReminder();
+  const enabled=document.getElementById("dailyGospelEnabled");
+  const time=document.getElementById("dailyGospelTime");
+  if(!enabled||!time)return;
+  enabled.checked=!!s.enabled;
+  time.value=s.time||"08:00";
+  updateDailyGospelStatus();
+}
+function updateDailyGospelStatus(message){
+  const el=document.getElementById("dailyGospelStatus");
+  if(!el)return;
+  const s=readDailyGospelReminder();
+  el.textContent=message||(s.enabled
+    ?"Preferência guardada. O Evangelho será enviado diariamente por volta das "+s.time+"."
+    :"Desativado. Podes ativar esta notificação quando quiseres.");
+}
+async function loadRemoteDailyGospelReminder(){
+  if(!currentUser)return false;
+  const {data,error}=await supabaseClient.from("daily_gospel_preferences")
+    .select("enabled,reminder_time,timezone")
+    .eq("user_id",currentUser.id).maybeSingle();
+  if(error){console.warn("Não foi possível carregar a preferência do Evangelho diário.",error);return false;}
+  const saved=data
+    ?{enabled:!!data.enabled,time:String(data.reminder_time||"08:00").slice(0,5)}
+    :{enabled:false,time:"08:00"};
+  localStorage.setItem(DAILY_GOSPEL_REMINDER_KEY,JSON.stringify(saved));
+  renderDailyGospelReminder();
+  return true;
+}
+async function saveDailyGospelReminder(){
+  if(!currentUser){
+    updateDailyGospelStatus("Inicia sessão na tua conta para guardar esta preferência e receber a notificação.");
+    return false;
+  }
+  const enabled=document.getElementById("dailyGospelEnabled").checked;
+  const time=document.getElementById("dailyGospelTime").value||"08:00";
+  try{
+    if(enabled){
+      if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)||Notification.permission!=="granted"){
+        updateDailyGospelStatus("Ativa primeiro as notificações neste dispositivo através do botão ATIVAR NOTIFICAÇÕES acima.");
+        return false;
+      }
+      const registration=await navigator.serviceWorker.ready;
+      const subscription=await registration.pushManager.getSubscription();
+      if(!subscription){
+        updateDailyGospelStatus("Ainda não existe uma subscrição de notificações neste dispositivo. Usa primeiro ATIVAR NOTIFICAÇÕES.");
+        return false;
+      }
+      const {error:registerError}=await supabaseClient.functions.invoke("register-push",{body:{operation:"register",subscription:subscription.toJSON()}});
+      if(registerError)throw registerError;
+    }
+    const {error}=await supabaseClient.from("daily_gospel_preferences").upsert({
+      user_id:currentUser.id,
+      enabled,
+      reminder_time:time,
+      timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Lisbon",
+      updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(error)throw error;
+    const saved={enabled,time};
+    localStorage.setItem(DAILY_GOSPEL_REMINDER_KEY,JSON.stringify(saved));
+    updateDailyGospelStatus(enabled
+      ?"Preferência guardada. O Evangelho será enviado diariamente por volta das "+time+"."
+      :"Notificação diária desativada.");
+    return true;
+  }catch(error){
+    console.warn("Não foi possível guardar a preferência do Evangelho diário.",error);
+    updateDailyGospelStatus("Não foi possível guardar a preferência na tua conta. Verifica a ligação e tenta novamente.");
+    return false;
+  }
+}
 const PRAYER_VAPID_PUBLIC_KEY="BPRmIrIKiBks4VPbUasVyTRM4Mv18YnrAgMugTfMvkipMLu-nIIFZB_sCVkLxe0OWlp4hFH3xquwuNd4XPNRCk4";
 function prayerBase64UrlToBytes(value){
   const padding="=".repeat((4-value.length%4)%4);
@@ -4540,9 +4627,13 @@ async function initializeApp() {
   if (currentUser) {
     await loadRemoteIntentions();
     await loadRemotePrayerReminder();
+    await loadRemoteDailyGospelReminder();
   } else {
+    renderDailyGospelReminder();
     renderIntentions();
   }
+  const requestedScreen = new URLSearchParams(location.search).get("screen");
+  if (requestedScreen === "liturgia") showScreen("liturgia", { remember: false });
 }
 
 initializeApp();
