@@ -312,9 +312,11 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /id="dailyGospelTime"/);
   assert.match(html, /function saveDailyGospelReminder\(\)/);
   assert.match(html, /daily_gospel_preferences/);
+  assert.match(html, /pushManager\\.subscribe/);
+  assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\\(PRAYER_VAPID_PUBLIC_KEY\\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v20/);
+  assert.match(sw, /caminho-de-maria-shell-v21/);
   assert.match(sw, /notificationclick/);
 });
 
