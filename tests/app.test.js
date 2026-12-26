@@ -189,6 +189,7 @@ test("todos os módulos JavaScript estão ligados ao HTML e à cache essencial",
   scriptPaths.forEach((script) => {
     assert.ok(cachedFiles.includes(script), script + " deve estar na cache essencial da PWA");
   });
+  assert.ok(cachedFiles.includes("/js/bible-study.js"), "o estudo bíblico deve estar na cache essencial da PWA");
 });
 
 
