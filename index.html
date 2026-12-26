@@ -4526,11 +4526,19 @@ async function saveDailyGospelReminder(){
         updateDailyGospelStatus("Ativa primeiro as notificações neste dispositivo através do botão ATIVAR NOTIFICAÇÕES acima.");
         return false;
       }
-      const registration=await navigator.serviceWorker.ready;
-      const subscription=await registration.pushManager.getSubscription();
-      if(!subscription){
-        updateDailyGospelStatus("Ainda não existe uma subscrição de notificações neste dispositivo. Usa primeiro ATIVAR NOTIFICAÇÕES.");
+      const appleDevice=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+      const installed=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+      if(appleDevice&&!installed){
+        updateDailyGospelStatus("No iPhone ou iPad, abre o Caminho de Maria pelo ícone instalado no ecrã principal para ativar esta notificação.");
         return false;
+      }
+      const registration=await navigator.serviceWorker.ready;
+      let subscription=await registration.pushManager.getSubscription();
+      if(!subscription){
+        subscription=await registration.pushManager.subscribe({
+          userVisibleOnly:true,
+          applicationServerKey:prayerBase64UrlToBytes(PRAYER_VAPID_PUBLIC_KEY)
+        });
       }
       const {error:registerError}=await supabaseClient.functions.invoke("register-push",{body:{operation:"register",subscription:subscription.toJSON()}});
       if(registerError)throw registerError;
