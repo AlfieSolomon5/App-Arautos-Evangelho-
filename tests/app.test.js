@@ -292,7 +292,7 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.deepEqual(Array.from(stages[6].studyIds), []);
   assert.deepEqual(Array.from(stages[7].studyIds), []);
   for (const id of ["creation", "eden", "fall", "cain", "noah", "babel"]) {
-    assert.ok(source.includes('id:"' + id + '"'), "o percurso inicial deve conter o estudo " + id);
+    assert.ok(source.includes('id:"' + id + '"') || source.includes('"id":"' + id + '"'), "o percurso inicial deve conter o estudo " + id);
   }
   assert.match(source, /Catecismo da Igreja Católica/);
   assert.match(source, /Perguntas de compreensão/);
