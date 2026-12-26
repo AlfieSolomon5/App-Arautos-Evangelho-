@@ -2181,10 +2181,15 @@ select:focus-visible,
     .bible-feature{background:linear-gradient(145deg,rgba(177,139,74,.15),rgba(255,255,255,.025));border:1px solid rgba(177,139,74,.34);border-radius:var(--radius-card,20px);padding:22px;margin:20px 0;box-shadow:var(--shadow-card,0 12px 30px rgba(0,0,0,.12))}
     .bible-feature h3{font-family:var(--font-display,Georgia,serif);font-size:clamp(1.45rem,5vw,1.9rem);margin:8px 0 4px}
     .bible-reference{color:var(--gold,#c5a66a);font-weight:650;margin:0 0 12px}
-    .bible-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:14px;background:var(--surface-strong,rgba(255,255,255,.075));margin:22px 0 16px}
-    .bible-mode{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:650}
+    .bible-mode-switch{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:8px;padding:5px;border-radius:14px;background:var(--surface-strong,rgba(255,255,255,.075));margin:22px 0 16px}
+    .bible-mode{min-height:44px;padding:7px 8px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;line-height:1.25;font-weight:650}
     .bible-mode.active{background:var(--surface,#fff);color:var(--text,#182033);box-shadow:0 2px 9px rgba(0,0,0,.12)}
     .bible-browse{display:grid;gap:10px}
+    .bible-path-intro{margin:0 2px 6px;color:var(--muted);font-size:.9rem;line-height:1.6}
+    .bible-stage{display:grid;gap:9px;padding:14px 0;border-bottom:1px solid var(--border,rgba(255,255,255,.1))}
+    .bible-stage:last-child{border-bottom:0}
+    .bible-stage-description{margin:0 2px 3px;color:var(--muted);font-size:.88rem;line-height:1.55}
+    .bible-stage-pending{margin:0 2px;padding:11px 13px;border:1px dashed var(--border,rgba(255,255,255,.16));border-radius:12px;color:var(--muted);font-size:.84rem;line-height:1.5}
     .bible-group-title{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 2px}
     .bible-study-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:15px 16px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:15px;background:var(--surface,rgba(255,255,255,.04));color:var(--text,inherit);font:inherit}
     .bible-study-option strong,.bible-study-option small{display:block}.bible-study-option small{color:var(--muted);margin-top:4px;line-height:1.4}
@@ -2990,17 +2995,17 @@ select:focus-visible,
       <div class="screen-heading">
         <p class="eyebrow">SAGRADA ESCRITURA</p>
         <h2 id="bibleStudyTitle">Estudo Bíblico</h2>
-        <p class="muted">Conhecer a Palavra de Deus, compreender a sua mensagem e deixá-la iluminar a vida.</p>
+        <p class="muted">Um percurso progressivo pela História da Salvação, desde a criação até à plenitude em Cristo.</p>
       </div>
       <article class="bible-feature" aria-labelledby="bibleFeaturedTitle">
-        <p class="eyebrow">PASSAGEM EM DESTAQUE</p>
-        <h3 id="bibleFeaturedTitle">As Bodas de Caná</h3>
-        <p class="bible-reference">João 2, 1–11</p>
-        <p>Maria percebe a necessidade dos outros e apresenta-a a Jesus. Em Caná, os discípulos começam a reconhecer a glória de Cristo e a acreditar nele.</p>
-        <button type="button" class="primary-action" onclick="openBibleStudy('cana')">COMEÇAR ESTE ESTUDO <span aria-hidden="true">→</span></button>
+        <p class="eyebrow">PRIMEIRO ESTUDO · GÉNESIS</p>
+        <h3 id="bibleFeaturedTitle">A criação e a dignidade humana</h3>
+        <p class="bible-reference">Génesis 1, 1–31; 2, 1–4</p>
+        <p>Começamos pelas origens: Deus cria por amor, confia a criação à humanidade e revela a dignidade de cada pessoa, criada à sua imagem e semelhança.</p>
+        <button type="button" class="primary-action" onclick="openBibleStudy('creation')">COMEÇAR PELO PRINCÍPIO <span aria-hidden="true">→</span></button>
       </article>
       <div class="bible-mode-switch" role="group" aria-label="Forma de explorar os estudos">
-        <button type="button" class="bible-mode active" data-bible-mode="books" aria-pressed="true" onclick="setBibleStudyMode('books')">Por livros</button>
+        <button type="button" class="bible-mode active" data-bible-mode="chronological" aria-pressed="true" onclick="setBibleStudyMode('chronological')">Percurso cronológico</button>
         <button type="button" class="bible-mode" data-bible-mode="themes" aria-pressed="false" onclick="setBibleStudyMode('themes')">Por temas</button>
       </div>
       <div id="bibleStudyBrowse" class="bible-browse" aria-live="polite"></div>
