@@ -282,7 +282,7 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   const stages = window.getBibleStudyCurriculum();
   assert.equal(stages.length, 8);
   assert.equal(stages[0].id, "origens");
-  assert.deepEqual(Array.from(stages[0].studyIds), ["creation"]);
+  assert.deepEqual(Array.from(stages[0].studyIds), ["creation", "eden", "fall", "cain", "noah", "babel"]);
   assert.equal(stages[1].id, "patriarcas");
   assert.deepEqual(Array.from(stages[1].studyIds), ["abraham"]);
   assert.deepEqual(Array.from(stages[2].studyIds), ["moses"]);
@@ -291,6 +291,14 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.deepEqual(Array.from(stages[5].studyIds), ["cana", "beatitudes", "prodigal", "resurrection"]);
   assert.deepEqual(Array.from(stages[6].studyIds), []);
   assert.deepEqual(Array.from(stages[7].studyIds), []);
+  for (const id of ["creation", "eden", "fall", "cain", "noah", "babel"]) {
+    assert.ok(source.includes('id:"' + id + '"'), "o percurso inicial deve conter o estudo " + id);
+  }
+  assert.match(source, /Catecismo da Igreja Católica/);
+  assert.match(source, /Perguntas de compreensão/);
+  assert.match(source, /Génesis 3, 15/);
+  assert.match(source, /Génesis 9, 12–13/);
+  assert.match(source, /Actos 2, 1–11/);
   assert.match(source, /Génesis 1, 1–31/);
   assert.match(source, /Abraão e a promessa de Deus/);
   assert.match(source, /Interpretação na fé católica/);
