@@ -269,3 +269,16 @@ test("não existem funções globais duplicadas nos scripts incorporados", () =>
   assert.deepEqual([...new Set(duplicates)], [],
     "cada função global deve ter uma única declaração");
 });
+
+test("o módulo de estudo bíblico disponibiliza estudos estruturados por livros e temas", () => {
+  const source = fs.readFileSync(path.join(root, "js/bible-study.js"), "utf8");
+  const window = {};
+  vm.runInNewContext(source, { window, document: {} });
+  assert.equal(typeof window.openBibleStudy, "function");
+  assert.equal(typeof window.setBibleStudyMode, "function");
+  assert.equal(typeof window.initBibleStudy, "function");
+  assert.match(source, /João 2, 1–11/);
+  assert.match(source, /Interpretação na fé católica/);
+  assert.match(source, /Aplicação à vida cristã/);
+  assert.match(source, /Misericórdia e perdão/);
+});
