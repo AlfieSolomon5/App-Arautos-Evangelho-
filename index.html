@@ -1661,6 +1661,9 @@ button, a, input, textarea, select {
 .reminder-toggle input{width:20px;height:20px}
 .reminder-status{margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
 .reminder-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.reminder-status.is-confirmed,.reminder-status.is-warning{padding:12px 14px;border-radius:10px;border:1px solid;font-size:14px;font-weight:600}
+.reminder-status.is-confirmed{color:#d9f2d0;border-color:#6f9e63;background:rgba(111,158,99,.18)}
+.reminder-status.is-warning{color:#f6e2b0;border-color:#c59a3d;background:rgba(197,154,61,.16)}
 @media(max-width:420px){.reminder-grid{grid-template-columns:1fr}}
   
 
@@ -2981,7 +2984,7 @@ select:focus-visible,
         <fieldset class="reminder-days"><legend>Dias em que desejas ser lembrado</legend>
           <label class="reminder-day"><input type="checkbox" value="1" checked> Seg</label><label class="reminder-day"><input type="checkbox" value="2" checked> Ter</label><label class="reminder-day"><input type="checkbox" value="3" checked> Qua</label><label class="reminder-day"><input type="checkbox" value="4" checked> Qui</label><label class="reminder-day"><input type="checkbox" value="5" checked> Sex</label><label class="reminder-day"><input type="checkbox" value="6" checked> Sáb</label><label class="reminder-day"><input type="checkbox" value="0" checked> Dom</label>
         </fieldset>
-        <div class="reminder-actions"><button class="primary-action" type="button" onclick="savePrayerReminder()">GUARDAR PREFERÊNCIAS</button><button class="secondary-action" type="button" onclick="enablePrayerNotifications()">ATIVAR NOTIFICAÇÕES</button></div>
+        <div class="reminder-actions"><button class="primary-action" type="button" onclick="confirmReminder(this,'prayer')">GUARDAR PREFERÊNCIAS</button><button class="secondary-action" type="button" onclick="enablePrayerNotifications()">ATIVAR NOTIFICAÇÕES</button></div>
         <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite">Os lembretes estão desligados. As tuas escolhas ficam guardadas neste dispositivo.</p>
       </div>
       <div class="panel">
@@ -2990,7 +2993,7 @@ select:focus-visible,
         <p class="muted">Recebe uma notificação diária com a referência do Evangelho da liturgia católica. Ao tocar, abre a Liturgia do Dia na aplicação.</p>
         <div class="reminder-toggle"><div><strong>Receber o Evangelho do dia</strong><p class="muted" style="margin:4px 0 0;font-size:12px">Uma mensagem serena, todos os dias.</p></div><input id="dailyGospelEnabled" type="checkbox" aria-label="Receber notificação diária do Evangelho"></div>
         <div class="reminder-field" style="margin-top:14px"><label for="dailyGospelTime">Hora preferida</label><input id="dailyGospelTime" type="time" value="08:00"></div>
-        <div class="reminder-actions"><button class="primary-action" type="button" onclick="saveDailyGospelReminder()">GUARDAR PREFERÊNCIA</button></div>
+        <div class="reminder-actions"><button class="primary-action" type="button" onclick="confirmReminder(this,'gospel')">GUARDAR PREFERÊNCIA</button></div>
         <p class="reminder-status" id="dailyGospelStatus" role="status" aria-live="polite">Desativado. Inicia sessão e ativa primeiro as notificações para receberes a Palavra de Deus pela manhã.</p>
       </div>
       <div class="panel"><p class="eyebrow">A NOSSA PROMESSA</p><h3>Sem culpa. Sem pressão.</h3>
@@ -4423,7 +4426,7 @@ function renderPrayerReminder(){
   document.querySelectorAll(".reminder-days input").forEach(x=>x.checked=s.days.includes(Number(x.value)));updatePrayerReminderStatus();
 }
 function updatePrayerReminderStatus(message){
-  const el=document.getElementById("reminderStatus");if(!el)return;const s=readPrayerReminder();
+  const el=document.getElementById("reminderStatus");if(!el)return;el.classList.remove("is-confirmed","is-warning");const s=readPrayerReminder();
   el.textContent=message||(s.enabled?"Lembrete preparado para "+s.time+". Só será enviado nos dias escolhidos e nunca será repetido no mesmo dia.":"Os lembretes estão desligados. As tuas escolhas ficam guardadas neste dispositivo.");
 }
 function getPrayerReminderFormState(){
@@ -4504,7 +4507,7 @@ function renderDailyGospelReminder(){
 }
 function updateDailyGospelStatus(message){
   const el=document.getElementById("dailyGospelStatus");
-  if(!el)return;
+  if(!el)return;el.classList.remove("is-confirmed","is-warning");
   const s=readDailyGospelReminder();
   el.textContent=message||(s.enabled
     ?"Preferência guardada. O Evangelho será enviado diariamente por volta das "+s.time+"."
@@ -4613,6 +4616,35 @@ function restoreDevicePush(){
       if(!restored)return;
       const saved=readPrayerReminder();saved.pushEnabled=true;localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(saved));
     });
+}
+async function deviceReceivesPush(){
+  try{
+    if(!("serviceWorker" in navigator)||!("Notification" in window)||Notification.permission!=="granted")return false;
+    const registration=await navigator.serviceWorker.getRegistration();
+    return !!(registration&&await registration.pushManager.getSubscription());
+  }catch(_){return false;}
+}
+// Guardar e mostrar, bem à vista, se este aparelho vai mesmo receber a notificação.
+async function confirmReminder(button,kind){
+  const gospel=kind==="gospel";
+  const status=document.getElementById(gospel?"dailyGospelStatus":"reminderStatus");
+  const update=gospel?updateDailyGospelStatus:updatePrayerReminderStatus;
+  const label=button.textContent;
+  button.disabled=true;button.textContent="A GUARDAR…";status.classList.remove("is-confirmed","is-warning");
+  let saved=false;
+  try{
+    saved=await (gospel?saveDailyGospelReminder():savePrayerReminder());
+    if(saved){
+      const s=gospel?readDailyGospelReminder():readPrayerReminder();
+      if(!s.enabled){update("✓ Guardado. Esta notificação está desligada.");}
+      else if(currentUser&&await deviceReceivesPush()){update("✓ Notificação ativa neste aparelho, às "+s.time+".");}
+      else{saved=false;update(currentUser?"Guardado, mas este aparelho ainda não recebe notificações. Carrega em ATIVAR NOTIFICAÇÕES.":"Guardado só neste aparelho. Inicia sessão e ativa as notificações para as receberes.");}
+    }
+  }finally{
+    button.disabled=false;button.textContent=label;
+    status.classList.add(saved?"is-confirmed":"is-warning");
+    status.scrollIntoView({block:"center",behavior:"smooth"});
+  }
 }
 function checkPrayerReminder(){
   const s=readPrayerReminder();if(s.pushEnabled||!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
