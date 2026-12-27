@@ -1,4 +1,4 @@
-const CACHE_NAME = "caminho-de-maria-shell-v22";
+const CACHE_NAME = "caminho-de-maria-shell-v23";
 const CORE_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/js/date-utils.js", "/js/spiritual-content.js", "/js/rosary-builder.js", "/js/mary-path-reflections.js", "/js/sanctuary-moments.js", "/js/bible-study.js"];
 const OPTIONAL_SHELL = ["/icons/apple-touch-icon.png", "/icons/C8CD4F5F-C6F7-4767-BFED-17647E2EC7BD.png", "/icons/maria-emblema.png"];
 
@@ -70,8 +70,8 @@ self.addEventListener("push", event => {
   const title = payload.title || "Caminho de Maria";
   const options = {
     body: payload.body || "Se te for possível, reserva um instante de oração. Sem pressa.",
-    icon: "/icons/apple-touch-icon.png?v=5",
-    badge: "/icons/apple-touch-icon.png?v=5",
+    icon: "/icons/apple-touch-icon.png?v=6",
+    badge: "/icons/apple-touch-icon.png?v=6",
     tag: payload.tag || "caminho-maria-prayer",
     renotify: false,
     data: { url: payload.url || "/" }
