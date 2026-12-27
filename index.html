@@ -3244,7 +3244,8 @@ function renderChurchResults(churches,lat,lon){
 }
 
 </script>
-  <script src="/js/date-utils.js"></script>
+  <script src="/js/push-session.js"></script>
+<script src="/js/date-utils.js"></script>
   <script src="/js/spiritual-content.js"></script>
   <script src="/js/rosary-builder.js"></script>
   <script src="/js/mary-path-reflections.js"></script>
@@ -4122,6 +4123,11 @@ function updateAccountInterface() {
 
 
 async function signOutUser() {
+  // Tem de ser antes de terminar a sessão: o servidor só remove o registo do próprio utilizador.
+  if (currentUser) {
+    await PushSession.detach({ client: supabaseClient, serviceWorker: navigator.serviceWorker, storage: localStorage, userId: currentUser.id });
+  }
+
   const { error } = await supabaseClient.auth.signOut();
 
   if (error) {
@@ -4131,6 +4137,9 @@ async function signOutUser() {
 
   currentUser = null;
   remoteIntentions = [];
+  PushSession.clearAccountPreferences(localStorage);
+  renderPrayerReminder();
+  renderDailyGospelReminder();
 
   updateAccountInterface();
   renderIntentions();
@@ -4154,6 +4163,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
       loadRemoteIntentions();
       loadRemotePrayerReminder();
       loadRemoteDailyGospelReminder();
+      restoreDevicePush();
     }, 0);
   } else {
     renderIntentions();
@@ -4596,6 +4606,14 @@ async function enablePrayerNotifications(){
     updatePrayerReminderStatus("Notificações ativadas neste dispositivo. Os lembretes seguirão a hora e os dias escolhidos, sem insistência.");
   }catch(error){console.warn("Não foi possível ativar as notificações push.",error);updatePrayerReminderStatus("Não foi possível concluir a ativação das notificações. Confirma a ligação à internet e tenta novamente.");}
 }
+function restoreDevicePush(){
+  if(!currentUser||!("Notification" in window))return;
+  PushSession.restore({client:supabaseClient,serviceWorker:navigator.serviceWorker,storage:localStorage,userId:currentUser.id,permission:Notification.permission,applicationServerKey:prayerBase64UrlToBytes(PRAYER_VAPID_PUBLIC_KEY)})
+    .then(restored=>{
+      if(!restored)return;
+      const saved=readPrayerReminder();saved.pushEnabled=true;localStorage.setItem(PRAYER_REMINDER_KEY,JSON.stringify(saved));
+    });
+}
 function checkPrayerReminder(){
   const s=readPrayerReminder();if(s.pushEnabled||!s.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
   const n=new Date(),day=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
@@ -4636,6 +4654,7 @@ async function initializeApp() {
     await loadRemoteIntentions();
     await loadRemotePrayerReminder();
     await loadRemoteDailyGospelReminder();
+    restoreDevicePush();
   } else {
     renderDailyGospelReminder();
     renderIntentions();
