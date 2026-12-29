@@ -271,6 +271,17 @@ test("a liturgia valida a resposta HTTP antes de interpretar o JSON", () => {
     "uma resposta HTTP de erro deve ser tratada antes de tentar interpretar JSON");
 });
 
+test("o leitor da biblioteca oferece controlos de tamanho de texto persistentes", () => {
+  const source = fs.readFileSync(path.join(root, "js/digital-library.js"), "utf8");
+  assert.match(html, /id="digitalBookTextSmaller"/);
+  assert.match(html, /id="digitalBookTextLarger"/);
+  assert.match(html, /id="digitalBookTextReset"/);
+  assert.match(source, /cm-library-reading-size/);
+  assert.match(source, /MIN_READING_SIZE/);
+  assert.match(source, /MAX_READING_SIZE/);
+  assert.match(source, /setReadingSize\(getReadingSize\(\) \+ READING_SIZE_STEP\)/);
+});
+
 test("a biblioteca Leaflet só é carregada quando o mapa é solicitado", () => {
   assert.doesNotMatch(html, /<script\b[^>]*src=["'][^"']*leaflet/i,
     "Leaflet não deve bloquear o arranque da aplicação");
