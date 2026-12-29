@@ -51,6 +51,12 @@ test("a interface adapta a navegação a telemóvel, tablet e computador", () =>
   assert.match(html, /\.library-reading-layout\s*\{[\s\S]*?grid-template-columns/);
 });
 
+test("a barra lateral de computador mantém o cabeçalho alinhado e identificável", () => {
+  assert.match(html, /@media \(min-width: 1024px\)\s*\{[\s\S]*?\.app-header\s*\{\s*margin-left:\s*0;\s*width:\s*auto;/);
+  assert.match(html, /\.bottom-nav::before\s*\{[\s\S]*?content:\s*"CAMINHO DE MARIA"/);
+  assert.match(html, /\.bottom-nav::after\s*\{[\s\S]*?content:\s*"AD IESUM PER MARIAM"/);
+});
+
 test("o manifesto PWA é JSON válido e mantém modo standalone", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.display, "standalone");
