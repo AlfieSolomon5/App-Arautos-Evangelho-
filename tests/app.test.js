@@ -285,7 +285,7 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.deepEqual(Array.from(stages[0].studyIds), ["creation", "eden", "fall", "cain", "noah", "babel"]);
   assert.equal(stages[1].id, "patriarcas");
   assert.deepEqual(Array.from(stages[1].studyIds), ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]);
-  assert.deepEqual(Array.from(stages[2].studyIds), ["moses"]);
+  assert.deepEqual(Array.from(stages[2].studyIds), ["moses", "moses-call", "moses-pharaoh", "passover", "sea-crossing", "wilderness-manna", "sinai-covenant", "golden-calf"]);
   assert.deepEqual(Array.from(stages[3].studyIds), ["psalm23"]);
   assert.deepEqual(Array.from(stages[4].studyIds), ["isaiah"]);
   assert.deepEqual(Array.from(stages[5].studyIds), ["cana", "beatitudes", "prodigal", "resurrection"]);
@@ -307,6 +307,19 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.match(source, /Isaac: receber e transmitir a promessa/);
   assert.match(source, /Jacob: conflito, conversão e bênção/);
   assert.match(source, /José do Egipto: sofrimento, providência e reconciliação/);
+  for (const title of ["A opressão no Egipto e o clamor do povo","A vocação de Moisés e o nome de Deus","Moisés diante do faraó: confronto e libertação","A Páscoa: memória da libertação","A passagem pelo mar e o cântico de libertação","No deserto: o maná, a água e a confiança diária","O Sinai: a aliança e os Dez Mandamentos","O bezerro de ouro e a renovação da aliança"]) {
+    assert.ok(source.includes(title), "a etapa do Êxodo deve conter " + title);
+  }
+  for (const id of ["moses","moses-call","moses-pharaoh","passover","sea-crossing","wilderness-manna","sinai-covenant","golden-calf"]) {
+    const start = source.indexOf('{"id":"' + id + '"');
+    const next = source.indexOf('{"id":"', start + 5);
+    const lesson = source.slice(start, next < 0 ? source.length : next);
+    assert.match(lesson, /"catechism":/, id + " deve incluir referências ao Catecismo");
+    assert.match(lesson, /"questions":\[/, id + " deve incluir perguntas de compreensão");
+  }
+  assert.match(source, /A datação histórica exacta do Êxodo é objecto de debate académico/);
+  assert.match(source, /não são o preço da libertação/);
+
   for (const id of ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]) {
     assert.ok(source.includes('id:"' + id + '"'), "a etapa dos patriarcas deve conter " + id);
   }
