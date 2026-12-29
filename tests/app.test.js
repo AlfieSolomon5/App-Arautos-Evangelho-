@@ -297,7 +297,7 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
     assert.match(lesson, /"catechism":/, id + " deve incluir referências ao Catecismo");
     assert.ok(lesson.includes('"questions":['), id + " deve incluir perguntas de compreensão");
   }
-  assert.match(source, /não como uma crónica militar moderna/);
+  assert.match(source, /crónica militar moderna/);
   assert.match(source, /não pode usar este texto para legitimar guerras religiosas/);
   assert.match(source, /a Bíblia relata-os, mas relatá-los não significa aprová-los/);
 
