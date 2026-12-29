@@ -361,11 +361,38 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v28/);
+  assert.match(sw, /caminho-de-maria-shell-v29/);
   assert.match(sw, /notificationclick/);
 });
 
 test("a preferência diária do Evangelho não reutiliza o bloqueio diário dos lembretes de oração", () => {
   assert.match(html, /dailyGospelTime/);
   assert.match(html, /DAILY_GOSPEL_REMINDER_KEY/);
+});
+
+test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exportar EPUB e PDF", () => {
+  const source = fs.readFileSync(path.join(root, "js/digital-library.js"), "utf8");
+  const window = {};
+  vm.runInNewContext(source, { window, document: {} });
+  assert.equal(typeof window.initDigitalLibrary, "function");
+  assert.equal(typeof window.openDigitalBook, "function");
+  const books = window.getDigitalLibraryBooks();
+  assert.equal(books.length, 1);
+  assert.equal(books[0].id, "joao-cla-dias");
+  assert.equal(books[0].title, "Mons. João Scognamiglio Clá Dias");
+  assert.ok(books[0].chapters.length >= 10, "o eBook deve incluir capítulos, cronologia e fontes");
+  assert.ok(books[0].chapters.every(chapter => chapter.paragraphs.length >= 2),
+    "cada capítulo deve conter texto desenvolvido");
+  const fullText = books[0].chapters.flatMap(chapter => chapter.paragraphs).join(" ");
+  assert.match(fullText, /22 de Fevereiro de 2001/);
+  assert.match(fullText, /visita apostólica/);
+  assert.match(fullText, /27 de Novembro de 2026/);
+  assert.match(fullText, /não foi cofundador dos Arautos/);
+  assert.match(source, /application\/epub\+zip/);
+  assert.match(source, /window\.print\(\)/);
+  assert.match(source, /cm-library-progress-/);
+  assert.match(html, /id="biblioteca"/);
+  assert.match(html, /digital-library\.js/);
+  assert.match(html, /DESCARREGAR EPUB/);
+  assert.match(html, /GUARDAR EM PDF/);
 });
