@@ -2229,6 +2229,9 @@ select:focus-visible,
     .library-toc{display:grid;gap:5px;max-height:65vh;overflow:auto;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
     .library-toc-item{border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left;padding:10px;font:inherit;font-size:.84rem;line-height:1.45}
     .library-toc-item.active{background:rgba(197,166,106,.13);color:var(--gold-light)}
+    .library-favorite-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin:-8px 0 16px;padding:8px 13px;border:1px solid var(--border);border-radius:10px;background:rgba(197,166,106,.08);color:var(--gold-light);font:inherit;font-size:.88rem;font-weight:650;cursor:pointer}
+    .library-favorite-button[aria-pressed="true"]{background:rgba(197,166,106,.18);border-color:var(--gold)}
+    .library-favorite-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
     .library-reading-panel{min-width:0;padding:clamp(17px,3vw,28px);border:1px solid var(--border);border-radius:18px;background:var(--surface)}
     .library-reading-panel h3{font-family:var(--font-display,Georgia,serif);font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;margin:0 0 20px;color:var(--gold-light)}
     .library-reading-content p{font-size:1rem;line-height:1.85;margin:0 0 1.2em;text-align:left;overflow-wrap:anywhere}
