@@ -67,14 +67,14 @@ test("o ecrã inicial separa caminhos de oração de formação e leitura", () =
 });
 
 test("a navegação sincroniza o histórico interno com o botão voltar do navegador", () => {
-  const appScript = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(match => !/\\bsrc\\s*=/.test(match[1]))
+  const appScript = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(match => !/\bsrc\s*=/.test(match[1]))
     .map(match => match[2])
     .find(script => script.includes("function showScreen"));
   assert.ok(appScript, "script principal de navegação encontrado");
-  assert.match(appScript, /window\\.history\\.pushState\\(\\{ screen: id \\}/);
-  assert.match(appScript, /window\\.history\\.back\\(\\)/);
-  assert.match(appScript, /window\\.addEventListener\\("popstate"/);
+  assert.match(appScript, /window\.history\.pushState\(\{ screen: id \}/);
+  assert.match(appScript, /window\.history\.back\(\)/);
+  assert.match(appScript, /window\.addEventListener\("popstate"/);
   assert.match(appScript, /fromPopstate: true/);
   assert.match(appScript, /aria-current/, "a secção activa continua identificada");
 });
