@@ -286,7 +286,21 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.equal(stages[1].id, "patriarcas");
   assert.deepEqual(Array.from(stages[1].studyIds), ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]);
   assert.deepEqual(Array.from(stages[2].studyIds), ["moses", "moses-call", "moses-pharaoh", "passover", "sea-crossing", "wilderness-manna", "sinai-covenant", "golden-calf"]);
-  assert.deepEqual(Array.from(stages[3].studyIds), ["psalm23"]);
+  assert.deepEqual(Array.from(stages[3].studyIds), ["joshua-jordan","jericho","judges-cycle","ruth","samuel-call","saul-monarchy","david-covenant","solomon-temple","psalm23"]);
+  for (const title of ["Josué e a travessia do Jordão","Jericó e os relatos de conquista: ler com rigor","Os Juízes: infidelidade, crise e libertação","Rute: fidelidade, providência e cuidado","Samuel: aprender a escutar a voz de Deus","Saul e o nascimento da monarquia","David: unção, fragilidade e promessa","Salomão, a sabedoria e o Templo"]) {
+    assert.ok(source.includes(title), "a etapa da Terra Prometida deve conter " + title);
+  }
+  for (const id of ["joshua-jordan","jericho","judges-cycle","ruth","samuel-call","saul-monarchy","david-covenant","solomon-temple"]) {
+    const start = source.indexOf('{"id":"' + id + '"');
+    const next = source.indexOf('{"id":"', start + 5);
+    const lesson = source.slice(start, next < 0 ? source.length : next);
+    assert.match(lesson, /"catechism":/, id + " deve incluir referências ao Catecismo");
+    assert.ok(lesson.includes('"questions":['), id + " deve incluir perguntas de compreensão");
+  }
+  assert.match(source, /não como uma crónica militar moderna/);
+  assert.match(source, /não pode usar este texto para legitimar guerras religiosas/);
+  assert.match(source, /a Bíblia relata-os, mas relatá-los não significa aprová-los/);
+
   assert.deepEqual(Array.from(stages[4].studyIds), ["isaiah"]);
   assert.deepEqual(Array.from(stages[5].studyIds), ["cana", "beatitudes", "prodigal", "resurrection"]);
   assert.deepEqual(Array.from(stages[6].studyIds), []);
@@ -347,7 +361,7 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v27/);
+  assert.match(sw, /caminho-de-maria-shell-v28/);
   assert.match(sw, /notificationclick/);
 });
 
