@@ -256,6 +256,26 @@
   }
 
   let currentChapter = 0;
+  const DEFAULT_READING_SIZE = 1.08;
+  const MIN_READING_SIZE = 0.9;
+  const MAX_READING_SIZE = 1.5;
+  const READING_SIZE_STEP = 0.1;
+
+  function getReadingSize() {
+    try {
+      const value = Number(localStorage.getItem("cm-library-reading-size"));
+      return Number.isFinite(value) && value >= MIN_READING_SIZE && value <= MAX_READING_SIZE
+        ? value : DEFAULT_READING_SIZE;
+    } catch (_error) { return DEFAULT_READING_SIZE; }
+  }
+
+  function setReadingSize(value) {
+    const size = Math.max(MIN_READING_SIZE, Math.min(MAX_READING_SIZE, Math.round(value * 100) / 100));
+    const content = document.getElementById("digitalBookContent");
+    if (content) content.style.setProperty("--library-reading-size", size + "rem");
+    try { localStorage.setItem("cm-library-reading-size", String(size)); } catch (_error) {}
+    return size;
+  }
 
   function setStatus(message) {
     const status = document.getElementById("digitalLibraryStatus");
@@ -306,6 +326,7 @@
       toc.appendChild(button);
     });
     renderChapter(getProgress());
+    setReadingSize(getReadingSize());
     const top = document.getElementById("digitalBookChapterTitle");
     if (top) top.focus({ preventScroll: true });
   }
@@ -360,6 +381,12 @@
     if (previous) previous.addEventListener("click", function () { renderChapter(currentChapter - 1); });
     const next = document.getElementById("digitalBookNext");
     if (next) next.addEventListener("click", function () { renderChapter(currentChapter + 1); });
+    const smaller = document.getElementById("digitalBookTextSmaller");
+    if (smaller) smaller.addEventListener("click", function () { setReadingSize(getReadingSize() - READING_SIZE_STEP); });
+    const larger = document.getElementById("digitalBookTextLarger");
+    if (larger) larger.addEventListener("click", function () { setReadingSize(getReadingSize() + READING_SIZE_STEP); });
+    const reset = document.getElementById("digitalBookTextReset");
+    if (reset) reset.addEventListener("click", function () { setReadingSize(DEFAULT_READING_SIZE); });
   }
 
   window.initDigitalLibrary = init;
