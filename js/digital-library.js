@@ -139,6 +139,51 @@
     try { localStorage.setItem("cm-library-progress-" + book.id, String(index)); } catch (_error) {}
   }
 
+  function getFavorites() {
+    try {
+      const stored = JSON.parse(localStorage.getItem("cm-library-favorites-" + book.id) || "[]");
+      return Array.isArray(stored) ? stored.filter(function (index) {
+        return Number.isInteger(index) && index >= 0 && index < book.chapters.length;
+      }) : [];
+    } catch (_error) { return []; }
+  }
+
+  function setFavorites(indices) {
+    const valid = Array.from(new Set(indices)).filter(function (index) {
+      return Number.isInteger(index) && index >= 0 && index < book.chapters.length;
+    }).sort(function (a, b) { return a - b; });
+    try { localStorage.setItem("cm-library-favorites-" + book.id, JSON.stringify(valid)); } catch (_error) {}
+    return valid;
+  }
+
+  function updateFavoriteControls() {
+    const favorites = getFavorites();
+    const favoriteButton = document.getElementById("digitalBookFavorite");
+    if (favoriteButton) {
+      const active = favorites.includes(currentChapter);
+      favoriteButton.textContent = active ? "★ Capítulo favorito" : "☆ Guardar capítulo";
+      favoriteButton.setAttribute("aria-pressed", active ? "true" : "false");
+      favoriteButton.setAttribute("aria-label", active ? "Remover este capítulo dos favoritos" : "Guardar este capítulo nos favoritos");
+    }
+    const toc = document.getElementById("digitalBookToc");
+    if (toc) toc.querySelectorAll("button").forEach(function (button, index) {
+      const chapter = book.chapters[index];
+      const active = favorites.includes(index);
+      button.textContent = (active ? "★ " : "") + (index + 1) + ". " + chapter.title;
+      button.setAttribute("aria-label", "Capítulo " + (index + 1) + ": " + chapter.title + (active ? ", favorito" : ""));
+    });
+  }
+
+  function toggleFavorite() {
+    const favorites = getFavorites();
+    const next = favorites.includes(currentChapter)
+      ? favorites.filter(function (index) { return index !== currentChapter; })
+      : favorites.concat(currentChapter);
+    setFavorites(next);
+    updateFavoriteControls();
+    setStatus(next.includes(currentChapter) ? "Capítulo guardado nos favoritos neste dispositivo." : "Capítulo removido dos favoritos.");
+  }
+
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -307,6 +352,7 @@
     if (previous) previous.disabled = currentChapter === 0;
     if (next) next.disabled = currentChapter === book.chapters.length - 1;
     setProgress(currentChapter);
+    updateFavoriteControls();
   }
 
   function openBook() {
@@ -325,6 +371,16 @@
       button.addEventListener("click", function () { renderChapter(index); });
       toc.appendChild(button);
     });
+    let favoriteButton = document.getElementById("digitalBookFavorite");
+    if (!favoriteButton) {
+      favoriteButton = document.createElement("button");
+      favoriteButton.type = "button";
+      favoriteButton.id = "digitalBookFavorite";
+      favoriteButton.className = "library-favorite-button";
+      favoriteButton.addEventListener("click", toggleFavorite);
+      const chapterTitle = document.getElementById("digitalBookChapterTitle");
+      if (chapterTitle && chapterTitle.parentNode) chapterTitle.parentNode.insertBefore(favoriteButton, chapterTitle.nextSibling);
+    }
     renderChapter(getProgress());
     setReadingSize(getReadingSize());
     const top = document.getElementById("digitalBookChapterTitle");
@@ -391,6 +447,8 @@
 
   window.initDigitalLibrary = init;
   window.openDigitalBook = openBook;
+  window.getDigitalLibraryFavorites = getFavorites;
+  window.setDigitalLibraryFavorites = setFavorites;
   window.getDigitalLibraryBooks = function () {
     return [{ id: book.id, title: book.title, subtitle: book.subtitle, chapters: book.chapters.map(function (chapter) { return { title: chapter.title, paragraphs: chapter.paragraphs.slice() }; }) }];
   };
