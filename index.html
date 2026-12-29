@@ -2205,6 +2205,37 @@ select:focus-visible,
     .bible-source-note{font-size:.82rem;line-height:1.6;color:var(--muted);margin:22px 2px}
     .bible-mode:focus-visible,.bible-study-option:focus-visible,.bible-detail-back:focus-visible{outline:2px solid var(--gold,#c5a66a);outline-offset:3px}
 
+  
+    /* BIBLIOTECA DIGITAL */
+    .library-feature{border-color:rgba(197,166,106,.35)}
+    .library-catalog{display:grid;gap:18px;margin:18px 0}
+    .library-book-card{display:grid;grid-template-columns:minmax(135px, .8fr) 1.2fr;gap:18px;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
+    .library-book-cover{min-height:230px;padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border:1px solid rgba(220,190,126,.7);border-radius:12px;background:radial-gradient(circle at 50% 30%,rgba(197,166,106,.22),transparent 58%),linear-gradient(145deg,#17233e,#0b1224 72%);color:#f4ead5;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+    .library-book-cover span:first-child{font-size:9px;letter-spacing:.16em;color:#d9bd82}
+    .library-book-cover strong{font-family:var(--font-display,Georgia,serif);font-size:1.28rem;line-height:1.25;font-weight:500}
+    .library-book-cover span{font-family:var(--font-display,Georgia,serif);font-size:1rem;color:#e5d7b8}
+    .library-book-cover small{font-size:8px;letter-spacing:.12em;color:#c6b58f}
+    .library-book-details{display:flex;flex-direction:column;justify-content:center;gap:10px}
+    .library-book-details p{line-height:1.65;margin:0}
+    .library-book-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:5px}
+    .library-book-actions .primary-action{width:100%}
+    .library-reader{margin-top:16px}
+    .library-reader-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .library-back-button{border:0;background:transparent;color:var(--gold-light);font:inherit;font-weight:650;padding:9px 0}
+    .library-download-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .library-download-actions button{flex:1;min-width:145px}
+    .library-status,.library-editorial-note{font-size:.82rem;line-height:1.6;color:var(--muted);margin:12px 2px}
+    .library-reading-layout{display:grid;grid-template-columns:minmax(175px,.7fr) minmax(0,1.7fr);gap:16px;margin-top:18px;align-items:start}
+    .library-toc{display:grid;gap:5px;max-height:65vh;overflow:auto;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+    .library-toc-item{border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left;padding:10px;font:inherit;font-size:.84rem;line-height:1.45}
+    .library-toc-item.active{background:rgba(197,166,106,.13);color:var(--gold-light)}
+    .library-reading-panel{min-width:0;padding:clamp(17px,3vw,28px);border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+    .library-reading-panel h3{font-family:var(--font-display,Georgia,serif);font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;margin:0 0 20px;color:var(--gold-light)}
+    .library-reading-content p{font-size:1rem;line-height:1.85;margin:0 0 1.2em;text-align:left;overflow-wrap:anywhere}
+    .library-chapter-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+    .library-chapter-navigation button{min-width:115px}
+    .library-toc-item:focus-visible,.library-back-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+    @media(max-width:640px){.library-book-card{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:12px}.library-book-cover{min-height:190px;padding:15px 9px}.library-book-cover strong{font-size:1.05rem}.library-book-details p{font-size:.88rem}.library-reading-layout{grid-template-columns:1fr}.library-toc{display:flex;max-height:none;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}.library-toc-item{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--border)}.library-reading-content p{font-size:.98rem}.library-download-actions{display:grid;grid-template-columns:1fr 1fr}.library-download-actions button{min-width:0;padding-inline:8px;font-size:.75rem}}
   </style>
 </head>
 
@@ -2371,6 +2402,12 @@ select:focus-visible,
         </button>
 
       </div>
+
+        <button type="button" class="feature wide library-feature" onclick="showScreen('biblioteca')">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5c2.8-1 5.3-.5 7.5 1.4v12c-2.2-1.9-4.7-2.4-7.5-1.4z"/><path d="M19.5 5.5c-2.8-1-5.3-.5-7.5 1.4v12c2.2-1.9 4.7-2.4 7.5-1.4z"/><path d="M12 7v12"/></svg></div>
+          <div><h3>Biblioteca</h3><p>Livros digitais para ler e guardar no teu dispositivo.</p></div>
+          <span class="feature-arrow">↗</span>
+        </button>
 
       <div class="verse">
         <p class="eyebrow">PALAVRA PARA MEDITAR</p>
@@ -3002,6 +3039,41 @@ select:focus-visible,
       </div>
     </section>
 
+    <!-- BIBLIOTECA DIGITAL -->
+    <section class="screen" id="biblioteca" aria-labelledby="digitalLibraryTitle">
+      <div class="screen-heading">
+        <p class="eyebrow">LEITURA E FORMAÇÃO</p>
+        <h2 id="digitalLibraryTitle">Biblioteca</h2>
+        <p class="muted">Livros digitais para aprofundar a fé, conhecer a história da Igreja e continuar a aprender.</p>
+      </div>
+      <div id="digitalBookCatalog" class="library-catalog">
+        <p class="muted">A preparar a biblioteca…</p>
+      </div>
+      <div id="digitalBookReader" class="library-reader" hidden>
+        <div class="library-reader-toolbar">
+          <button type="button" class="library-back-button" id="digitalBookBackToCatalog">← Biblioteca</button>
+          <span id="digitalBookProgress" class="muted" aria-live="polite">Capítulo 1</span>
+        </div>
+        <div class="library-download-actions">
+          <button type="button" class="secondary-action" id="digitalBookDownloadEpub">DESCARREGAR EPUB</button>
+          <button type="button" class="secondary-action" id="digitalBookDownloadPdf">GUARDAR EM PDF</button>
+        </div>
+        <p id="digitalLibraryStatus" class="library-status" role="status" aria-live="polite">A tua leitura fica guardada neste dispositivo.</p>
+        <div class="library-reading-layout">
+          <nav id="digitalBookToc" class="library-toc" aria-label="Índice do livro"></nav>
+          <article class="library-reading-panel">
+            <h3 id="digitalBookChapterTitle" tabindex="-1">Capítulo</h3>
+            <div id="digitalBookContent" class="library-reading-content"></div>
+            <div class="library-chapter-navigation">
+              <button type="button" class="secondary-action" id="digitalBookPrevious" disabled>← Anterior</button>
+              <button type="button" class="primary-action" id="digitalBookNext">Seguinte →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="library-editorial-note">Esta é uma edição experimental. As fontes são identificadas no final do livro e distinguem-se relatos institucionais de informação publicada pela Santa Sé e por outras entidades.</p>
+    </section>
+
     <!-- ESTUDO BÍBLICO -->
     <section class="screen" id="estudo-biblico" aria-labelledby="bibleStudyTitle">
       <div class="screen-heading">
@@ -3253,6 +3325,7 @@ function renderChurchResults(churches,lat,lon){
   <script src="/js/rosary-builder.js"></script>
   <script src="/js/mary-path-reflections.js"></script>
   <script src="/js/sanctuary-moments.js"></script>
+<script src="/js/digital-library.js"></script>
 <script src="/js/bible-study.js"></script>
 <script>
 function formatLiturgyDate(dateString) {
@@ -3466,7 +3539,8 @@ loadDailySaint();
   "caderno",
   "conta",
   "lembretes",
-  "estudo-biblico"
+  "estudo-biblico",
+  "biblioteca"
 ];
 
     const primaryScreens = ["inicio", "terco", "liturgia", "oracoes", "caderno", "estudo-biblico"];
@@ -3512,6 +3586,7 @@ loadDailySaint();
       }
       if (id === "santo-dia") loadDailySaint();
       if (id === "estudo-biblico" && window.initBibleStudy) window.initBibleStudy();
+      if (id === "biblioteca" && window.initDigitalLibrary) window.initDigitalLibrary();
     }
 
     function installScreenBackButtons() {
