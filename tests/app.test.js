@@ -310,6 +310,13 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   for (const id of ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]) {
     assert.ok(source.includes('id:"' + id + '"'), "a etapa dos patriarcas deve conter " + id);
   }
+  for (const id of ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]) {
+    const start = source.indexOf('{id:"' + id + '"');
+    const next = source.indexOf('{id:"', start + 5);
+    const lesson = source.slice(start, next < 0 ? source.length : next);
+    assert.match(lesson, /catechism:/, id + " deve incluir referências ao Catecismo");
+    assert.match(lesson, /questions:\[/, id + " deve incluir perguntas de compreensão");
+  }
   assert.match(source, /Catecismo da Igreja Católica, 2572/);
   assert.match(source, /Deus não quer que Abraão o mate/);
   assert.match(source, /Interpretação na fé católica/);
