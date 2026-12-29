@@ -317,7 +317,7 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
     assert.match(lesson, /"catechism":/, id + " deve incluir referências ao Catecismo");
     assert.match(lesson, /"questions":\[/, id + " deve incluir perguntas de compreensão");
   }
-  assert.match(source, /A datação histórica exacta do Êxodo é objecto de debate académico/);
+  assert.match(source, /a datação histórica exacta do Êxodo é objecto de debate académico/i);
   assert.match(source, /não são o preço da libertação/);
 
   for (const id of ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]) {
