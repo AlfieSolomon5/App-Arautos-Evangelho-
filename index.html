@@ -3721,7 +3721,12 @@ loadDailySaint();
     const screenHistory = [];
 
     function goBack() {
-      const previous = screenHistory.pop() || "inicio";
+      const previous = screenHistory[screenHistory.length - 1] || "inicio";
+      if (screenHistory.length && window.history.state?.screen) {
+        window.history.back();
+        return;
+      }
+      if (screenHistory.length) screenHistory.pop();
       showScreen(previous, { remember: false });
     }
 
@@ -3731,6 +3736,9 @@ loadDailySaint();
       if (options.remember !== false && current && current !== id) {
         screenHistory.push(current);
         if (screenHistory.length > 20) screenHistory.shift();
+        window.history.pushState({ screen: id }, "", window.location.href);
+      } else if (!options.fromPopstate && options.remember === false) {
+        window.history.replaceState({ screen: id }, "", window.location.href);
       }
 
       screens.forEach(screen => {
@@ -3762,6 +3770,12 @@ loadDailySaint();
       if (id === "estudo-biblico" && window.initBibleStudy) window.initBibleStudy();
       if (id === "biblioteca" && window.initDigitalLibrary) window.initDigitalLibrary();
     }
+
+    window.addEventListener("popstate", event => {
+      const destination = screens.includes(event.state?.screen) ? event.state.screen : "inicio";
+      if (screenHistory.length) screenHistory.pop();
+      showScreen(destination, { remember: false, fromPopstate: true });
+    });
 
     function installScreenBackButtons() {
       screens.filter(id => !primaryScreens.includes(id)).forEach(id => {
