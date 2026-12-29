@@ -2236,7 +2236,102 @@ select:focus-visible,
     .library-chapter-navigation button{min-width:115px}
     .library-toc-item:focus-visible,.library-back-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
     @media(max-width:640px){.library-book-card{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:12px}.library-book-cover{min-height:190px;padding:15px 9px}.library-book-cover strong{font-size:1.05rem}.library-book-details p{font-size:.88rem}.library-reading-layout{grid-template-columns:1fr}.library-toc{display:flex;max-height:none;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}.library-toc-item{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--border)}.library-reading-content p{font-size:.98rem}.library-download-actions{display:grid;grid-template-columns:1fr 1fr}.library-download-actions button{min-width:0;padding-inline:8px;font-size:.75rem}}
-  </style>
+  
+
+    /* EXPERIÊNCIA RESPONSIVA — telemóvel, tablet e computador */
+    html { -webkit-text-size-adjust: 100%; }
+    body { min-width: 320px; }
+    img, svg, video, canvas { max-width: 100%; }
+    button, input, select, textarea { max-width: 100%; }
+    main { width: min(100% - 32px, 920px); }
+    .screen { min-width: 0; }
+    .screen > *, .screen section, .screen article { min-width: 0; }
+    .library-reading-layout {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      gap: clamp(16px, 3vw, 28px);
+      align-items: start;
+    }
+    .library-toc { min-width: 0; }
+    .library-reading-panel { min-width: 0; }
+    .library-reading-content { overflow-wrap: anywhere; }
+    .library-chapter-navigation { display: flex; flex-wrap: wrap; gap: 12px; }
+    .library-chapter-navigation > button { flex: 1 1 140px; }
+    .bottom-nav { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+    .nav-item { min-height: 48px; justify-content: center; cursor: pointer; }
+    .nav-item:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -2px; border-radius: 10px; }
+
+    @media (min-width: 700px) {
+      main { width: min(100% - 48px, 1040px); }
+      .screen { padding-top: 24px; padding-bottom: 56px; }
+      .bottom-nav { min-height: 72px; gap: 8px; }
+      .nav-item { flex-direction: row; gap: 9px; padding: 10px 12px; }
+      .nav-item small { font-size: 11px; letter-spacing: .2px; }
+      .nav-icon { flex: 0 0 22px; }
+      .today-panel, .library-reading-panel { padding: clamp(22px, 3vw, 38px); }
+      .feature-grid { gap: 18px; }
+    }
+
+    @media (min-width: 1024px) {
+      body { padding-left: 224px; }
+      .app-header {
+        margin-left: 224px;
+        width: calc(100% - 224px);
+        padding-left: clamp(24px, 4vw, 64px);
+        padding-right: clamp(24px, 4vw, 64px);
+      }
+      main { width: min(100% - 64px, 1120px); }
+      .bottom-nav {
+        top: 0;
+        right: auto;
+        bottom: 0;
+        left: 0;
+        width: 224px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 100px 16px 24px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 8px;
+        border-top: 0;
+        border-right: 1px solid rgba(213,173,69,.4);
+        box-shadow: 12px 0 35px rgba(0,0,0,.2);
+      }
+      .nav-item {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 52px;
+        justify-content: flex-start;
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+      .nav-item.active { background: rgba(213,173,69,.11); }
+      .nav-item small { font-size: 12px; letter-spacing: .35px; }
+      .nav-icon { width: 22px; height: 22px; }
+      .home-hero { min-height: min(720px, 78vh); }
+    }
+
+    @media (max-width: 699px) {
+      main { width: calc(100% - 22px); }
+      .library-reading-layout { grid-template-columns: minmax(0, 1fr); }
+      .library-toc { position: static; }
+      .bottom-nav { overflow-x: auto; justify-content: flex-start; }
+      .nav-item { flex: 1 0 54px; }
+      .nav-item small { font-size: 9px; }
+    }
+
+    @media (max-width: 380px) {
+      .nav-item { flex-basis: 48px; padding-left: 2px; padding-right: 2px; }
+      .nav-item small { font-size: 8px; letter-spacing: 0; }
+      .bottom-nav { gap: 0; }
+      .library-chapter-navigation > button { flex-basis: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen { animation: none; }
+    }
+</style>
 </head>
 
 <body>
