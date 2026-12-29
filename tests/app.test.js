@@ -284,7 +284,7 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.equal(stages[0].id, "origens");
   assert.deepEqual(Array.from(stages[0].studyIds), ["creation", "eden", "fall", "cain", "noah", "babel"]);
   assert.equal(stages[1].id, "patriarcas");
-  assert.deepEqual(Array.from(stages[1].studyIds), ["abraham"]);
+  assert.deepEqual(Array.from(stages[1].studyIds), ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]);
   assert.deepEqual(Array.from(stages[2].studyIds), ["moses"]);
   assert.deepEqual(Array.from(stages[3].studyIds), ["psalm23"]);
   assert.deepEqual(Array.from(stages[4].studyIds), ["isaiah"]);
@@ -301,6 +301,17 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
   assert.match(source, /Actos 2, 1–11/);
   assert.match(source, /Génesis 1, 1–31/);
   assert.match(source, /Abraão e a promessa de Deus/);
+  assert.match(source, /A aliança e a promessa de uma descendência/);
+  assert.match(source, /Sara, Agar, Ismael e Isaac/);
+  assert.match(source, /A provação de Abraão e o dom de Isaac/);
+  assert.match(source, /Isaac: receber e transmitir a promessa/);
+  assert.match(source, /Jacob: conflito, conversão e bênção/);
+  assert.match(source, /José do Egipto: sofrimento, providência e reconciliação/);
+  for (const id of ["abraham", "abraham-covenant", "hagar-ishmael", "isaac-binding", "isaac-life", "jacob", "joseph"]) {
+    assert.ok(source.includes('id:"' + id + '"'), "a etapa dos patriarcas deve conter " + id);
+  }
+  assert.match(source, /Catecismo da Igreja Católica, 2572/);
+  assert.match(source, /Deus não quer que Abraão o mate/);
   assert.match(source, /Interpretação na fé católica/);
   assert.match(source, /Aplicação à vida cristã/);
   assert.match(source, /Misericórdia e perdão/);
