@@ -43,6 +43,14 @@ test("as dependências externas usam versões exactas", () => {
     "não deve ser usada a versão flutuante @2 do Supabase");
 });
 
+test("a interface adapta a navegação a telemóvel, tablet e computador", () => {
+  assert.match(html, /@media \(max-width: 699px\)/);
+  assert.match(html, /@media \(min-width: 700px\)/);
+  assert.match(html, /@media \(min-width: 1024px\)/);
+  assert.match(html, /\.bottom-nav\s*\{[\s\S]*?flex-direction:\s*column/);
+  assert.match(html, /\.library-reading-layout\s*\{[\s\S]*?grid-template-columns/);
+});
+
 test("o manifesto PWA é JSON válido e mantém modo standalone", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.display, "standalone");
