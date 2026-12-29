@@ -66,6 +66,16 @@ test("o ecrã inicial separa caminhos de oração de formação e leitura", () =
   assert.equal((home.match(/library-feature/g) || []).length, 1);
 });
 
+test("a navegação sincroniza o histórico interno com o botão voltar do navegador", () => {
+  const appScript = scripts.find(script => script.includes("function showScreen"));
+  assert.ok(appScript, "script principal de navegação encontrado");
+  assert.match(appScript, /window\.history\.pushState\(\{ screen: id \}/);
+  assert.match(appScript, /window\.history\.back\(\)/);
+  assert.match(appScript, /window\.addEventListener\("popstate"/);
+  assert.match(appScript, /fromPopstate: true/);
+  assert.match(appScript, /aria-current/, "a secção activa continua identificada");
+});
+
 test("o manifesto PWA é JSON válido e mantém modo standalone", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.display, "standalone");
@@ -384,7 +394,7 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v32/);
+  assert.match(sw, /caminho-de-maria-shell-v33/);
   assert.match(sw, /notificationclick/);
 });
 
