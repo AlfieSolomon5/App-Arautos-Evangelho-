@@ -258,6 +258,18 @@
       '</body></html>';
   }
 
+  const COVER_PATH = "/icons/capa-joao-cla-dias.jpg";
+  let coverBytes = null;
+
+  // A capa é carregada antecipadamente para o EPUB ser criado logo no toque (exigência do Safari).
+  function preloadCover() {
+    if (typeof fetch !== "function") return;
+    fetch(COVER_PATH)
+      .then(function (response) { return response.ok ? response.arrayBuffer() : null; })
+      .then(function (buffer) { if (buffer) coverBytes = new Uint8Array(buffer); })
+      .catch(function () {});
+  }
+
   function downloadEpub() {
     const files = [
       { name: "mimetype", data: "application/epub+zip" },
@@ -271,7 +283,15 @@
     const nav = '<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="pt-PT"><head><title>Índice</title></head><body><nav epub:type="toc" id="toc"><h1>Índice</h1><ol>' +
       book.chapters.map(function (chapter, index) { return '<li><a href="' + chapterNames[index] + '">' + escapeHtml(chapter.title) + '</a></li>'; }).join("") +
       '</ol></nav></body></html>';
-    files.push({ name: "OEBPS/content.opf", data: '<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-PT"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:8b2f6d4a-9c31-4e75-8f20-4b6c1a9d2e70</dc:identifier><dc:title>' + escapeHtml(book.title + " — " + book.subtitle) + '</dc:title><dc:language>pt-PT</dc:language><dc:creator>Biblioteca Caminho de Maria</dc:creator><dc:description>' + escapeHtml(book.description) + '</dc:description><meta property="dcterms:modified">2026-12-29T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles.css" media-type="text/css"/>' + manifest + '</manifest><spine>' + spine + '</spine></package>' });
+    const coverManifest = coverBytes
+      ? '<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/><item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>'
+      : "";
+    const coverSpine = coverBytes ? '<itemref idref="cover"/>' : "";
+    if (coverBytes) {
+      files.push({ name: "OEBPS/cover.jpg", data: coverBytes });
+      files.push({ name: "OEBPS/cover.xhtml", data: '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="pt-PT"><head><title>Capa</title></head><body style="margin:0;text-align:center"><img src="cover.jpg" alt="' + escapeHtml("Capa: " + book.title) + '" style="max-width:100%;max-height:100%"/></body></html>' });
+    }
+    files.push({ name: "OEBPS/content.opf", data: '<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-PT"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:8b2f6d4a-9c31-4e75-8f20-4b6c1a9d2e70</dc:identifier><dc:title>' + escapeHtml(book.title + " — " + book.subtitle) + '</dc:title><dc:language>pt-PT</dc:language><dc:creator>Biblioteca Caminho de Maria</dc:creator><dc:description>' + escapeHtml(book.description) + '</dc:description><meta property="dcterms:modified">2026-12-29T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles.css" media-type="text/css"/>' + coverManifest + manifest + '</manifest><spine>' + coverSpine + spine + '</spine></package>' });
     files.push({ name: "OEBPS/nav.xhtml", data: '<?xml version="1.0" encoding="UTF-8"?>' + nav });
     files.push({ name: "OEBPS/styles.css", data: "body{font-family:serif;line-height:1.65;margin:5%;color:#222}h1{font-size:1.6em;margin-bottom:1.5em}p{margin:0 0 1em;text-align:justify}" });
     book.chapters.forEach(function (chapter, index) {
@@ -293,8 +313,7 @@
     }).join("");
     printWindow.document.open();
     printWindow.document.write('<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-      escapeHtml(book.title) + '</title><style>body{font-family:Georgia,serif;color:#222;line-height:1.65;max-width:760px;margin:40px auto;padding:0 28px}.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #b79b62;padding:36px}.cover small{letter-spacing:.18em;color:#8b7447}.cover h1{font-size:34px;margin:32px 0 12px}.cover p{font-size:19px}.chapter{break-before:page;page-break-before:always}.chapter h1{font-size:25px;border-bottom:1px solid #c8b78f;padding-bottom:12px}.chapter p{text-align:justify;margin:0 0 1em}@page{margin:22mm}@media print{body{margin:0;padding:0}.cover{min-height:240mm}}</style></head><body><section class="cover"><small>BIBLIOTECA CAMINHO DE MARIA</small><h1>' +
-      escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.subtitle) + '</p><small>' + escapeHtml(book.edition) + '</small></section>' +
+      escapeHtml(book.title) + '</title><style>body{font-family:Georgia,serif;color:#222;line-height:1.65;max-width:760px;margin:40px auto;padding:0 28px}.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #b79b62;padding:36px}.cover small{letter-spacing:.18em;color:#8b7447}.cover h1{font-size:34px;margin:32px 0 12px}.cover p{font-size:19px}.cover-art{display:block;margin:0 auto;max-width:100%;max-height:240mm}.chapter{break-before:page;page-break-before:always}.chapter h1{font-size:25px;border-bottom:1px solid #c8b78f;padding-bottom:12px}.chapter p{text-align:justify;margin:0 0 1em}@page{margin:22mm}@media print{body{margin:0;padding:0}.cover{min-height:240mm}}</style></head><body><img class="cover-art" alt="' + escapeHtml("Capa: " + book.title) + '" src="' + escapeHtml(window.location.origin + COVER_PATH) + '">' +
       contents + '<script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>');
     printWindow.document.close();
     setStatus("Abriu-se a versão para impressão. No iPhone, usa Partilhar e depois Imprimir; amplia a pré-visualização e escolhe Partilhar > Guardar em Ficheiros para conservar o PDF.");
@@ -400,17 +419,13 @@
     catalog.dataset.ready = "true";
     const card = document.createElement("article");
     card.className = "library-book-card";
-    const cover = document.createElement("div");
+    const cover = document.createElement("img");
     cover.className = "library-book-cover";
-    const eyebrow = document.createElement("span");
-    eyebrow.textContent = "BIOGRAFIAS DA IGREJA";
-    const title = document.createElement("strong");
-    title.textContent = book.title;
-    const subtitle = document.createElement("span");
-    subtitle.textContent = book.subtitle;
-    const edition = document.createElement("small");
-    edition.textContent = "EDIÇÃO EXPERIMENTAL · 2026";
-    cover.append(eyebrow, title, subtitle, edition);
+    cover.src = COVER_PATH;
+    cover.alt = "Capa do eBook " + book.title;
+    cover.width = 800;
+    cover.height = 1200;
+    preloadCover();
     const details = document.createElement("div");
     details.className = "library-book-details";
     const description = document.createElement("p");

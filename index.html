@@ -2210,11 +2210,7 @@ select:focus-visible,
     .library-feature{border-color:rgba(197,166,106,.35)}
     .library-catalog{display:grid;gap:18px;margin:18px 0}
     .library-book-card{display:grid;grid-template-columns:minmax(135px, .8fr) 1.2fr;gap:18px;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
-    .library-book-cover{min-height:230px;padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border:1px solid rgba(220,190,126,.7);border-radius:12px;background:radial-gradient(circle at 50% 30%,rgba(197,166,106,.22),transparent 58%),linear-gradient(145deg,#17233e,#0b1224 72%);color:#f4ead5;box-shadow:0 12px 28px rgba(0,0,0,.2)}
-    .library-book-cover span:first-child{font-size:9px;letter-spacing:.16em;color:#d9bd82}
-    .library-book-cover strong{font-family:var(--font-display,Georgia,serif);font-size:1.28rem;line-height:1.25;font-weight:500}
-    .library-book-cover span{font-family:var(--font-display,Georgia,serif);font-size:1rem;color:#e5d7b8}
-    .library-book-cover small{font-size:8px;letter-spacing:.12em;color:#c6b58f}
+    .library-book-cover{display:block;width:100%;height:auto;align-self:center;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
     .library-book-details{display:flex;flex-direction:column;justify-content:center;gap:10px}
     .library-book-details p{line-height:1.65;margin:0}
     .library-book-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:5px}
@@ -2238,7 +2234,7 @@ select:focus-visible,
     .library-chapter-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
     .library-chapter-navigation button{min-width:115px}
     .library-toc-item:focus-visible,.library-back-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
-    @media(max-width:640px){.library-book-card{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:12px}.library-book-cover{min-height:190px;padding:15px 9px}.library-book-cover strong{font-size:1.05rem}.library-book-details p{font-size:.88rem}.library-reading-layout{grid-template-columns:1fr}.library-toc{display:flex;max-height:none;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}.library-toc-item{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--border)}.library-reading-content p{font-size:.98rem}.library-download-actions{display:grid;grid-template-columns:1fr 1fr}.library-download-actions button{min-width:0;padding-inline:8px;font-size:.75rem}}
+    @media(max-width:640px){.library-book-card{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:12px}.library-book-details p{font-size:.88rem}.library-reading-layout{grid-template-columns:1fr}.library-toc{display:flex;max-height:none;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}.library-toc-item{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--border)}.library-reading-content p{font-size:.98rem}.library-download-actions{display:grid;grid-template-columns:1fr 1fr}.library-download-actions button{min-width:0;padding-inline:8px;font-size:.75rem}}
   
 
     /* EXPERIÊNCIA RESPONSIVA — telemóvel, tablet e computador */
