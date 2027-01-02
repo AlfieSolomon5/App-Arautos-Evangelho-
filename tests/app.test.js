@@ -448,7 +448,7 @@ test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exp
   assert.match(source, /function getCoverPath\(\)/);
   assert.match(source, /coverXhtml/);
   assert.match(source, /Pensamento, acção e legado/);
-  assert.match(source, /epub\.disabled = !ready/);
+  assert.match(source, /epubButton\.disabled = !ready/);
   assert.match(source, /A PREPARAR EPUB/);
   assert.match(source, /if \(getCoverPath\(\) && \(!coverBytes \|\| !coverBytes\.length\)\)/);
   assert.match(source, /book\.epubIdentifier/);
@@ -478,10 +478,10 @@ test("a Biblioteca guarda favoritos de capítulos por livro e filtra índices in
   window.setDigitalLibraryFavorites(null);
   assert.deepEqual(Array.from(window.getDigitalLibraryFavorites()), []);
   assert.equal(storage.get("cm-library-favorites-joao-cla-dias"), "[]");
-  assert.match(source, /function renderFavoritesSection\(catalog\)/);
+  assert.match(source, /function renderFavoritesSection\(catalog, targetBook\)/);
   assert.match(source, /Os meus capítulos favoritos/);
   assert.match(source, /Abrir capítulo favorito/);
-  assert.match(source, /renderFavoritesSection\(catalog\)/);
+  assert.match(source, /renderFavoritesSection\(catalog, item\)/);
   assert.match(source, /aria-pressed/);
   assert.match(source, /Guardar este capítulo nos favoritos/);
   assert.match(source, /Remover este capítulo dos favoritos/);
