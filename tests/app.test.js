@@ -399,6 +399,13 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
 });
 
 
+test("a biografia de Plinio inclui estudo académico independente sobre TFP e Arautos", () => {
+  const source = fs.readFileSync(path.join(root, "js/digital-library.js"), "utf8");
+  assert.match(source, /Massimo Introvigne/);
+  assert.match(source, /10\.5840\/asrr201683124/);
+  assert.match(source, /interpretação académica específica/);
+});
+
 test("a Biblioteca reúne progresso e favoritos dos dois livros num painel único", () => {
   const source = fs.readFileSync(path.join(root, "js/digital-library.js"), "utf8");
   const storage = new Map([
