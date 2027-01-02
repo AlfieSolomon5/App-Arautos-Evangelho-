@@ -149,7 +149,8 @@
   }
 
   function setFavorites(indices) {
-    const valid = Array.from(new Set(indices)).filter(function (index) {
+    const values = Array.isArray(indices) ? indices : [];
+    const valid = Array.from(new Set(values)).filter(function (index) {
       return Number.isInteger(index) && index >= 0 && index < book.chapters.length;
     }).sort(function (a, b) { return a - b; });
     try { localStorage.setItem("cm-library-favorites-" + book.id, JSON.stringify(valid)); } catch (_error) {}
@@ -411,6 +412,43 @@
     const reader = document.getElementById("digitalBookReader");
     if (catalog) catalog.hidden = false;
     if (reader) reader.hidden = true;
+    if (catalog) renderFavoritesSection(catalog);
+  }
+
+  function renderFavoritesSection(catalog) {
+    const existing = document.getElementById("digitalBookFavorites");
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    const favorites = getFavorites();
+    const section = document.createElement("section");
+    section.id = "digitalBookFavorites";
+    section.className = "library-favorites";
+    const heading = document.createElement("h3");
+    heading.textContent = "Os meus capítulos favoritos";
+    section.appendChild(heading);
+    if (!favorites.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "Ainda não guardaste capítulos favoritos. Durante a leitura, usa «Guardar capítulo» para os encontrares aqui.";
+      section.appendChild(empty);
+    } else {
+      const list = document.createElement("div");
+      list.className = "library-favorites-list";
+      favorites.forEach(function (index) {
+        const chapter = book.chapters[index];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "library-favorite-link";
+        button.textContent = "★ " + (index + 1) + ". " + chapter.title;
+        button.setAttribute("aria-label", "Abrir capítulo favorito " + (index + 1) + ": " + chapter.title);
+        button.addEventListener("click", function () {
+          openBook();
+          renderChapter(index);
+        });
+        list.appendChild(button);
+      });
+      section.appendChild(list);
+    }
+    catalog.appendChild(section);
   }
 
   function init() {
@@ -442,6 +480,7 @@
     details.append(description, meta, actions);
     card.append(cover, details);
     catalog.appendChild(card);
+    renderFavoritesSection(catalog);
     const back = document.getElementById("digitalBookBackToCatalog");
     if (back) back.addEventListener("click", closeBook);
     const epub = document.getElementById("digitalBookDownloadEpub");
