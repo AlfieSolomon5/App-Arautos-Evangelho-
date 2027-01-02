@@ -576,12 +576,18 @@
     book = item;
     const card = document.createElement("article");
     card.className = "library-book-card";
-    const cover = document.createElement("img");
+    const cover = document.createElement(item.coverPath ? "img" : "div");
     cover.className = "library-book-cover";
-    if (item.coverPath) cover.src = item.coverPath;
-    cover.alt = "Capa do eBook " + book.title;
-    cover.width = 800;
-    cover.height = 1200;
+    if (item.coverPath) {
+      cover.src = item.coverPath;
+      cover.alt = "Capa do eBook " + book.title;
+      cover.width = 800;
+      cover.height = 1200;
+    } else {
+      cover.textContent = item.title;
+      cover.setAttribute("role", "img");
+      cover.setAttribute("aria-label", "Capa tipográfica provisória do eBook " + item.title);
+    }
     const details = document.createElement("div");
     details.className = "library-book-details";
     const description = document.createElement("p");
