@@ -127,7 +127,7 @@
     title: "Plinio Corrêa de Oliveira",
     subtitle: "Pensamento, acção e legado",
     collection: "Biografias da Igreja",
-    edition: "Edição experimental · Janeiro de 2027",
+    edition: "Edição revista · Janeiro de 2027",
     epubIdentifier: "6a6c4a8f-8b5f-4e7a-9d4c-202701020001",
     description: "Uma introdução biográfica e histórica ao pensador católico brasileiro e fundador da TFP, com atenção ao contexto político, às ideias, às relações com a Igreja e às diferentes leituras do seu legado.",
     chapters: [
@@ -196,6 +196,7 @@
         "Luiz Felipe Loureiro Foresti, «Fragmentos do pensamento conservador no Brasil na década de 1940», Verinotio: https://www.verinotio.org/sistema/index.php/verinotio/article/view/225 — estudo académico sobre o percurso e as tensões eclesiais.",
         "Moacir Pereira Alencar Júnior, «Plínio Corrêa de Oliveira: pensamento católico e ação política na era Vargas (1930–1945)», Universidade Federal de São Carlos, 2014: https://repositorio.ufscar.br/items/ef4aad9a-8b06-49f0-9be7-e0f65204a2a4/full — investigação universitária.",
         "Gizele Zanotto, «Plínio Corrêa e a TFP: um reacionário a serviço da contra-revolução», Esboços, 2001: https://periodicos.ufsc.br/index.php/esbocos/article/view/571 — interpretação historiográfica crítica.",
+        "Massimo Introvigne, «Tradition, Family and Property (TFP) and the Heralds of the Gospel: The Religious Economy of Brazilian Conservative Catholicism», Alternative Spirituality and Religion Review, 7:2 (2016), DOI: https://doi.org/10.5840/asrr201683124 — estudo sociológico sobre a TFP e os movimentos que dela se desenvolveram; é uma interpretação académica específica, não um documento oficial da Igreja.",
         "TFP Brasil, «O Fundador»: https://tfp.org.br/fundador/ — fonte institucional para a memória biográfica e a auto-interpretação da TFP; ler em confronto com estudos independentes.",
         "Plinio Corrêa de Oliveira, «The Vatican Policy of Détente with Communist Governments», 1974: https://tfp.org/vatican-policy-detente-communist-governments-tfps-stand-resist/ — fonte primária para conhecer a posição pública da TFP.",
         "Arautos do Evangelho, «O mestre do nosso fundador»: https://www.arautos.org/revista/artigo/o-mestre-do-nosso-fundador — fonte institucional para a relação de influência entre Plinio e João Scognamiglio Clá Dias."
