@@ -261,17 +261,32 @@
 
   const COVER_PATH = "/icons/capa-joao-cla-dias.jpg";
   let coverBytes = null;
+  let coverLoadPromise = null;
 
-  // A capa é carregada antecipadamente para o EPUB ser criado logo no toque (exigência do Safari).
+  // O EPUB só fica disponível depois de a imagem de capa estar efectivamente carregada.
   function preloadCover() {
-    if (typeof fetch !== "function") return;
-    fetch(COVER_PATH)
-      .then(function (response) { return response.ok ? response.arrayBuffer() : null; })
-      .then(function (buffer) { if (buffer) coverBytes = new Uint8Array(buffer); })
-      .catch(function () {});
+    if (coverBytes) return Promise.resolve(true);
+    if (coverLoadPromise) return coverLoadPromise;
+    if (typeof fetch !== "function") return Promise.resolve(false);
+    coverLoadPromise = fetch(COVER_PATH)
+      .then(function (response) {
+        if (!response.ok) return false;
+        return response.arrayBuffer();
+      })
+      .then(function (buffer) {
+        if (!buffer) return false;
+        coverBytes = new Uint8Array(buffer);
+        return coverBytes.length > 0;
+      })
+      .catch(function () { return false; });
+    return coverLoadPromise;
   }
 
   function downloadEpub() {
+    if (!coverBytes || !coverBytes.length) {
+      setStatus("A capa ainda não está disponível. Aguarda que o botão EPUB fique activo e tenta novamente.");
+      return;
+    }
     const files = [
       { name: "mimetype", data: "application/epub+zip" },
       { name: "META-INF/container.xml", data: '<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' }
@@ -463,7 +478,6 @@
     cover.alt = "Capa do eBook " + book.title;
     cover.width = 800;
     cover.height = 1200;
-    preloadCover();
     const details = document.createElement("div");
     details.className = "library-book-details";
     const description = document.createElement("p");
@@ -484,7 +498,16 @@
     const back = document.getElementById("digitalBookBackToCatalog");
     if (back) back.addEventListener("click", closeBook);
     const epub = document.getElementById("digitalBookDownloadEpub");
-    if (epub) epub.addEventListener("click", downloadEpub);
+    if (epub) {
+      epub.disabled = true;
+      epub.textContent = "A PREPARAR EPUB…";
+      epub.addEventListener("click", downloadEpub);
+      preloadCover().then(function (ready) {
+        epub.disabled = !ready;
+        epub.textContent = ready ? "DESCARREGAR EPUB" : "EPUB INDISPONÍVEL";
+        if (!ready) setStatus("Não foi possível carregar a capa. Verifica a ligação e volta a abrir a Biblioteca antes de descarregar o EPUB.");
+      });
+    }
     const pdf = document.getElementById("digitalBookDownloadPdf");
     if (pdf) pdf.addEventListener("click", printPdf);
     const previous = document.getElementById("digitalBookPrevious");
