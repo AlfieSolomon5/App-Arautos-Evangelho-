@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const book = {
+  const books = [{
     id: "joao-cla-dias",
     title: "Mons. João Scognamiglio Clá Dias",
     subtitle: "Vida, vocação e obra",
@@ -127,6 +127,86 @@
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
     });
   }
+  }, {
+    id: "plinio-correa-de-oliveira",
+    title: "Plinio Corrêa de Oliveira",
+    subtitle: "Pensamento, acção e legado",
+    collection: "Biografias da Igreja",
+    edition: "Edição experimental · Janeiro de 2027",
+    description: "Uma introdução biográfica e histórica ao pensador católico brasileiro e fundador da TFP, com atenção ao contexto político, às ideias, às relações com a Igreja e às diferentes leituras do seu legado.",
+    chapters: [
+      { title: "Nota editorial: uma biografia com fontes distintas", paragraphs: [
+        "Este livro apresenta Plinio Corrêa de Oliveira (1908–1995), advogado, professor, jornalista, deputado constituinte e fundador da Sociedade Brasileira de Defesa da Tradição, Família e Propriedade (TFP). É uma edição de divulgação, não uma biografia académica definitiva nem uma publicação oficial da TFP ou dos Arautos do Evangelho.",
+        "A narrativa cruza registos públicos, estudos universitários e textos produzidos pelo próprio Plinio ou por entidades que continuam o seu pensamento. As fontes institucionais são úteis para conhecer a auto-compreensão do movimento, mas não substituem a investigação independente. Os estudos académicos ajudam a situar ideias e conflitos no contexto brasileiro e católico do século XX.",
+        "A intenção não é canonizar nem condenar o biografado. Uma leitura responsável deve reconhecer a sua importância histórica, expor as ideias que defendeu e examinar também as controvérsias e tensões documentadas. A admiração dos seguidores e a crítica dos investigadores são perspectivas a analisar, não provas automáticas de virtude ou de culpa.",
+        "Plinio não foi fundador nem cofundador dos Arautos do Evangelho. Foi mentor e influência decisiva na formação de João Scognamiglio Clá Dias, que viria a fundar os Arautos em 1999. São percursos relacionados, mas historicamente distintos."
+      ]},
+      { title: "1. São Paulo, família e formação", paragraphs: [
+        "Plinio Corrêa de Oliveira nasceu em São Paulo, a 13 de Dezembro de 1908. A biografia parlamentar brasileira regista os nomes dos pais, a formação em Direito e a sua actividade posterior como jornalista e professor. A família e a educação católica tiveram um papel importante na sua formação, embora os pormenores da memória familiar provenham em grande parte de relatos biográficos ligados ao próprio círculo.",
+        "Estudou no Colégio São Luís e frequentou a Faculdade de Direito de São Paulo, onde concluiu o curso em 1930. O contacto com a vida intelectual e política da cidade coincidiu com um período de profundas transformações no Brasil: a crise da Primeira República, a Revolução de 1930 e a reorganização das relações entre Estado, sociedade e Igreja.",
+        "Em 1928 aproximou-se das Congregações Marianas, associações de leigos católicos que promoviam oração, formação e apostolado. A partir desse ambiente começou a destacar-se como orador e organizador. A sua entrada na vida pública resultou de escolhas pessoais num contexto em que o laicado católico procurava influenciar a cultura e as instituições."
+      ]},
+      { title: "2. O movimento católico e a vida política", paragraphs: [
+        "No início da década de 1930, Plinio participou na organização da Liga Eleitoral Católica, que procurava mobilizar eleitores em torno de reivindicações consideradas importantes por sectores católicos. Foi eleito deputado por São Paulo para a Assembleia Nacional Constituinte, tomando posse em Novembro de 1933, conforme regista a Câmara dos Deputados.",
+        "A Constituição de 1934 foi elaborada num Brasil marcado por disputas sobre educação, família, religião, representação política e organização do Estado. A intervenção de Plinio deve ser lida neste quadro: representava uma corrente católica conservadora que pretendia ver princípios religiosos e sociais reflectidos na legislação.",
+        "A participação política de um leigo católico pode ser legítima e contribuir para o bem comum. Porém, a identificação entre um programa partidário ou uma estratégia de movimento e a própria doutrina da Igreja exige discernimento. Nenhuma organização política esgota a identidade católica, e a liberdade de consciência dos fiéis deve ser respeitada."
+      ]},
+      { title: "3. O jornalista e professor", paragraphs: [
+        "Depois do mandato parlamentar, Plinio dedicou-se ao ensino e ao jornalismo. A Câmara dos Deputados regista a sua actividade docente em História da Civilização e, mais tarde, em História Moderna e Contemporânea, bem como a direcção do semanário O Legionário a partir de 1935.",
+        "Sob a sua direcção, O Legionário desenvolveu uma linha editorial combativa, que abordava questões religiosas, sociais e políticas. Em 1947, Plinio deixou a direcção do jornal, num contexto de tensões internas no catolicismo brasileiro. Estudos históricos descrevem o progressivo afastamento entre o seu grupo e sectores da hierarquia e da Acção Católica.",
+        "Em 1951 surgiu a revista Catolicismo, que se tornou um espaço importante para a difusão das suas ideias. Para estudar esta obra, importa distinguir a argumentação do autor, as circunstâncias históricas em que foi escrita e a recepção que encontrou."
+      ]},
+      { title: "4. Ideias centrais e Revolução e Contra-Revolução", paragraphs: [
+        "Plinio interpretava a história moderna através de uma oposição entre a ordem cristã que desejava preservar e um processo de transformação que designava por Revolução. A sua leitura era influenciada pelo pensamento contra-revolucionário católico, pela filosofia tomista e por uma visão orgânica da sociedade, na qual religião, família, propriedade e instituições tradicionais tinham papel central.",
+        "Em 1959 publicou Revolução e Contra-Revolução, obra que sistematizou a sua interpretação da crise da civilização cristã e se tornou referência para a TFP. O livro não é um documento do Magistério da Igreja: é uma interpretação político-cultural de um autor católico. Deve ser lido criticamente, distinguindo as teses do escritor dos ensinamentos vinculativos da Igreja.",
+        "A defesa da tradição, da família e da propriedade pode ser apresentada como uma proposta social e política, mas não deve ser confundida com o conjunto da doutrina católica. A tradição cristã inclui também a dignidade de cada pessoa, a solidariedade, a justiça social, a opção preferencial pelos pobres e a responsabilidade perante o bem comum."
+      ]},
+      { title: "5. A fundação da TFP em 1960", paragraphs: [
+        "Em 1960, Plinio fundou em São Paulo a Sociedade Brasileira de Defesa da Tradição, Família e Propriedade, conhecida pela sigla TFP. A organização apresentou-se como uma associação cívica e cultural inspirada em princípios católicos, dedicada a defender a ordem social que considerava fundada na tradição cristã, na família e na propriedade privada.",
+        "A TFP promoveu campanhas, publicações, conferências e mobilização pública. A sua actividade teve particular visibilidade no debate sobre reforma agrária, comunismo, propriedade, costumes e transformações culturais. A historiografia estuda a TFP como parte de uma corrente católica conservadora e anticomunista, com influência na vida pública brasileira e ligações internacionais.",
+        "A TFP brasileira e as associações autónomas que posteriormente surgiram noutros países não devem ser tratadas como uma única entidade jurídica mundial. Também não se deve confundir a TFP com os Arautos do Evangelho: há uma ligação histórica e de ideias através de Plinio e de Clá Dias, mas são organizações distintas."
+      ]},
+      { title: "6. Relações com a Igreja e os debates do pós-Concílio", paragraphs: [
+        "O percurso de Plinio decorreu no interior de uma Igreja que atravessou mudanças profundas. O Concílio Vaticano II (1962–1965) e as transformações culturais das décadas seguintes provocaram debates intensos sobre liturgia, missão, diálogo com o mundo moderno, política e papel dos leigos. Plinio interpretou muitas dessas mudanças de forma crítica e tornou-se uma das vozes conhecidas do tradicionalismo católico brasileiro.",
+        "Em Abril de 1974, a TFP divulgou uma declaração de resistência à política de aproximação diplomática da Santa Sé com governos comunistas, conhecida como Ostpolitik. O documento exprimia a posição política de Plinio e da organização; não era um acto do Magistério nem uma decisão oficial da Igreja. Um estudo académico de Luiz Felipe Loureiro Foresti analisa esta declaração como culminação de um afastamento que se tornara visível ao longo da década de 1960.",
+        "É necessário distinguir a crítica legítima de decisões prudenciais de uma autoridade eclesiástica da recusa do assentimento devido ao Magistério e da ruptura da comunhão. A história de Plinio mostra a tensão entre fidelidade à tradição, juízo político pessoal e obediência eclesial. O leitor católico deve consultar os documentos do Concílio e o Catecismo."
+      ]},
+      { title: "7. A influência sobre João Scognamiglio Clá Dias", paragraphs: [
+        "João Scognamiglio Clá Dias conheceu Plinio a 7 de Julho de 1956, segundo a biografia publicada pelos Arautos do Evangelho. A relação prolongou-se durante décadas e incluiu discipulado, colaboração e participação no ambiente apostólico organizado em torno de Plinio. Esta influência foi importante para a formação intelectual e espiritual de Clá Dias.",
+        "Depois da morte de Plinio, em 3 de Outubro de 1995, Clá Dias conduziu o processo que levou à fundação dos Arautos do Evangelho em 1999. A associação foi reconhecida como associação internacional de fiéis de Direito Pontifício em 2001. Estes dados pertencem à história dos Arautos e não devem ser atribuídos a Plinio como se tivesse participado na fundação.",
+        "A influência de um mestre não transforma automaticamente o discípulo numa extensão da sua pessoa, nem torna duas instituições juridicamente idênticas. Para compreender a relação, é útil comparar textos, práticas de formação e testemunhos, mas também observar as diferenças entre a TFP e os Arautos."
+      ]},
+      { title: "8. Últimos anos, morte e recepção do legado", paragraphs: [
+        "Plinio Corrêa de Oliveira continuou a escrever e a intervir no debate público até aos últimos anos de vida. Entre as suas obras finais encontra-se Nobreza e Elites Tradicionais Análogas, publicada em 1993, na qual reflectiu sobre a função histórica e cultural das elites à luz de alocuções de Pio XII.",
+        "Faleceu em São Paulo, a 3 de Outubro de 1995. A data consta do registo biográfico da Câmara dos Deputados e de notícias da imprensa brasileira. Depois da sua morte, os seus escritos continuaram a ser publicados e estudados por entidades ligadas à TFP, ao mesmo tempo que investigadores universitários analisaram criticamente o seu pensamento e a sua acção política.",
+        "O seu legado permanece controverso e influente. Os admiradores destacam a coerência intelectual, a defesa da fé e a capacidade de mobilização; os estudos críticos sublinham o carácter conservador e contra-revolucionário do seu projecto, as tensões com sectores da Igreja e o modo como as suas ideias se inseriram na política brasileira. Uma leitura madura deve conhecer ambas as dimensões e verificar as fontes."
+      ]},
+      { title: "Cronologia essencial", paragraphs: [
+        "13 de Dezembro de 1908 — nascimento em São Paulo, Brasil.",
+        "1928 — aproximação às Congregações Marianas e início da actividade pública no movimento católico.",
+        "1930 — conclusão do curso de Direito na Faculdade de Direito de São Paulo.",
+        "1933 — eleição para a Assembleia Nacional Constituinte; posse em 14 de Novembro.",
+        "1935 — início da direcção do semanário O Legionário.",
+        "1947 — saída da direcção de O Legionário, no contexto de tensões eclesiais e editoriais.",
+        "1951 — início da revista Catolicismo.",
+        "1959 — publicação de Revolução e Contra-Revolução.",
+        "1960 — fundação da Sociedade Brasileira de Defesa da Tradição, Família e Propriedade (TFP).",
+        "Abril de 1974 — declaração de resistência à Ostpolitik da Santa Sé.",
+        "1993 — publicação de Nobreza e Elites Tradicionais Análogas.",
+        "3 de Outubro de 1995 — falecimento em São Paulo."
+      ]},
+      { title: "Fontes e bibliografia de referência", paragraphs: [
+        "Câmara dos Deputados do Brasil, «Biografia do deputado Plinio Corrêa de Oliveira»: https://www.camara.leg.br/deputados/4634/biografia — registo parlamentar, datas e cargos públicos.",
+        "Luiz Felipe Loureiro Foresti, «Fragmentos do pensamento conservador no Brasil na década de 1940», Verinotio: https://www.verinotio.org/sistema/index.php/verinotio/article/view/225 — estudo académico sobre o percurso e as tensões eclesiais.",
+        "Moacir Pereira Alencar Júnior, «Plínio Corrêa de Oliveira: pensamento católico e ação política na era Vargas (1930–1945)», Universidade Federal de São Carlos, 2014: https://repositorio.ufscar.br/items/ef4aad9a-8b06-49f0-9be7-e0f65204a2a4/full — investigação universitária.",
+        "Gizele Zanotto, «Plínio Corrêa e a TFP: um reacionário a serviço da contra-revolução», Esboços, 2001: https://periodicos.ufsc.br/index.php/esbocos/article/view/571 — interpretação historiográfica crítica.",
+        "TFP Brasil, «O Fundador»: https://tfp.org.br/fundador/ — fonte institucional para a memória biográfica e a auto-interpretação da TFP; ler em confronto com estudos independentes.",
+        "Plinio Corrêa de Oliveira, «The Vatican Policy of Détente with Communist Governments», 1974: https://tfp.org/vatican-policy-detente-communist-governments-tfps-stand-resist/ — fonte primária para conhecer a posição pública da TFP.",
+        "Arautos do Evangelho, «O mestre do nosso fundador»: https://www.arautos.org/revista/artigo/o-mestre-do-nosso-fundador — fonte institucional para a relação de influência entre Plinio e João Scognamiglio Clá Dias."
+      ]}
+    ]
+
+  let book = books[0];
 
   function getProgress() {
     try {
