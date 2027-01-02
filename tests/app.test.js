@@ -504,7 +504,7 @@ test("a Biblioteca guarda favoritos de capítulos por livro e filtra índices in
   assert.deepEqual(Array.from(window.getDigitalLibraryFavorites()), []);
   assert.equal(storage.get("cm-library-favorites-joao-cla-dias"), "[]");
   assert.match(source, /function renderLibraryDashboard/);
-  assert.match(source, /Os meus capítulos favoritos/);
+  assert.match(source, /Capítulos favoritos/);
   assert.match(source, /Abrir capítulo favorito/);
   assert.match(source, /renderLibraryDashboard\(catalog\)/);
   assert.match(source, /aria-pressed/);
