@@ -408,7 +408,7 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v39/);
+  assert.match(sw, /caminho-de-maria-shell-v40/);
   assert.match(sw, /notificationclick/);
 });
 
