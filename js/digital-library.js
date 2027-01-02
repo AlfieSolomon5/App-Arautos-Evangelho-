@@ -8,6 +8,7 @@
     collection: "Biografias da Igreja",
     edition: "Edição experimental · Dezembro de 2026",
     coverPath: "/icons/capa-joao-cla-dias.jpg",
+    epubIdentifier: "8b2f6d4a-9c31-4e75-8f20-4b6c1a9d2e70",
     description: "Uma introdução biográfica e documental ao percurso do fundador dos Arautos do Evangelho, distinguindo testemunhos institucionais, factos documentados e acontecimentos da história eclesial.",
     chapters: [
       {
@@ -127,6 +128,7 @@
     subtitle: "Pensamento, acção e legado",
     collection: "Biografias da Igreja",
     edition: "Edição experimental · Janeiro de 2027",
+    epubIdentifier: "6a6c4a8f-8b5f-4e7a-9d4c-202701020001",
     description: "Uma introdução biográfica e histórica ao pensador católico brasileiro e fundador da TFP, com atenção ao contexto político, às ideias, às relações com a Igreja e às diferentes leituras do seu legado.",
     chapters: [
       { title: "Nota editorial: uma biografia com fontes distintas", paragraphs: [
@@ -389,7 +391,7 @@
       ? '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="pt-PT"><head><title>Capa</title></head><body style="margin:0;text-align:center"><img src="cover.jpg" alt="' + escapeHtml("Capa: " + book.title) + '" style="max-width:100%;max-height:100%"/></body></html>'
       : '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="pt-PT"><head><title>' + escapeHtml(book.title) + '</title></head><body style="text-align:center;margin:15% 8%"><h1>' + escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.subtitle) + '</p><p>Biblioteca Caminho de Maria</p></body></html>';
     files.push({ name: "OEBPS/cover.xhtml", data: coverXhtml });
-    files.push({ name: "OEBPS/content.opf", data: '<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-PT"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:8b2f6d4a-9c31-4e75-8f20-4b6c1a9d2e70</dc:identifier><dc:title>' + escapeHtml(book.title + " — " + book.subtitle) + '</dc:title><dc:language>pt-PT</dc:language><dc:creator>Biblioteca Caminho de Maria</dc:creator><dc:description>' + escapeHtml(book.description) + '</dc:description><meta property="dcterms:modified">2026-12-29T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles.css" media-type="text/css"/>' + coverManifest + manifest + '</manifest><spine>' + coverSpine + spine + '</spine></package>' });
+    files.push({ name: "OEBPS/content.opf", data: '<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-PT"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:' + book.epubIdentifier + '</dc:identifier><dc:title>' + escapeHtml(book.title + " — " + book.subtitle) + '</dc:title><dc:language>pt-PT</dc:language><dc:creator>Biblioteca Caminho de Maria</dc:creator><dc:description>' + escapeHtml(book.description) + '</dc:description><meta property="dcterms:modified">2026-12-29T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles.css" media-type="text/css"/>' + coverManifest + manifest + '</manifest><spine>' + coverSpine + spine + '</spine></package>' });
     files.push({ name: "OEBPS/nav.xhtml", data: '<?xml version="1.0" encoding="UTF-8"?>' + nav });
     files.push({ name: "OEBPS/styles.css", data: "body{font-family:serif;line-height:1.65;margin:5%;color:#222}h1{font-size:1.6em;margin-bottom:1.5em}p{margin:0 0 1em;text-align:justify}" });
     book.chapters.forEach(function (chapter, index) {
