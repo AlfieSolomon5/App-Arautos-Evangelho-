@@ -120,13 +120,6 @@
         ]
       }
     ]
-  };
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
-    });
-  }
   }, {
     id: "plinio-correa-de-oliveira",
     title: "Plinio Corrêa de Oliveira",
@@ -206,6 +199,14 @@
       ]}
     ]
 
+  }
+  ];
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+    });
+  }
   let book = books[0];
 
   function getProgress() {
