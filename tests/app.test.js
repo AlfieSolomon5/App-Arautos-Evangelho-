@@ -431,7 +431,7 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v41/);
+  assert.match(sw, /caminho-de-maria-shell-v42/);
   assert.match(sw, /notificationclick/);
 });
 
@@ -478,7 +478,7 @@ test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exp
   assert.match(source, /if \(getCoverPath\(\) && \(!coverBytes \|\| !coverBytes\.length\)\)/);
   assert.match(source, /book\.epubIdentifier/);
   assert.match(source, /function openBook\(bookId\)/);
-  assert.match(source, /digitalBookFavorites-/);
+  assert.match(source, /digitalLibraryDashboard/);
   assert.match(source, /window\.print\(\)/);
   assert.match(source, /cm-library-progress-/);
   assert.match(html, /id="biblioteca"/);
@@ -503,10 +503,10 @@ test("a Biblioteca guarda favoritos de capítulos por livro e filtra índices in
   window.setDigitalLibraryFavorites(null);
   assert.deepEqual(Array.from(window.getDigitalLibraryFavorites()), []);
   assert.equal(storage.get("cm-library-favorites-joao-cla-dias"), "[]");
-  assert.match(source, /function renderFavoritesSection\(catalog, targetBook\)/);
+  assert.match(source, /function renderLibraryDashboard/);
   assert.match(source, /Os meus capítulos favoritos/);
   assert.match(source, /Abrir capítulo favorito/);
-  assert.match(source, /renderFavoritesSection\(catalog, item\)/);
+  assert.match(source, /renderLibraryDashboard\(catalog\)/);
   assert.match(source, /aria-pressed/);
   assert.match(source, /Guardar este capítulo nos favoritos/);
   assert.match(source, /Remover este capítulo dos favoritos/);
