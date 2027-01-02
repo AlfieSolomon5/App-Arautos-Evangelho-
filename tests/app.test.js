@@ -451,6 +451,9 @@ test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exp
   assert.match(source, /epub\.disabled = !ready/);
   assert.match(source, /A PREPARAR EPUB/);
   assert.match(source, /if \(getCoverPath\(\) && \(!coverBytes \|\| !coverBytes\.length\)\)/);
+  assert.match(source, /book\.epubIdentifier/);
+  assert.match(source, /function openBook\(bookId\)/);
+  assert.match(source, /digitalBookFavorites-/);
   assert.match(source, /window\.print\(\)/);
   assert.match(source, /cm-library-progress-/);
   assert.match(html, /id="biblioteca"/);
