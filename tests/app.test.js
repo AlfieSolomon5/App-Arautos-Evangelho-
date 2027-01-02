@@ -408,7 +408,7 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v37/);
+  assert.match(sw, /caminho-de-maria-shell-v38/);
   assert.match(sw, /notificationclick/);
 });
 
@@ -436,6 +436,10 @@ test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exp
   assert.match(fullText, /27 de Novembro de 2026/);
   assert.match(fullText, /não foi cofundador dos Arautos/);
   assert.match(source, /application\/epub\+zip/);
+  assert.match(source, /coverLoadPromise/);
+  assert.match(source, /epub\.disabled = !ready/);
+  assert.match(source, /A PREPARAR EPUB/);
+  assert.match(source, /if \(!coverBytes \|\| !coverBytes\.length\)/);
   assert.match(source, /window\.print\(\)/);
   assert.match(source, /cm-library-progress-/);
   assert.match(html, /id="biblioteca"/);
