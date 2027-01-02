@@ -212,25 +212,29 @@
   }
   let book = books[0];
 
-  function getProgress() {
+  function getBookProgress(targetBook) {
     try {
-      const value = Number(localStorage.getItem("cm-library-progress-" + book.id));
-      return Number.isInteger(value) && value >= 0 && value < book.chapters.length ? value : 0;
+      const value = Number(localStorage.getItem("cm-library-progress-" + targetBook.id));
+      return Number.isInteger(value) && value >= 0 && value < targetBook.chapters.length ? value : 0;
     } catch (_error) { return 0; }
   }
+
+  function getProgress() { return getBookProgress(book); }
 
   function setProgress(index) {
     try { localStorage.setItem("cm-library-progress-" + book.id, String(index)); } catch (_error) {}
   }
 
-  function getFavorites() {
+  function getBookFavorites(targetBook) {
     try {
-      const stored = JSON.parse(localStorage.getItem("cm-library-favorites-" + book.id) || "[]");
-      return Array.isArray(stored) ? stored.filter(function (index) {
-        return Number.isInteger(index) && index >= 0 && index < book.chapters.length;
-      }) : [];
+      const stored = JSON.parse(localStorage.getItem("cm-library-favorites-" + targetBook.id) || "[]");
+      return Array.isArray(stored) ? Array.from(new Set(stored.filter(function (index) {
+        return Number.isInteger(index) && index >= 0 && index < targetBook.chapters.length;
+      }))).sort(function (a, b) { return a - b; }) : [];
     } catch (_error) { return []; }
   }
+
+  function getFavorites() { return getBookFavorites(book); }
 
   function setFavorites(indices) {
     const values = Array.isArray(indices) ? indices : [];
@@ -527,47 +531,67 @@
     const reader = document.getElementById("digitalBookReader");
     if (catalog) catalog.hidden = false;
     if (reader) reader.hidden = true;
-    if (catalog) renderFavoritesSection(catalog, book);
+    if (catalog) renderLibraryDashboard(catalog);
   }
 
-  function renderFavoritesSection(catalog, targetBook) {
-    const previousBook = book;
-    if (targetBook) book = targetBook;
-    const sectionId = "digitalBookFavorites-" + book.id;
-    const existing = document.getElementById(sectionId);
-    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-    const favorites = getFavorites();
+  function renderLibraryDashboard(catalog) {
+    const previous = document.getElementById("digitalLibraryDashboard");
+    if (previous && previous.parentNode) previous.parentNode.removeChild(previous);
     const section = document.createElement("section");
-    section.id = sectionId;
+    section.id = "digitalLibraryDashboard";
     section.className = "library-favorites";
-    const heading = document.createElement("h3");
-    heading.textContent = "Os meus capítulos favoritos";
+    const heading = document.createElement("h2");
+    heading.textContent = "A minha leitura";
     section.appendChild(heading);
-    if (!favorites.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "Ainda não guardaste capítulos favoritos. Durante a leitura, usa «Guardar capítulo» para os encontrares aqui.";
-      section.appendChild(empty);
-    } else {
-      const list = document.createElement("div");
-      list.className = "library-favorites-list";
-      favorites.forEach(function (index) {
-        const chapter = book.chapters[index];
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "library-favorite-link";
-        button.textContent = "★ " + (index + 1) + ". " + chapter.title;
-        button.setAttribute("aria-label", "Abrir capítulo favorito " + (index + 1) + ": " + chapter.title);
-        button.addEventListener("click", function () {
-          openBook(targetBook.id);
-          renderChapter(index);
+    const intro = document.createElement("p");
+    intro.className = "muted";
+    intro.textContent = "Retoma a leitura e encontra num só lugar os capítulos que guardaste.";
+    section.appendChild(intro);
+    books.forEach(function (item) {
+      const progressIndex = getBookProgress(item);
+      const favorites = getBookFavorites(item);
+      const group = document.createElement("div");
+      group.className = "library-reading-overview";
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      group.appendChild(title);
+      const progressText = document.createElement("p");
+      progressText.className = "muted";
+      progressText.textContent = "Último capítulo: " + (progressIndex + 1) + " de " + item.chapters.length + " — " + item.chapters[progressIndex].title;
+      group.appendChild(progressText);
+      const resume = document.createElement("button");
+      resume.type = "button";
+      resume.className = "library-favorite-link";
+      resume.textContent = "Continuar leitura";
+      resume.setAttribute("aria-label", "Continuar a leitura de " + item.title + " no capítulo " + (progressIndex + 1));
+      resume.addEventListener("click", function () { openBook(item.id); renderChapter(progressIndex); });
+      group.appendChild(resume);
+      const favoritesHeading = document.createElement("h4");
+      favoritesHeading.textContent = "Capítulos favoritos";
+      group.appendChild(favoritesHeading);
+      if (!favorites.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Ainda não guardaste capítulos favoritos neste livro.";
+        group.appendChild(empty);
+      } else {
+        const list = document.createElement("div");
+        list.className = "library-favorites-list";
+        favorites.forEach(function (index) {
+          const chapter = item.chapters[index];
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "library-favorite-link";
+          button.textContent = "★ " + (index + 1) + ". " + chapter.title;
+          button.setAttribute("aria-label", "Abrir capítulo favorito " + (index + 1) + ": " + chapter.title + " — " + item.title);
+          button.addEventListener("click", function () { openBook(item.id); renderChapter(index); });
+          list.appendChild(button);
         });
-        list.appendChild(button);
-      });
-      section.appendChild(list);
-    }
-    catalog.appendChild(section);
-    book = previousBook;
+        group.appendChild(list);
+      }
+      section.appendChild(group);
+    });
+    catalog.insertBefore(section, catalog.firstChild);
   }
 
   function init() {
@@ -607,7 +631,7 @@
     card.append(cover, details);
     catalog.appendChild(card);
     });
-    books.forEach(function (item) { renderFavoritesSection(catalog, item); });
+    renderLibraryDashboard(catalog);
     book = books[0];
     const back = document.getElementById("digitalBookBackToCatalog");
     if (back) back.addEventListener("click", closeBook);
@@ -634,6 +658,12 @@
   window.initDigitalLibrary = init;
   window.openDigitalBook = openBook;
   window.getDigitalLibraryFavorites = getFavorites;
+  window.getDigitalLibraryOverview = function () {
+    return books.map(function (item) {
+      const progressIndex = getBookProgress(item);
+      return { id: item.id, title: item.title, progressIndex: progressIndex, progressTitle: item.chapters[progressIndex].title, chapterCount: item.chapters.length, favorites: getBookFavorites(item).map(function (index) { return { index: index, title: item.chapters[index].title }; }) };
+    });
+  };
   window.setDigitalLibraryFavorites = setFavorites;
   window.getDigitalLibraryBooks = function () {
     return books.map(function (item) { return { id: item.id, title: item.title, subtitle: item.subtitle, chapters: item.chapters.map(function (chapter) { return { title: chapter.title, paragraphs: chapter.paragraphs.slice() }; }) }; });
