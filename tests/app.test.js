@@ -450,7 +450,7 @@ test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exp
   assert.match(source, /Pensamento, acção e legado/);
   assert.match(source, /epub\.disabled = !ready/);
   assert.match(source, /A PREPARAR EPUB/);
-  assert.match(source, /if \(!coverBytes \|\| !coverBytes\.length\)/);
+  assert.match(source, /if \(getCoverPath\(\) && \(!coverBytes \|\| !coverBytes\.length\)\)/);
   assert.match(source, /window\.print\(\)/);
   assert.match(source, /cm-library-progress-/);
   assert.match(html, /id="biblioteca"/);
