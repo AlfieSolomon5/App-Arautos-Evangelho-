@@ -7,6 +7,7 @@
     subtitle: "Vida, vocação e obra",
     collection: "Biografias da Igreja",
     edition: "Edição experimental · Dezembro de 2026",
+    coverPath: "/icons/capa-joao-cla-dias.jpg",
     description: "Uma introdução biográfica e documental ao percurso do fundador dos Arautos do Evangelho, distinguindo testemunhos institucionais, factos documentados e acontecimentos da história eclesial.",
     chapters: [
       {
@@ -340,16 +341,17 @@
       '</body></html>';
   }
 
-  const COVER_PATH = "/icons/capa-joao-cla-dias.jpg";
+  function getCoverPath() { return book.coverPath || null; }
   let coverBytes = null;
   let coverLoadPromise = null;
 
   // O EPUB só fica disponível depois de a imagem de capa estar efectivamente carregada.
   function preloadCover() {
+    if (!getCoverPath()) return Promise.resolve(true);
     if (coverBytes) return Promise.resolve(true);
     if (coverLoadPromise) return coverLoadPromise;
     if (typeof fetch !== "function") return Promise.resolve(false);
-    coverLoadPromise = fetch(COVER_PATH)
+    coverLoadPromise = fetch(getCoverPath())
       .then(function (response) {
         if (!response.ok) return false;
         return response.arrayBuffer();
@@ -364,7 +366,7 @@
   }
 
   function downloadEpub() {
-    if (!coverBytes || !coverBytes.length) {
+    if (getCoverPath() && (!coverBytes || !coverBytes.length)) {
       setStatus("A capa ainda não está disponível. Aguarda que o botão EPUB fique activo e tenta novamente.");
       return;
     }
@@ -380,14 +382,13 @@
     const nav = '<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="pt-PT"><head><title>Índice</title></head><body><nav epub:type="toc" id="toc"><h1>Índice</h1><ol>' +
       book.chapters.map(function (chapter, index) { return '<li><a href="' + chapterNames[index] + '">' + escapeHtml(chapter.title) + '</a></li>'; }).join("") +
       '</ol></nav></body></html>';
-    const coverManifest = coverBytes
-      ? '<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/><item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>'
-      : "";
-    const coverSpine = coverBytes ? '<itemref idref="cover"/>' : "";
-    if (coverBytes) {
-      files.push({ name: "OEBPS/cover.jpg", data: coverBytes });
-      files.push({ name: "OEBPS/cover.xhtml", data: '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="pt-PT"><head><title>Capa</title></head><body style="margin:0;text-align:center"><img src="cover.jpg" alt="' + escapeHtml("Capa: " + book.title) + '" style="max-width:100%;max-height:100%"/></body></html>' });
-    }
+    const coverManifest = (coverBytes ? '<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>' : "") + '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>';
+    const coverSpine = '<itemref idref="cover"/>';
+    if (coverBytes) files.push({ name: "OEBPS/cover.jpg", data: coverBytes });
+    const coverXhtml = coverBytes
+      ? '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="pt-PT"><head><title>Capa</title></head><body style="margin:0;text-align:center"><img src="cover.jpg" alt="' + escapeHtml("Capa: " + book.title) + '" style="max-width:100%;max-height:100%"/></body></html>'
+      : '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="pt-PT"><head><title>' + escapeHtml(book.title) + '</title></head><body style="text-align:center;margin:15% 8%"><h1>' + escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.subtitle) + '</p><p>Biblioteca Caminho de Maria</p></body></html>';
+    files.push({ name: "OEBPS/cover.xhtml", data: coverXhtml });
     files.push({ name: "OEBPS/content.opf", data: '<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-PT"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:8b2f6d4a-9c31-4e75-8f20-4b6c1a9d2e70</dc:identifier><dc:title>' + escapeHtml(book.title + " — " + book.subtitle) + '</dc:title><dc:language>pt-PT</dc:language><dc:creator>Biblioteca Caminho de Maria</dc:creator><dc:description>' + escapeHtml(book.description) + '</dc:description><meta property="dcterms:modified">2026-12-29T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles.css" media-type="text/css"/>' + coverManifest + manifest + '</manifest><spine>' + coverSpine + spine + '</spine></package>' });
     files.push({ name: "OEBPS/nav.xhtml", data: '<?xml version="1.0" encoding="UTF-8"?>' + nav });
     files.push({ name: "OEBPS/styles.css", data: "body{font-family:serif;line-height:1.65;margin:5%;color:#222}h1{font-size:1.6em;margin-bottom:1.5em}p{margin:0 0 1em;text-align:justify}" });
@@ -409,8 +410,11 @@
         chapter.paragraphs.map(function (paragraph) { return '<p>' + escapeHtml(paragraph) + '</p>'; }).join("") + '</section>';
     }).join("");
     printWindow.document.open();
+    const coverMarkup = getCoverPath()
+      ? '<img class="cover-art" alt="' + escapeHtml("Capa: " + book.title) + '" src="' + escapeHtml(window.location.origin + getCoverPath()) + '">'
+      : '<section class="cover"><small>BIBLIOTECA CAMINHO DE MARIA</small><h1>' + escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.subtitle) + '</p></section>';
     printWindow.document.write('<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-      escapeHtml(book.title) + '</title><style>body{font-family:Georgia,serif;color:#222;line-height:1.65;max-width:760px;margin:40px auto;padding:0 28px}.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #b79b62;padding:36px}.cover small{letter-spacing:.18em;color:#8b7447}.cover h1{font-size:34px;margin:32px 0 12px}.cover p{font-size:19px}.cover-art{display:block;margin:0 auto;max-width:100%;max-height:240mm}.chapter{break-before:page;page-break-before:always}.chapter h1{font-size:25px;border-bottom:1px solid #c8b78f;padding-bottom:12px}.chapter p{text-align:justify;margin:0 0 1em}@page{margin:22mm}@media print{body{margin:0;padding:0}.cover{min-height:240mm}}</style></head><body><img class="cover-art" alt="' + escapeHtml("Capa: " + book.title) + '" src="' + escapeHtml(window.location.origin + COVER_PATH) + '">' +
+      escapeHtml(book.title) + '</title><style>body{font-family:Georgia,serif;color:#222;line-height:1.65;max-width:760px;margin:40px auto;padding:0 28px}.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #b79b62;padding:36px}.cover small{letter-spacing:.18em;color:#8b7447}.cover h1{font-size:34px;margin:32px 0 12px}.cover p{font-size:19px}.cover-art{display:block;margin:0 auto;max-width:100%;max-height:240mm}.chapter{break-before:page;page-break-before:always}.chapter h1{font-size:25px;border-bottom:1px solid #c8b78f;padding-bottom:12px}.chapter p{text-align:justify;margin:0 0 1em}@page{margin:22mm}@media print{body{margin:0;padding:0}.cover{min-height:240mm}}</style></head><body>' + coverMarkup +
       contents + '<script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>');
     printWindow.document.close();
     setStatus("Abriu-se a versão para impressão. No iPhone, usa Partilhar e depois Imprimir; amplia a pré-visualização e escolhe Partilhar > Guardar em Ficheiros para conservar o PDF.");
@@ -471,10 +475,14 @@
     updateFavoriteControls();
   }
 
-  function openBook() {
+  function openBook(bookId) {
     const catalog = document.getElementById("digitalBookCatalog");
     const reader = document.getElementById("digitalBookReader");
     if (!catalog || !reader) return;
+    const selectedBook = books.find(function (item) { return item.id === bookId; });
+    if (selectedBook) book = selectedBook;
+    coverBytes = null;
+    coverLoadPromise = null;
     catalog.hidden = true;
     reader.hidden = false;
     const toc = document.getElementById("digitalBookToc");
@@ -499,6 +507,15 @@
     }
     renderChapter(getProgress());
     setReadingSize(getReadingSize());
+    const epubButton = document.getElementById("digitalBookDownloadEpub");
+    if (epubButton) {
+      epubButton.disabled = true;
+      epubButton.textContent = "A PREPARAR EPUB…";
+      preloadCover().then(function (ready) {
+        epubButton.disabled = !ready;
+        epubButton.textContent = ready ? "DESCARREGAR EPUB" : "EPUB INDISPONÍVEL";
+      });
+    }
     const top = document.getElementById("digitalBookChapterTitle");
     if (top) top.focus({ preventScroll: true });
   }
@@ -508,15 +525,18 @@
     const reader = document.getElementById("digitalBookReader");
     if (catalog) catalog.hidden = false;
     if (reader) reader.hidden = true;
-    if (catalog) renderFavoritesSection(catalog);
+    if (catalog) renderFavoritesSection(catalog, book);
   }
 
-  function renderFavoritesSection(catalog) {
-    const existing = document.getElementById("digitalBookFavorites");
+  function renderFavoritesSection(catalog, targetBook) {
+    const previousBook = book;
+    if (targetBook) book = targetBook;
+    const sectionId = "digitalBookFavorites-" + book.id;
+    const existing = document.getElementById(sectionId);
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
     const favorites = getFavorites();
     const section = document.createElement("section");
-    section.id = "digitalBookFavorites";
+    section.id = sectionId;
     section.className = "library-favorites";
     const heading = document.createElement("h3");
     heading.textContent = "Os meus capítulos favoritos";
@@ -537,7 +557,7 @@
         button.textContent = "★ " + (index + 1) + ". " + chapter.title;
         button.setAttribute("aria-label", "Abrir capítulo favorito " + (index + 1) + ": " + chapter.title);
         button.addEventListener("click", function () {
-          openBook();
+          openBook(targetBook.id);
           renderChapter(index);
         });
         list.appendChild(button);
@@ -545,17 +565,20 @@
       section.appendChild(list);
     }
     catalog.appendChild(section);
+    book = previousBook;
   }
 
   function init() {
     const catalog = document.getElementById("digitalBookCatalog");
     if (!catalog || catalog.dataset.ready === "true") return;
     catalog.dataset.ready = "true";
+    books.forEach(function (item) {
+    book = item;
     const card = document.createElement("article");
     card.className = "library-book-card";
     const cover = document.createElement("img");
     cover.className = "library-book-cover";
-    cover.src = COVER_PATH;
+    if (item.coverPath) cover.src = item.coverPath;
     cover.alt = "Capa do eBook " + book.title;
     cover.width = 800;
     cover.height = 1200;
@@ -570,24 +593,21 @@
     actions.className = "library-book-actions";
     const read = document.createElement("button");
     read.type = "button"; read.className = "primary-action"; read.textContent = "LER EBOOK";
-    read.addEventListener("click", openBook);
+    read.addEventListener("click", function () { openBook(item.id); });
     actions.appendChild(read);
     details.append(description, meta, actions);
     card.append(cover, details);
     catalog.appendChild(card);
-    renderFavoritesSection(catalog);
+    });
+    books.forEach(function (item) { renderFavoritesSection(catalog, item); });
+    book = books[0];
     const back = document.getElementById("digitalBookBackToCatalog");
     if (back) back.addEventListener("click", closeBook);
     const epub = document.getElementById("digitalBookDownloadEpub");
     if (epub) {
-      epub.disabled = true;
-      epub.textContent = "A PREPARAR EPUB…";
+      epub.disabled = false;
+      epub.textContent = "DESCARREGAR EPUB";
       epub.addEventListener("click", downloadEpub);
-      preloadCover().then(function (ready) {
-        epub.disabled = !ready;
-        epub.textContent = ready ? "DESCARREGAR EPUB" : "EPUB INDISPONÍVEL";
-        if (!ready) setStatus("Não foi possível carregar a capa. Verifica a ligação e volta a abrir a Biblioteca antes de descarregar o EPUB.");
-      });
     }
     const pdf = document.getElementById("digitalBookDownloadPdf");
     if (pdf) pdf.addEventListener("click", printPdf);
@@ -608,6 +628,6 @@
   window.getDigitalLibraryFavorites = getFavorites;
   window.setDigitalLibraryFavorites = setFavorites;
   window.getDigitalLibraryBooks = function () {
-    return [{ id: book.id, title: book.title, subtitle: book.subtitle, chapters: book.chapters.map(function (chapter) { return { title: chapter.title, paragraphs: chapter.paragraphs.slice() }; }) }];
+    return books.map(function (item) { return { id: item.id, title: item.title, subtitle: item.subtitle, chapters: item.chapters.map(function (chapter) { return { title: chapter.title, paragraphs: chapter.paragraphs.slice() }; }) }; });
   };
 })();
