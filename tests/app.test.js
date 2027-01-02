@@ -408,7 +408,7 @@ test("a notificação diária do Evangelho tem preferências próprias e abre a 
   assert.match(html, /applicationServerKey:prayerBase64UrlToBytes\(PRAYER_VAPID_PUBLIC_KEY\)/);
   assert.match(html, /requestedScreen === "liturgia"/);
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(sw, /caminho-de-maria-shell-v40/);
+  assert.match(sw, /caminho-de-maria-shell-v41/);
   assert.match(sw, /notificationclick/);
 });
 
@@ -447,6 +447,8 @@ test("a Biblioteca Digital apresenta a biografia, guarda progresso e permite exp
   assert.match(source, /coverLoadPromise/);
   assert.match(source, /function getCoverPath\(\)/);
   assert.match(source, /coverXhtml/);
+  assert.match(source, /Biografia histórica/);
+  assert.match(source, /CAMINHO DE MARIA/);
   assert.match(source, /Pensamento, acção e legado/);
   assert.match(source, /epubButton\.disabled = !ready/);
   assert.match(source, /A PREPARAR EPUB/);
