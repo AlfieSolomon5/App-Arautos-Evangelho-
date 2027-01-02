@@ -399,6 +399,29 @@ test("o estudo bíblico começa em Génesis e segue a História da Salvação po
 });
 
 
+test("a Biblioteca reúne progresso e favoritos dos dois livros num painel único", () => {
+  const source = fs.readFileSync(path.join(root, "js/digital-library.js"), "utf8");
+  const storage = new Map([
+    ["cm-library-progress-joao-cla-dias", "2"],
+    ["cm-library-progress-plinio-correa-de-oliveira", "4"],
+    ["cm-library-favorites-joao-cla-dias", "[0,2,999]"],
+    ["cm-library-favorites-plinio-correa-de-oliveira", "[1,3]"]
+  ]);
+  const window = {};
+  const localStorage = { getItem: key => storage.has(key) ? storage.get(key) : null, setItem: (key, value) => storage.set(key, value) };
+  vm.runInNewContext(source, { window, document: {}, localStorage });
+  const overview = window.getDigitalLibraryOverview();
+  assert.equal(overview.length, 2);
+  assert.equal(overview[0].progressIndex, 2);
+  assert.equal(overview[0].favorites.length, 2);
+  assert.equal(overview[1].progressIndex, 4);
+  assert.deepEqual(Array.from(overview[1].favorites, item => item.index), [1, 3]);
+  assert.match(source, /function renderLibraryDashboard/);
+  assert.match(source, /digitalLibraryDashboard/);
+  assert.match(source, /Continuar leitura/);
+  assert.match(source, /Capítulos favoritos/);
+});
+
 test("a notificação diária do Evangelho tem preferências próprias e abre a liturgia", () => {
   assert.match(html, /id="dailyGospelEnabled"/);
   assert.match(html, /id="dailyGospelTime"/);
